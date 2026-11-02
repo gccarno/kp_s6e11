@@ -12,7 +12,7 @@
 ## Done
 - Data downloaded (train 699,960 · test 299,984 · original 20,000; 1.67% fraud; no NaNs).
 - Harness ported from S6E10; config/dataset adapted; 5% smoke runs OK (plain + teacher + origin rows).
-- S6E10 defects fixed: resubmits (CLI shows only 20 submissions → SDK paging + log guard), silent VM drift (`vm_sync.sh`), tag collisions, TFM cost guard, `predict_private.py`. 18 tests pass.
+- S6E10 defects fixed: resubmits (CLI shows only 20 submissions → SDK paging + log guard), silent VM drift (`vm_sync.sh`), tag collisions, TFM cost guard, `predict_private.py`. 16 tests pass.
 - Generic parts moved to user-level skills: kaggle-playbook, kaggle-cli, kaggle-submission-scheduler, kaggle-contest-bootstrap.
 
 ## Next (Phase 0 remainder)
