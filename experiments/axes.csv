@@ -1,1 +1,4 @@
 axis,status,findings,summary
+baseline,open,,Raw LightGBM reference (A0) that every probe descends from.
+parity,open,,Laptop / oci-free / Kaggle kernel give identical OOF? (laptop = VM to 2e-16.)
+seed-noise,open,,How much OOF and public move from a model-seed change alone: the floor under every gate.
