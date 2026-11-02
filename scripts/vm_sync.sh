@@ -7,14 +7,23 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PATH="$PWD/.venv/bin:$PATH"
-cp experiments/runs.csv /tmp/vm_runs.bak 2>/dev/null || true
-if [ -n "$(git status --porcelain experiments/runs.csv)" ]; then
-  git stash push -q experiments/runs.csv
-  git pull -q --ff-only
-  python scripts/sync_runs.py merge /tmp/vm_runs.bak
-  git stash drop -q
+# Back up the VM's runs.csv (tracked-and-dirty OR untracked -- the first commit of the file
+# hits the untracked case, which `git stash` cannot handle), drop the local copy, pull, then
+# merge the backup back in by run_id.
+BAK=/tmp/vm_runs.$$.bak
+had=0
+if [ -f experiments/runs.csv ]; then cp experiments/runs.csv "$BAK"; had=1; fi
+if git ls-files --error-unmatch experiments/runs.csv >/dev/null 2>&1; then
+  git checkout -q -- experiments/runs.csv
 else
-  git pull -q --ff-only
+  rm -f experiments/runs.csv
+fi
+if ! git pull -q --ff-only; then
+  [ "$had" = 1 ] && cp "$BAK" experiments/runs.csv
+  echo "VM_SYNC FAILED: git pull --ff-only refused (runs.csv restored)" >&2; exit 1
+fi
+if [ "$had" = 1 ]; then
+  if [ -f experiments/runs.csv ]; then python scripts/sync_runs.py merge "$BAK"; else cp "$BAK" experiments/runs.csv; fi
 fi
 dirty="$(git status --porcelain --untracked-files=no | grep -v ' experiments/runs.csv$' || true)"
 if [ -n "$dirty" ]; then
