@@ -19,7 +19,7 @@
 - Dashboard: https://claude.ai/artifact/AK3ntv2PnY1a4YkYEEWMfV (EDA tab rebuilt for fraud).
 
 ## Waiting on the user (Checkpoint 0)
-- Approve installing the 23:15 UTC scheduler cron on oci-free (auto-mode blocked the crontab write).
+- (done) Scheduler cron installed on oci-free by the user, 2026-11-02: 23:15 UTC daily.
 - Approve Phase 1 (EDA, calibration batch, freezing the gate).
 
 ## Open items
