@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| Champion | — (A0 pending) |
+| Champion | A0 raw LightGBM: OOF 0.94458 · public 0.94548 |
 | Public LB top | 0.95161 (day 1) |
-| Instrument | not measured yet (Phase 1) |
-| Submissions | 0 |
+| Instrument | seed floor: OOF SD 0.00013 · public SD 0.00036 (6 seeds); gate TBD |
+| Submissions | 6 (A0 + 5 seed twins) |
 
 ## Done
 - Data downloaded (train 699,960 · test 299,984 · original 20,000; 1.67% fraud; no NaNs).
@@ -15,12 +15,13 @@
 - S6E10 defects fixed: resubmits (CLI shows only 20 submissions → SDK paging + log guard), silent VM drift (`vm_sync.sh`), tag collisions, TFM cost guard, `predict_private.py`. 16 tests pass.
 - Generic parts moved to user-level skills: kaggle-playbook, kaggle-cli, kaggle-submission-scheduler, kaggle-contest-bootstrap.
 
-## Next (Phase 0 remainder)
-1. VM: clone to `/data/kp_s6e11`, copy data, `uv sync`; archive S6E10 preds.
-2. A0 on laptop/VM + one Kaggle kernel → parity check → first submission.
-3. Install the scheduler cron (dry-run first).
-4. Dashboard: rebuild the EDA tab for fraud, publish the artifact.
-5. Checkpoint 0 write-up.
+- A0 on laptop, oci-free and a Kaggle kernel: bit-identical. A0 + 5 seed twins submitted.
+- Dashboard: https://claude.ai/artifact/AK3ntv2PnY1a4YkYEEWMfV (EDA tab rebuilt for fraud).
+
+## Waiting on the user (Checkpoint 0)
+- Approve installing the 23:15 UTC scheduler cron on oci-free (auto-mode blocked the crontab write).
+- Approve Phase 1 (EDA, calibration batch, freezing the gate).
 
 ## Open items
-- Dashboard EDA tab still renders S6E10 panels (eda.json is already generic).
+- Public seed SD 0.00036: public deltas below ~0.001 are unreadable; judge on OOF.
+- A0 early-stops at ~150-200 rounds: capacity and learning rate are the obvious first calibration points.

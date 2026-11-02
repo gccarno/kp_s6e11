@@ -1,8 +1,8 @@
 run_tag,phase,axis,twin,role,verdict,one_liner
 A0,0,baseline,,baseline,CHAMPION,"Raw LightGBM on 24 raw columns. OOF 0.94458, public 0.94548. Early-stops at ~150-200 rounds: 63 leaves overfits the rare class fast."
 A0k,0,parity,A0,parity,PARITY OK,"A0 on a Kaggle CPU kernel: identical fold AUCs, OOF matches the VM to float precision (NOSUBMIT)."
-A0s1,1,seed-noise,A0,calibration,RUNNING,A0 at a new model seed: seed-noise floor and paired public SD.
-A0s2,1,seed-noise,A0,calibration,RUNNING,A0 at a new model seed: seed-noise floor and paired public SD.
-A0s3,1,seed-noise,A0,calibration,RUNNING,A0 at a new model seed: seed-noise floor and paired public SD.
-A0s4,1,seed-noise,A0,calibration,RUNNING,A0 at a new model seed: seed-noise floor and paired public SD.
-A0s5,1,seed-noise,A0,calibration,RUNNING,A0 at a new model seed: seed-noise floor and paired public SD.
+A0s1,1,seed-noise,A0,calibration,CALIBRATION,"Seed twin of A0 (6 seeds: OOF SD 0.00013, public SD 0.00035)."
+A0s2,1,seed-noise,A0,calibration,CALIBRATION,"Seed twin of A0 (6 seeds: OOF SD 0.00013, public SD 0.00035)."
+A0s3,1,seed-noise,A0,calibration,CALIBRATION,"Seed twin of A0 (6 seeds: OOF SD 0.00013, public SD 0.00035)."
+A0s4,1,seed-noise,A0,calibration,CALIBRATION,"Seed twin of A0 (6 seeds: OOF SD 0.00013, public SD 0.00035)."
+A0s5,1,seed-noise,A0,calibration,CALIBRATION,"Seed twin of A0 (6 seeds: OOF SD 0.00013, public SD 0.00035)."

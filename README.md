@@ -87,3 +87,8 @@ Plan of record: `C:\Users\gccar\.claude\plans\i-am-starting-another-sprightly-ga
   - **TFM cost**: `collect_run.py` requires `--projected-hours` for tabpfn/tabicl and refuses > 11 h.
   - **Predicted private**: `scripts/predict_private.py`.
 - Generic parts moved to user-level skills: `kaggle-playbook` (method + new §13 S6E10 lessons), `kaggle-cli`, `kaggle-submission-scheduler`, `kaggle-contest-bootstrap`.
+- **Parity:** A0 on laptop (x86), oci-free (ARM) and a Kaggle CPU kernel: identical fold AUCs; OOF max |Δ| 2e-16 (laptop vs VM) and 0.0 (kernel vs VM).
+- **A0** (`77082a82`, raw LightGBM, 24 columns): OOF **0.94458**, public **0.94548**. Early-stops at 150–200 rounds with 63 leaves; fold SD 0.0034 (about 10× S6E10's, from the 1.67% positive rate).
+- **Batch 1, seed twins A0s1–A0s5** (submitted, calibration only): over 6 seeds, OOF mean 0.944557, **SD 0.00013** (range 0.00036); public mean 0.94592, **SD 0.00036** (range 0.00094); public − OOF ≈ +0.0014.
+  - *Reading:* the seed-noise floor is about 3× S6E10's and the public seed SD about 2.4×. A single submission's public score is good to roughly ±0.0007, so **public deltas below ~0.001 are unreadable**. Gate 1 will be well above S6E10's +0.00014 and has to be set from these numbers plus `oof_lb_fit.py` (Phase 1).
+- **Scheduler cron not installed yet:** auto-mode blocked the crontab write on oci-free. It needs the user's go-ahead (Checkpoint 0).
