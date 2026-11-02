@@ -18,5 +18,5 @@ D3,1,degraded,A0,calibration,CALIBRATION,"No categoricals: OOF 0.93103 (-0.0135)
 X1,1,family,A0,calibration,CALIBRATION,"XGBoost: OOF 0.94548 (+0.0009)."
 G1,1,family,A0,calibration,CALIBRATION,"Logistic regression: OOF 0.94171 (-0.0029), public 0.94221. Close to GBDT: the signal is largely additive."
 K1,1,family,A0,calibration,CALIBRATION,"CatBoost: OOF 0.94585 (+0.0013) on a Kaggle kernel."
-L7s1,1,seed-noise,L7,calibration,RUNNING,L7 at a new model seed (seed floor at the champion).
-L7s2,1,seed-noise,L7,calibration,RUNNING,L7 at a new model seed (seed floor at the champion).
+L7s1,1,seed-noise,L7,calibration,CALIBRATION,"Seed twin of L7 (L7 seeds: 0.946601, 0.946555, 0.946723)."
+L7s2,1,seed-noise,L7,calibration,CALIBRATION,"Seed twin of L7 (L7 seeds: 0.946601, 0.946555, 0.946723)."
