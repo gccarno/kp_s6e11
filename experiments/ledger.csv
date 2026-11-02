@@ -6,3 +6,15 @@ A0s2,1,seed-noise,A0,calibration,CALIBRATION,"Seed twin of A0 (6 seeds: OOF SD 0
 A0s3,1,seed-noise,A0,calibration,CALIBRATION,"Seed twin of A0 (6 seeds: OOF SD 0.00013, public SD 0.00035)."
 A0s4,1,seed-noise,A0,calibration,CALIBRATION,"Seed twin of A0 (6 seeds: OOF SD 0.00013, public SD 0.00035)."
 A0s5,1,seed-noise,A0,calibration,CALIBRATION,"Seed twin of A0 (6 seeds: OOF SD 0.00013, public SD 0.00035)."
+AGEC,1,age-lookup,A0,probe,RUNNING,customer_age also as a categorical: the lookup probe (age rates are jagged; residual chi2/df 6.5).
+L15,1,capacity,A0,calibration,RUNNING,num_leaves 15.
+L7,1,capacity,A0,calibration,RUNNING,num_leaves 7.
+L255,1,capacity,A0,calibration,RUNNING,num_leaves 255.
+LR02,1,capacity,A0,calibration,RUNNING,learning_rate 0.02.
+MC200,1,capacity,A0,calibration,RUNNING,min_child_samples 200.
+D1,1,degraded,A0,calibration,RUNNING,Drop customer_age.
+D2,1,degraded,A0,calibration,RUNNING,Drop the 6 risk flags.
+D3,1,degraded,A0,calibration,RUNNING,Drop the 5 categoricals.
+X1,1,family,A0,calibration,RUNNING,XGBoost on raw columns.
+G1,1,family,A0,calibration,RUNNING,Logistic regression on raw columns.
+K1,1,family,A0,calibration,RUNNING,CatBoost on raw columns (Kaggle kernel).

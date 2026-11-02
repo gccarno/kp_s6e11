@@ -92,3 +92,19 @@ Plan of record: `C:\Users\gccar\.claude\plans\i-am-starting-another-sprightly-ga
 - **Batch 1, seed twins A0s1–A0s5** (submitted, calibration only): over 6 seeds, OOF mean 0.944557, **SD 0.00013** (range 0.00036); public mean 0.94592, **SD 0.00036** (range 0.00094); public − OOF ≈ +0.0014.
   - *Reading:* the seed-noise floor is about 3× S6E10's and the public seed SD about 2.4×. A single submission's public score is good to roughly ±0.0007, so **public deltas below ~0.001 are unreadable**. Gate 1 will be well above S6E10's +0.00014 and has to be set from these numbers plus `oof_lb_fit.py` (Phase 1).
 - **Scheduler cron installed** on oci-free by the user (2026-11-02): `15 23 * * *`, gated on `vm_sync.sh`.
+
+### Phase 1 — EDA, floor and calibration (2026-11-02)
+
+**EDA facts** (`scripts/eda_phase1.py`, `scripts/residual_lookup.py` on A0):
+- No duplicate feature rows; no test row repeats a train row; **no drift** (adversarial AUC 0.4987).
+- No competition row copies an original row. `account_balance_usd` values match a unique original row for 74% of train, but those rows agree on the label only at the chance rate (0.966 vs 0.967), so there is no label copy.
+- **`customer_age` is lookup-like**: raw dispersion ratio 29.6 (every other numeric 1.1–1.7), and A0's residual chi2/df is **6.5**. The per-age fraud rate is jagged rather than smooth: age 30 has 0 frauds in 1,370 rows, age 32 0.03%, age 36 3.1%, age 70 6.7%.
+- The six flags, `cvv_retry_count` and `prior_disputes` also show leftover signal at A0 (chi2/df 2.5–6.5, with few groups each). A plausible cause is that A0's early-stopped 63-leaf trees under-use them; the capacity points below test this.
+- High-cardinality numerics (amount, balance, distance, velocity, risk score) and their pairs with categoricals sit at chi2/df ≈ 1.0–1.2: no route-style key there.
+
+**Calibration batch, pre-registered** (`scripts/phase1_calib.sh`; strict twins of A0, banked for the scheduler):
+- **AGEC**: `num_as_cat:["customer_age"]`. This is the lookup probe. Hypothesis: age is a key; mechanism: a categorical split reads each age's rate. Expect a clear OOF gain. No frozen gate exists yet, so a gain counts as real if it is above 3× the seed SD (0.0004).
+- Capacity and learning-rate points: L15, L7, L255, LR02, MC200.
+- Degraded points (spread for the OOF→LB fit): D1 (no age), D2 (no flags), D3 (no categoricals).
+- Family points: X1 (XGBoost), G1 (logistic regression); K1 (CatBoost) on a Kaggle kernel.
+- After the batch: `oof_lb_fit.py` (≥ 10 pairs), `split_resolution.py` (A0 vs A0s1), then freeze Gate 1 = max(σ/slope, seed floor) at Checkpoint 1.

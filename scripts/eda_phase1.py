@@ -71,8 +71,6 @@ def main():
                      "test_vals_unseen_in_train": int((~test[c].dropna().isin(
                          set(train[c].dropna()))).sum())})
     print(pd.DataFrame(rows).to_string(index=False))
-    print("\nshare of rating == 0:")
-    print(pd.Series({c: (train[c] == 0).mean() for c in RATINGS}).round(4).to_string())
 
     h("4. relation to the ORIGINAL dataset")
     og_keys = pd.MultiIndex.from_frame(og[FEATS].astype(str))

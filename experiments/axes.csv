@@ -2,3 +2,7 @@ axis,status,findings,summary
 baseline,open,,Raw LightGBM reference (A0) that every probe descends from.
 parity,closed,A0k,"Laptop, oci-free and Kaggle kernel give identical OOF (2e-16 / 0.0)."
 seed-noise,measured,batch1,"6 seeds of A0: OOF SD 0.00013 (3x S6E10), public SD 0.00035. A seed change alone moves public by up to 0.001."
+age-lookup,open,,"customer_age behaves like a key (jagged per-age fraud rates, residual chi2/df 6.5 at A0)."
+capacity,open,,"Tree size / learning rate / min leaf: A0 early-stops at 150-200 rounds."
+degraded,open,,Deliberately weaker models: spread for the OOF->public fit.
+family,open,,"XGBoost, logistic regression, CatBoost on raw columns."
