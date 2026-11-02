@@ -218,3 +218,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# competition data
+data/
+.kaggle_output/
+experiments/preds/
+experiments/public_lib/
+logs/
+lightning_logs/
+catboost_info/
+saved_models/
+state/
+# submit_scheduler.py state (VM-local; Kaggle submissions table is the record)
+experiments/submit_queue.txt
+experiments/submit_log.csv
+experiments/.submit_scheduler.lock
