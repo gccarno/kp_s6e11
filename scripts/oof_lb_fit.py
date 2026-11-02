@@ -29,8 +29,8 @@ from config import ID, RUNS_CSV, TARGET, target_to_int  # noqa: E402
 
 # README section 4. UNSET until measured in Phase 1/2 -- fill these in from
 # split_resolution.py (A0 vs A0s) and the A0/A0s OOF difference, then commit.
-PUBLIC_PAIRED_SD = None       # S6E11: set in Phase 1 (S6E10 was 0.000152)
-SEED_NOISE_FLOOR = None       # S6E11: set in Phase 1 (S6E10 was 0.000039)
+PUBLIC_PAIRED_SD = 0.000787   # A0 vs A0s1, split_resolution.py, Phase 1 (S6E10: 0.000152)
+SEED_NOISE_FLOOR = 0.000133   # SD of OOF over 6 A0 seeds, Phase 1 (S6E10: 0.000039)
 
 
 def main():

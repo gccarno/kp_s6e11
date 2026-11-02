@@ -1,27 +1,24 @@
 # STATUS — S6E11 (credit-card fraud, ROC AUC)
 
-**Updated 2026-11-01 · Phase 0 (bootstrap) · deadline 2026-11-30 23:59 UTC (29 days)**
+**Updated 2026-11-02 · Phase 1 → Checkpoint 1 · deadline 2026-11-30 23:59 UTC (28 days)**
 
 | | |
 |---|---|
-| Champion | A0 raw LightGBM: OOF 0.94458 · public 0.94548 |
+| Champion | **L7** (LightGBM, 7 leaves): OOF 0.94660 · public 0.94724 |
 | Public LB top | 0.95161 (day 1) |
-| Instrument | seed floor: OOF SD 0.00013 · public SD 0.00036 (6 seeds); gate TBD |
-| Submissions | 6 (A0 + 5 seed twins) |
+| Instrument | OOF seed SD 0.00013 · public paired SD 0.00079 · slope 0.886 · σ 0.00047 |
+| Gate 1 | **+0.0005 OOF, proposed** (σ ÷ slope); re-fit after the Nov 3 slots, then freeze |
+| Submissions | 10 used Nov 2; 10 banked for Nov 3 (scheduler 23:15 UTC) |
 
-## Done
-- Data downloaded (train 699,960 · test 299,984 · original 20,000; 1.67% fraud; no NaNs).
-- Harness ported from S6E10; config/dataset adapted; 5% smoke runs OK (plain + teacher + origin rows).
-- S6E10 defects fixed: resubmits (CLI shows only 20 submissions → SDK paging + log guard), silent VM drift (`vm_sync.sh`), tag collisions, TFM cost guard, `predict_private.py`. 16 tests pass.
-- Generic parts moved to user-level skills: kaggle-playbook, kaggle-cli, kaggle-submission-scheduler, kaggle-contest-bootstrap.
+## Phase 1 findings
+- No duplicates, drift or label copying from the original.
+- Smaller trees win: 7 leaves is +0.0020 over A0. Logistic regression is close behind, so the signal is mostly additive.
+- **customer_age is a lookup** the trees can't read (residual 5.4 even under L7). As a raw categorical it overfit (AGEC −0.0005, prediction failed).
+- CatBoost +0.0013, XGBoost +0.0009 at defaults.
 
-- A0 on laptop, oci-free and a Kaggle kernel: bit-identical. A0 + 5 seed twins submitted.
-- Dashboard: https://claude.ai/artifact/AK3ntv2PnY1a4YkYEEWMfV (EDA tab rebuilt for fraud).
-
-## Waiting on the user (Checkpoint 0)
-- (done) Scheduler cron installed on oci-free by the user, 2026-11-02: 23:15 UTC daily.
-- Approve Phase 1 (EDA, calibration batch, freezing the gate).
+## Waiting on the user (Checkpoint 1)
+- Approve Gate 1 = +0.0005 OOF (re-fit with Nov 3 pairs before freezing).
+- Approve Phase 2: age encodings on the L7 base, teacher, fraud features.
 
 ## Open items
-- Public seed SD 0.00036: public deltas below ~0.001 are unreadable; judge on OOF.
-- A0 early-stops at ~150-200 rounds: capacity and learning rate are the obvious first calibration points.
+- Dashboard: https://claude.ai/artifact/AK3ntv2PnY1a4YkYEEWMfV

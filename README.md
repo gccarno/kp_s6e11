@@ -44,10 +44,15 @@ The harness was ported from `../kaggle_playground_s6e10` (see the `kaggle-contes
 
 | Number | Value | Source |
 |---|---|---|
-| Seed-noise floor (\|OOF(A0) − OOF(A0s)\|) | TBD | Phase 1 |
-| Paired dAUC SD, seed-twin pair | TBD | `split_resolution.py` |
-| OOF→public slope, residual σ | TBD | `oof_lb_fit.py` (≥ 10 pairs) |
-| **SHIPPING GATE** (σ ÷ slope) | TBD — frozen at Checkpoint 1 | |
+| Seed-noise floor | **OOF SD 0.000133** over 6 A0 seeds (range 0.00036); public SD 0.00036 (range 0.00094). S6E10: 0.000039 | batch 1 |
+| Paired dAUC SD, seed-twin pair (A0 vs A0s1) | public **0.000787** · private **0.000370** · full OOF 0.000220 | `split_resolution.py`, 400 boots |
+| OOF→public fit, 10 pairs | slope **0.886**, residual σ **0.000473**, Spearman 0.90 | `oof_lb_fit.py`, 2026-11-02 |
+| **SHIPPING GATE** (σ ÷ slope) | **+0.0005 OOF — PROPOSED at Checkpoint 1**; re-fit after the Nov 3 slots (≥ 18 pairs), then frozen | |
+
+How to read these:
+- **A public delta below about 0.0008 is unreadable**, and a single public score is good to about ±0.0034. Judge on OOF.
+- The private split resolves about 2× better than public (0.00037), but that is still 2.5× S6E10's, so expect real shake-up room among near-equal models.
+- The gate is 4× the OOF seed SD. Probes smaller than +0.0005 can still be real; they go to Gate 2 (blend ADD/SWAP), never to a solo ship.
 
 ## 5. Standing decisions (2026-11-01)
 
@@ -108,3 +113,24 @@ Plan of record: `C:\Users\gccar\.claude\plans\i-am-starting-another-sprightly-ga
 - Degraded points (spread for the OOF→LB fit): D1 (no age), D2 (no flags), D3 (no categoricals).
 - Family points: X1 (XGBoost), G1 (logistic regression); K1 (CatBoost) on a Kaggle kernel.
 - After the batch: `oof_lb_fit.py` (≥ 10 pairs), `split_resolution.py` (A0 vs A0s1), then freeze Gate 1 = max(σ/slope, seed floor) at Checkpoint 1.
+
+**Calibration results (2026-11-02)** — OOF Δ vs A0 0.94458:
+
+| Run | OOF | Δ | Public |
+|---|---|---|---|
+| L7 (num_leaves 7) | 0.946601 | **+0.0020** | 0.94724 |
+| L15 | 0.945992 | +0.0014 | banked |
+| LR02 (lr 0.02) | 0.945860 | +0.0013 | banked |
+| K1 CatBoost (kernel) | 0.945847 | +0.0013 | banked |
+| X1 XGBoost | 0.945483 | +0.0009 | banked |
+| MC200 | 0.945102 | +0.0005 | banked |
+| **AGEC** (age as categorical) | 0.944115 | **−0.0005** | banked |
+| L255 | 0.942629 | −0.0020 | banked |
+| G1 logistic | 0.941706 | −0.0029 | 0.94221 |
+| D1 no age | 0.939084 | −0.0055 | banked |
+| D3 no categoricals | 0.931033 | −0.0135 | 0.93364 |
+| D2 no flags | 0.912623 | −0.0320 | 0.91753 |
+
+- **Capacity is the first lever.** Smaller trees win monotonically (255 → 63 → 15 → 7 leaves: 0.9426 → 0.9446 → 0.9460 → 0.9466). Logistic regression is only 0.003 behind GBDT, so the signal is largely additive with few deep interactions. Under L7 the flag residuals fall from 3–6 to ~1.0–1.3, so **the flags' leftover signal at A0 was overfitting, not missing information.**
+- **AGEC failed its pre-registered expectation.** Mechanism: in 63-leaf trees, LightGBM's categorical split partitions the 64 ages by in-fold gradient statistics, and with ~180 frauds per age that partition fits noise. **Age is still a lookup**: residual chi2/df on age is 5.4 even under L7 (14.2 under logistic regression), and dropping age costs 0.0055 (D1). The next test is a smoothed in-fold target encoding of age on the L7 base (Phase 2).
+- Families: CatBoost +0.0013 and XGBoost +0.0009 at their defaults; both are diversity candidates for Phase 3–4.
