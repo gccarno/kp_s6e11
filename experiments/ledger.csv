@@ -1,20 +1,22 @@
 run_tag,phase,axis,twin,role,verdict,one_liner
-A0,0,baseline,,baseline,CHAMPION,"Raw LightGBM on 24 raw columns. OOF 0.94458, public 0.94548. Early-stops at ~150-200 rounds: 63 leaves overfits the rare class fast."
+A0,0,baseline,,baseline,BASELINE,"Raw LightGBM on 24 raw columns. OOF 0.94458, public 0.94548. Early-stops at ~150-200 rounds: 63 leaves overfits the rare class fast."
 A0k,0,parity,A0,parity,PARITY OK,"A0 on a Kaggle CPU kernel: identical fold AUCs, OOF matches the VM to float precision (NOSUBMIT)."
 A0s1,1,seed-noise,A0,calibration,CALIBRATION,"Seed twin of A0 (6 seeds: OOF SD 0.00013, public SD 0.00035)."
 A0s2,1,seed-noise,A0,calibration,CALIBRATION,"Seed twin of A0 (6 seeds: OOF SD 0.00013, public SD 0.00035)."
 A0s3,1,seed-noise,A0,calibration,CALIBRATION,"Seed twin of A0 (6 seeds: OOF SD 0.00013, public SD 0.00035)."
 A0s4,1,seed-noise,A0,calibration,CALIBRATION,"Seed twin of A0 (6 seeds: OOF SD 0.00013, public SD 0.00035)."
 A0s5,1,seed-noise,A0,calibration,CALIBRATION,"Seed twin of A0 (6 seeds: OOF SD 0.00013, public SD 0.00035)."
-AGEC,1,age-lookup,A0,probe,RUNNING,customer_age also as a categorical: the lookup probe (age rates are jagged; residual chi2/df 6.5).
-L15,1,capacity,A0,calibration,RUNNING,num_leaves 15.
-L7,1,capacity,A0,calibration,RUNNING,num_leaves 7.
-L255,1,capacity,A0,calibration,RUNNING,num_leaves 255.
-LR02,1,capacity,A0,calibration,RUNNING,learning_rate 0.02.
-MC200,1,capacity,A0,calibration,RUNNING,min_child_samples 200.
-D1,1,degraded,A0,calibration,RUNNING,Drop customer_age.
-D2,1,degraded,A0,calibration,RUNNING,Drop the 6 risk flags.
-D3,1,degraded,A0,calibration,RUNNING,Drop the 5 categoricals.
-X1,1,family,A0,calibration,RUNNING,XGBoost on raw columns.
-G1,1,family,A0,calibration,RUNNING,Logistic regression on raw columns.
-K1,1,family,A0,calibration,RUNNING,CatBoost on raw columns (Kaggle kernel).
+AGEC,1,age-lookup,A0,probe,FAILED,"customer_age as a categorical: OOF 0.94412 (-0.0005). Prediction failed: a 64-level categorical split in 63-leaf trees overfits per-age noise. Age stays a lookup (chi2/df 5.4 even under L7)."
+L15,1,capacity,A0,calibration,CALIBRATION,"num_leaves 15: OOF 0.94599 (+0.0014)."
+L7,1,capacity,A0,calibration,CHAMPION,"num_leaves 7: OOF 0.94660 (+0.0020), public 0.94724. Small trees fit this rare target best; flag residuals drop to ~1."
+L255,1,capacity,A0,calibration,CALIBRATION,"num_leaves 255: OOF 0.94263 (-0.0020)."
+LR02,1,capacity,A0,calibration,CALIBRATION,"learning_rate 0.02: OOF 0.94586 (+0.0013)."
+MC200,1,capacity,A0,calibration,CALIBRATION,"min_child_samples 200: OOF 0.94510 (+0.0005)."
+D1,1,degraded,A0,calibration,CALIBRATION,"No customer_age: OOF 0.93908 (-0.0055)."
+D2,1,degraded,A0,calibration,CALIBRATION,"No flags: OOF 0.91262 (-0.032), public 0.91753."
+D3,1,degraded,A0,calibration,CALIBRATION,"No categoricals: OOF 0.93103 (-0.0135), public 0.93364."
+X1,1,family,A0,calibration,CALIBRATION,"XGBoost: OOF 0.94548 (+0.0009)."
+G1,1,family,A0,calibration,CALIBRATION,"Logistic regression: OOF 0.94171 (-0.0029), public 0.94221. Close to GBDT: the signal is largely additive."
+K1,1,family,A0,calibration,CALIBRATION,"CatBoost: OOF 0.94585 (+0.0013) on a Kaggle kernel."
+L7s1,1,seed-noise,L7,calibration,RUNNING,L7 at a new model seed (seed floor at the champion).
+L7s2,1,seed-noise,L7,calibration,RUNNING,L7 at a new model seed (seed floor at the champion).
