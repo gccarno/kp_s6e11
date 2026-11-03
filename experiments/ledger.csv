@@ -25,13 +25,22 @@ T2,2,teacher,L7,probe,NULL,-0.00004: teacher null; 339 original frauds too few.
 O1,2,origin,L7,probe,FAILED,-0.00042: original rows hurt.
 F1,2,fraud-fe,L7,probe,NULL,+0.00008: flag count null.
 F2,2,fraud-fe,L7,probe,GATE2-CANDIDATE,+0.00022: below gate.
-C1,2,capacity,L7,probe,CHAMPION,+0.00078 vs L7: 4 leaves; capacity trend continues.
+C1,2,capacity,L7,probe,SUPERSEDED,+0.00078 vs L7: 4 leaves; capacity trend continues.
 C2,2,capacity,L7,probe,BELOW-GATE,+0.00029: lr 0.02 on L7.
-T4,2,lookup,C1,probe,RUNNING,Age TE on C1.
-T5,2,lookup,C1,probe,RUNNING,hours_since_last_txn TE on C1.
-N3,2,capacity,C1,probe,RUNNING,num_leaves 3.
-N2,2,capacity,C1,probe,RUNNING,Stumps (num_leaves 2).
-F3,2,fraud-fe,C1,probe,RUNNING,Frequency of 4 numerics on C1.
-C3,2,capacity,C1,probe,RUNNING,C1 with lr 0.02.
-C1s1,2,seed-noise,C1,calibration,RUNNING,Seed twin of C1.
-C1s2,2,seed-noise,C1,calibration,RUNNING,Seed twin of C1.
+T4,2,lookup,C1,probe,NEAR-GATE,+0.00046 vs C1: replicates T1; age TE ~+0.0005.
+T5,2,lookup,C1,probe,CHAMPION,+0.00081 vs C1: hours TE; residual 1.44 over 1850 groups was z=13.
+N3,2,capacity,C1,probe,BELOW-GATE,+0.00028: 3 leaves; trend flattening.
+N2,2,capacity,C1,probe,FAILED,-0.00079: stumps; interactions worth ~0.0008.
+F3,2,fraud-fe,C1,probe,NULL,+0.00003: frequency null on C1.
+C3,2,capacity,C1,probe,NULL,-0.00009: lr 0.02 on C1.
+C1s1,2,seed-noise,C1,calibration,CALIBRATION,Seed twin of C1 (0.947378/0.947202/0.947316).
+C1s2,2,seed-noise,C1,calibration,CALIBRATION,Seed twin of C1 (0.947378/0.947202/0.947316).
+T6,2,lookup,T5,probe,RUNNING,T5 + age TE.
+T7,2,lookup,T5,probe,RUNNING,T5 + merchant_risk_score TE.
+T8,2,lookup,T5,probe,RUNNING,T5 + balance TE.
+T9,2,lookup,T5,probe,RUNNING,T5 + amount TE.
+T10,2,lookup,T5,probe,RUNNING,T5 + distance TE.
+N3b,2,capacity,T5,probe,RUNNING,T5 with 3 leaves.
+S1,2,lookup,T5,probe,RUNNING,T5 te_smooth 5.
+S2,2,lookup,T5,probe,RUNNING,T5 te_smooth 100.
+T5s1,2,seed-noise,T5,calibration,RUNNING,Seed twin of T5.

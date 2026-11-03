@@ -8,6 +8,9 @@ value and compare their per-group means with what calibrated noise allows:
 
 chi2/df near 1 means the model has already used the column's values. Well above 1 means
 the values carry label information the model misses: it's a lookup the model can't see.
+Read the z column, not the ratio alone: under noise chi2/df has SD sqrt(2/df), so 1.44 over
+1850 groups is z=13 (S6E11 T5, hours_since_last_txn, +0.0008 when target-encoded) while
+1.03 over 43 groups is nothing.
 Groups with fewer than --min-n rows are skipped. This is the CONDITIONED test, so it asks
 about what is left after the model, not about raw variance (the T20 lesson, README
 Phase 3).
@@ -69,7 +72,8 @@ def main():
             key = key + "|" + tr[c].map(str)
         rows.append((name, *chi2_df(key.to_numpy(), r, v, a.min_n)))
     for name, n, x in sorted(rows, key=lambda t: -np.nan_to_num(t[2])):
-        print(f"  {name:<34} groups {n:>6}  chi2/df {x:6.2f}")
+        z = (x - 1) / np.sqrt(2 / n) if n else np.nan   # chi2/df under H0 has SD sqrt(2/df)
+        print(f"  {name:<34} groups {n:>6}  chi2/df {x:6.2f}  z {z:6.1f}")
 
 
 if __name__ == "__main__":

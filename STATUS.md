@@ -1,23 +1,23 @@
 # STATUS — S6E11 (credit-card fraud, ROC AUC)
 
-**Updated 2026-11-03 · Phase 2 (batch 4 running) · deadline 2026-11-30 23:59 UTC (27 days)**
+**Updated 2026-11-03 · Phase 2 (batch 5 running) · deadline 2026-11-30 23:59 UTC (27 days)**
 
 | | |
 |---|---|
-| Champion | **C1** (LightGBM, 4 leaves): OOF 0.94738 · public pending tonight |
-| Previous | L7 (7 leaves): OOF 0.94660 · public 0.94724 |
+| Champion | **T5** (4 leaves + smoothed TE of hours_since_last_txn): OOF 0.94818 |
+| Previous | C1 (4 leaves) 0.94738 (seed mean 0.94730) · L7 0.94660 / public 0.94724 |
 | Instrument | OOF seed SD 0.00013 · public paired SD 0.00079 · slope 0.886 · σ 0.00047 |
 | Gate 1 | **+0.0005 OOF, proposed**; re-fit after tonight's scores (8 calibration runs + C2 + C1), then freeze |
 | Submissions | Scheduler 23:15 UTC: 8 queued calibration runs, then C2, C1 |
 
 ## Phase 2 so far
-- **Smaller trees keep winning:** 63 → 7 → 4 leaves, each step better. The signal is close to a sum of one-column effects.
-- **Age target encoding works** (T1 +0.00049 on L7, at the gate), where age as a raw categorical failed.
-- Original dataset not useful: the teacher was null and appending its rows hurt (339 frauds is too few).
-- Flag count: null. Frequency columns: +0.0002 (a blend candidate).
+- **Target-encoding hours_since_last_txn: +0.0008** (T5, champion). Its leftover signal looked weak (1.44× noise) but was z = 13 over 1,850 values. Lesson: rank by z.
+- **Age TE replicated twice at +0.0005**, right at the gate.
+- Capacity optimum is 3–4 leaves; stumps lose 0.0008, so some interactions matter.
+- Null or closed: teacher, original rows, flag count, frequency columns, lower learning rate.
 
-## Running now (oci-free, batch 4, strict twins of C1)
-T4 age TE, T5 hours TE, N3 / N2 (3 leaves, stumps), F3 frequency, C3 lr 0.02, C1s1/C1s2 seed twins.
+## Running now (oci-free, batch 5, strict twins of T5)
+T6 + age TE · T7–T10 TE of merchant_risk / balance / amount / distance · N3b 3 leaves · S1/S2 smoothing 5/100 · T5s1 seed twin.
 
 ## Open items
 - Dashboard: https://claude.ai/artifact/AK3ntv2PnY1a4YkYEEWMfV

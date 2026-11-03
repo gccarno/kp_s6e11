@@ -172,3 +172,25 @@ All are strict twins of **C1** (0.947378). Gate 1 (proposed): ≥ 0.947878.
 - F3: frequency on C1.
 - C3: lr 0.02.
 - C1s1/C1s2: seed twins.
+
+**Batch 4 results (2026-11-03)** — vs C1 0.947378. The C1 seeds are 0.947378 / 0.947202 / 0.947316 (mean 0.947299, SD 0.00009), so C1 was a slightly high draw.
+
+| Run | OOF | Δ vs C1 | Verdict |
+|---|---|---|---|
+| **T5** TE hours_since_last_txn | **0.948183** | **+0.00081** | **PASSES → champion** (+0.00088 vs the C1 seed mean) |
+| T4 TE customer_age | 0.947837 | +0.00046 | at the gate again; replicates T1 (+0.00049) |
+| N3 num_leaves 3 | 0.947661 | +0.00028 | below gate; the capacity trend is flattening |
+| F3 freq | 0.947406 | +0.00003 | null (F2's +0.0002 on L7 does not replicate) |
+| C3 lr 0.02 | 0.947289 | −0.00009 | null |
+| N2 stumps | 0.946592 | −0.00079 | interactions are worth ~0.0008; 3–4 leaves is the optimum |
+
+- **The pre-registration miss teaches something.** I expected T5 to be "small" because hours' residual chi2/df was only 1.44. But over 1,850 groups the null SD of chi2/df is √(2/1850) = 0.033, so 1.44 is z = 13, overwhelming evidence. `residual_lookup.py` now prints z. Under T5 the hours residual vanishes; age is z = 19.6; merchant_risk_score 3.6, balance 3.8, amount 3.0, distance 2.6.
+- **Age TE has replicated twice at +0.0005**, right at the gate. Gate 1 is still proposed. It will be re-fit tonight; if the re-fit lands at or below 0.00046, age passes on its own, and either way T6 tests it on T5.
+
+### 2026-11-03 — Batch 5 pre-registered (`scripts/batch5_t5base.sh`)
+All are strict twins of **T5** (0.948183); the gate is ≥ 0.948683.
+- T6: + age TE.
+- T7–T10: + TE of merchant_risk_score / balance / amount / distance. These are ranked by residual z; T10 is expected null.
+- N3b: 3 leaves.
+- S1/S2: te_smooth 5 / 100.
+- T5s1: seed twin.
