@@ -44,7 +44,7 @@ N3b,2,capacity,T5,probe,BELOW-GATE,+0.00026: 3 leaves on T5 (replicates N3).
 S1,2,lookup,T5,probe,NULL,-0.00008: te_smooth 5.
 S2,2,lookup,T5,probe,NULL,-0.00007: te_smooth 100.
 T5s1,2,seed-noise,T5,calibration,CALIBRATION,Seed twin of T5: 0.947792 (T5 0.948183; diff 0.00039).
-T5b,2,seed-noise,T5,base,RUNNING,T5 seed-bagged x3.
-T6b,2,lookup,T5b,probe,RUNNING,Bagged age-TE decision.
-N3c,2,capacity,T6b,probe,RUNNING,Bagged 3 leaves.
-T5s2,2,seed-noise,T5,calibration,RUNNING,Seed twin of T5.
+T5b,2,seed-noise,T5,base,BASE,0.948232: T5 seed-bagged x3 (+0.00026 vs T5 seed mean 0.947976).
+T6b,2,lookup,T5b,probe,NEAR-GATE,+0.00038 vs T5b: 4th age-TE replication (mean +0.00044).
+N3c,2,capacity,T6b,probe,CANDIDATE,0.948823 best OOF: T6b with 3 leaves (+0.00021; 3rd replication). Checkpoint 2 decision.
+T5s2,2,seed-noise,T5,calibration,CALIBRATION,Seed twin of T5: 0.947953 (T5 seeds SD 0.00020).

@@ -217,3 +217,12 @@ Effects are now ~0.0003–0.0005, comparable to the single-seed noise at T5. So 
 - T6b: + age TE, the decision.
 - N3c: T6b with 3 leaves.
 - T5s2: a third T5 seed, to measure the noise.
+
+**Batch 6 results (2026-11-03, seed-bagged ×3)**
+- T5b 0.948232. The T5 single seeds are 0.948183 / 0.947792 / 0.947953 (mean 0.947976, SD 0.00020). Bagging gives +0.00026 over the seed mean.
+- **T6b (+ age TE) 0.948614, +0.00038 vs T5b.** That is the 4th replication: +0.00049, +0.00046, +0.00041, +0.00038 (mean +0.00044). It is never above the proposed +0.0005 gate in a single twin, but four independent twins with a mechanism (age z = 20) put it far beyond noise.
+- **N3c (3 leaves) 0.948823, +0.00021 vs T6b.** That is the 3rd replication: +0.00028, +0.00026, +0.00021. Best OOF to date.
+- Queued for Nov 4 (after tonight's 10): N3c, T6b, T5b.
+
+### Checkpoint 2 (2026-11-03): representation
+Proposed adopted representation: **LightGBM, 3–4 leaves, seed_bag 3, plus smoothed in-fold TE of `hours_since_last_txn` and `customer_age`** (N3c, OOF 0.948823; +0.0042 over A0). The open decision is whether a replicated sub-gate effect can be adopted (see STATUS).
