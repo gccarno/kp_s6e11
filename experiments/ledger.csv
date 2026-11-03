@@ -20,3 +20,10 @@ G1,1,family,A0,calibration,CALIBRATION,"Logistic regression: OOF 0.94171 (-0.002
 K1,1,family,A0,calibration,CALIBRATION,"CatBoost: OOF 0.94585 (+0.0013) on a Kaggle kernel."
 L7s1,1,seed-noise,L7,calibration,CALIBRATION,"Seed twin of L7 (L7 seeds: 0.946601, 0.946555, 0.946723)."
 L7s2,1,seed-noise,L7,calibration,CALIBRATION,"Seed twin of L7 (L7 seeds: 0.946601, 0.946555, 0.946723)."
+T1,2,lookup,L7,probe,RUNNING,Smoothed in-fold TE of customer_age on L7.
+T2,2,teacher,L7,probe,RUNNING,Original-data teacher logit on L7.
+O1,2,origin,L7,probe,RUNNING,Original rows appended to training folds.
+F1,2,fraud-fe,L7,probe,RUNNING,Count of risk flags set.
+F2,2,fraud-fe,L7,probe,RUNNING,Train+test frequency of 4 high-card numerics.
+C1,2,capacity,L7,probe,RUNNING,num_leaves 4.
+C2,2,capacity,L7,probe,RUNNING,L7 with learning_rate 0.02.

@@ -1,6 +1,6 @@
 # STATUS — S6E11 (credit-card fraud, ROC AUC)
 
-**Updated 2026-11-02 · Phase 1 → Checkpoint 1 · deadline 2026-11-30 23:59 UTC (28 days)**
+**Updated 2026-11-02 · Phase 2 (started; batch 3 running) · deadline 2026-11-30 23:59 UTC (28 days)**
 
 | | |
 |---|---|
@@ -16,9 +16,9 @@
 - **customer_age is a lookup** the trees can't read (residual 5.4 even under L7). As a raw categorical it overfit (AGEC −0.0005, prediction failed).
 - CatBoost +0.0013, XGBoost +0.0009 at defaults.
 
-## Waiting on the user (Checkpoint 1)
-- Approve Gate 1 = +0.0005 OOF (re-fit with Nov 3 pairs before freezing).
-- Approve Phase 2: age encodings on the L7 base, teacher, fraud features.
+## Running now
+- Batch 3 on oci-free (strict twins of L7): T1 age target-encoding, T2 teacher, O1 original rows, F1 flag count, F2 frequency, C1 4 leaves, C2 lr 0.02.
+- Gate 1 is still proposed. It gets re-fit after the Nov 3 scores land, then frozen.
 
 ## Open items
 - Dashboard: https://claude.ai/artifact/AK3ntv2PnY1a4YkYEEWMfV

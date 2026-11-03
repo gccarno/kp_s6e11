@@ -6,3 +6,7 @@ age-lookup,open,AGEC,"customer_age behaves like a key (jagged per-age fraud rate
 capacity,open,"L7 L15 LR02","Smaller trees win monotonically (7 leaves +0.0020). Signal is mostly additive."
 degraded,open,,Deliberately weaker models: spread for the OOF->public fit.
 family,open,,"XGBoost, logistic regression, CatBoost on raw columns."
+lookup,open,,customer_age: residual chi2/df 5.4 under L7; AGEC (categorical) failed; T1 tests smoothed TE.
+teacher,open,,Original-data teacher (339 frauds).
+origin,open,,Original rows as extra training data.
+fraud-fe,open,,"Flag count, frequency encodings."

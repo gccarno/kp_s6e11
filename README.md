@@ -134,3 +134,16 @@ Plan of record: `C:\Users\gccar\.claude\plans\i-am-starting-another-sprightly-ga
 - **Capacity is the first lever.** Smaller trees win monotonically (255 → 63 → 15 → 7 leaves: 0.9426 → 0.9446 → 0.9460 → 0.9466). Logistic regression is only 0.003 behind GBDT, so the signal is largely additive with few deep interactions. Under L7 the flag residuals fall from 3–6 to ~1.0–1.3, so **the flags' leftover signal at A0 was overfitting, not missing information.**
 - **AGEC failed its pre-registered expectation.** Mechanism: in 63-leaf trees, LightGBM's categorical split partitions the 64 ages by in-fold gradient statistics, and with ~180 frauds per age that partition fits noise. **Age is still a lookup**: residual chi2/df on age is 5.4 even under L7 (14.2 under logistic regression), and dropping age costs 0.0055 (D1). The next test is a smoothed in-fold target encoding of age on the L7 base (Phase 2).
 - Families: CatBoost +0.0013 and XGBoost +0.0009 at their defaults; both are diversity candidates for Phase 3–4.
+
+### 2026-11-02 — Phase 2 start (user approved). Batch 3 pre-registered (`scripts/batch3_phase2a.sh`)
+All are strict twins of the champion **L7** (OOF 0.946601). Gate 1 (proposed) is **+0.0005 OOF**, i.e. a run must reach ≥ 0.94710 to replace L7. Runs below the gate still go to Gate 2 (blend ADD/SWAP) at Phase 3–4. All are banked for the scheduler.
+
+| Tag | Change | Hypothesis / mechanism | Expect |
+|---|---|---|---|
+| T1 | `te_cols:[customer_age]` | Age is a lookup (L7 residual chi2/df 5.4). A smoothed in-fold per-age rate is one monotone column, not a noisy 64-way split (the failure mode of AGEC). | gain |
+| T2 | `teacher` | The original's decision function denoises the label. Only 339 original frauds. | small |
+| O1 | `use_origin_extra` | 20k extra rows (vs 560k) | null |
+| F1 | `fe_flag_count` | Fraud rises with the number of flags; one additive column saves a 7-leaf tree several splits. | small |
+| F2 | `freq_cols` on 4 high-card numerics | Generator artefacts in value frequency. Residuals say none (chi2/df ≈ 1). | null |
+| C1 | `num_leaves 4` | The capacity trend continues below 7. | ? |
+| C2 | L7 + `learning_rate 0.02` | LR02's +0.0013 at A0 stacks on L7. | small gain |
