@@ -147,3 +147,28 @@ All are strict twins of the champion **L7** (OOF 0.946601). Gate 1 (proposed) is
 | F2 | `freq_cols` on 4 high-card numerics | Generator artefacts in value frequency. Residuals say none (chi2/df ≈ 1). | null |
 | C1 | `num_leaves 4` | The capacity trend continues below 7. | ? |
 | C2 | L7 + `learning_rate 0.02` | LR02's +0.0013 at A0 stacks on L7. | small gain |
+
+**Batch 3 results (2026-11-03)** — OOF Δ vs L7 0.946601:
+
+| Run | OOF | Δ | Verdict |
+|---|---|---|---|
+| C1 num_leaves 4 | 0.947378 | **+0.00078** | **PASSES Gate 1 → champion** |
+| T1 age TE | 0.947089 | +0.00049 | at the gate (miss by 0.00001); real (3.7× seed SD) |
+| C2 lr 0.02 | 0.946893 | +0.00029 | below gate |
+| F2 freq | 0.946818 | +0.00022 | below gate; Gate 2 candidate |
+| F1 flag count | 0.946677 | +0.00008 | null |
+| T2 teacher | 0.946566 | −0.00004 | null (339 original frauds is too few) |
+| O1 origin rows | 0.946179 | −0.00042 | harmful |
+
+- The capacity trend continues: 63 → 7 → 4 leaves each help. Under C1 the age residual is still 4.3 and `hours_since_last_txn` is 1.44; everything else is ≈ 1.0.
+- The smoothed TE worked where the categorical (AGEC) failed: the same information, but one shrunken column instead of a noisy 64-way partition.
+- The original dataset is not useful this month (teacher null, rows harmful). This differs from S6E10, which had a bigger original and label flips as the noise model.
+
+### 2026-11-03 — Batch 4 pre-registered (`scripts/batch4_c1base.sh`)
+All are strict twins of **C1** (0.947378). Gate 1 (proposed): ≥ 0.947878.
+- T4: age TE on C1 (expect about +0.0005).
+- T5: hours TE (small).
+- N3, N2: 3 leaves and stumps. N2 also measures how much the interactions are worth.
+- F3: frequency on C1.
+- C3: lr 0.02.
+- C1s1/C1s2: seed twins.
