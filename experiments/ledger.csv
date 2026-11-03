@@ -35,12 +35,16 @@ F3,2,fraud-fe,C1,probe,NULL,+0.00003: frequency null on C1.
 C3,2,capacity,C1,probe,NULL,-0.00009: lr 0.02 on C1.
 C1s1,2,seed-noise,C1,calibration,CALIBRATION,Seed twin of C1 (0.947378/0.947202/0.947316).
 C1s2,2,seed-noise,C1,calibration,CALIBRATION,Seed twin of C1 (0.947378/0.947202/0.947316).
-T6,2,lookup,T5,probe,RUNNING,T5 + age TE.
-T7,2,lookup,T5,probe,RUNNING,T5 + merchant_risk_score TE.
-T8,2,lookup,T5,probe,RUNNING,T5 + balance TE.
-T9,2,lookup,T5,probe,RUNNING,T5 + amount TE.
-T10,2,lookup,T5,probe,RUNNING,T5 + distance TE.
-N3b,2,capacity,T5,probe,RUNNING,T5 with 3 leaves.
-S1,2,lookup,T5,probe,RUNNING,T5 te_smooth 5.
-S2,2,lookup,T5,probe,RUNNING,T5 te_smooth 100.
-T5s1,2,seed-noise,T5,calibration,RUNNING,Seed twin of T5.
+T6,2,lookup,T5,probe,NEAR-GATE,+0.00041 vs T5: 3rd age-TE replication.
+T7,2,lookup,T5,probe,NULL,-0.00003: merchant_risk TE (z=3.6).
+T8,2,lookup,T5,probe,NULL,+0.00008: balance TE (z=3.8).
+T9,2,lookup,T5,probe,NULL,-0.00020: amount TE (z=3.0).
+T10,2,lookup,T5,probe,NULL,-0.00011: distance TE (z=2.6).
+N3b,2,capacity,T5,probe,BELOW-GATE,+0.00026: 3 leaves on T5 (replicates N3).
+S1,2,lookup,T5,probe,NULL,-0.00008: te_smooth 5.
+S2,2,lookup,T5,probe,NULL,-0.00007: te_smooth 100.
+T5s1,2,seed-noise,T5,calibration,CALIBRATION,Seed twin of T5: 0.947792 (T5 0.948183; diff 0.00039).
+T5b,2,seed-noise,T5,base,RUNNING,T5 seed-bagged x3.
+T6b,2,lookup,T5b,probe,RUNNING,Bagged age-TE decision.
+N3c,2,capacity,T6b,probe,RUNNING,Bagged 3 leaves.
+T5s2,2,seed-noise,T5,calibration,RUNNING,Seed twin of T5.

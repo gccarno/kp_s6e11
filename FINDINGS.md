@@ -11,3 +11,6 @@ The leftover signal on `hours_since_last_txn` under C1 was only 1.44× noise (ch
 
 ## 5. The capacity optimum is 3–4 leaves (2026-11-03)
 63 → 15 → 7 → 4 leaves each improve OOF, 3 is flat, and stumps (2 leaves, no interactions) lose 0.0008. So the target is close to additive, with a small but real interaction component. Trees bigger than that spend their splits fitting noise in the 1.7% positive class.
+
+## 6. Residual z of about 3 is not enough (2026-11-03)
+I target-encoded four columns with residual z between 2.6 and 3.8 (merchant risk score, balance, amount, distance), and all four came out null or slightly harmful. The two columns that paid had z of 13 (hours, +0.0008) and 20 (age, about +0.0004). A model that isn't perfectly specified inflates chi2/df a little on every column, so a few-SD excess is the floor, not a signal. **Working threshold: z ≳ 10.**

@@ -6,7 +6,7 @@ age-lookup,open,AGEC,"customer_age behaves like a key (jagged per-age fraud rate
 capacity,open,L7 C1,63>15>7>4 improve; 3 +0.0003; stumps -0.0008. Optimum 3-4 leaves; lr null.
 degraded,open,,Deliberately weaker models: spread for the OOF->public fit.
 family,open,,"XGBoost, logistic regression, CatBoost on raw columns."
-lookup,open,T1 T4 T5,"hours TE +0.0008 (champion T5); age TE +0.0005 replicated; next: age on T5, 4 weak numerics."
+lookup,open,T1 T4 T5 T6,hours TE +0.0008 (T5); age TE +0.0004-0.0005 x3; z~3 numerics null. Remaining: age decision (bagged).
 teacher,closed,,T2 null: original has only 339 frauds.
 origin,closed,,O1 -0.0004: original rows hurt.
 fraud-fe,closed,,Flag count null; frequency null on C1.

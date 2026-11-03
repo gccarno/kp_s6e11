@@ -194,3 +194,26 @@ All are strict twins of **T5** (0.948183); the gate is ≥ 0.948683.
 - N3b: 3 leaves.
 - S1/S2: te_smooth 5 / 100.
 - T5s1: seed twin.
+
+**Batch 5 results (2026-11-03)** — vs T5 0.948183. T5's seed twin T5s1 scored 0.947792 (−0.00039), so T5 is probably a high draw. The TE inner folds are seeded by cv_seed + fold, so this is model noise, not encoding noise.
+
+| Run | OOF | Δ vs T5 | Verdict |
+|---|---|---|---|
+| T6 + age TE | 0.948594 | +0.00041 | near the gate, **3rd replication** (+0.00049, +0.00046, +0.00041) |
+| N3b 3 leaves | 0.948440 | +0.00026 | below gate (replicates N3 +0.00028) |
+| T8 balance TE | 0.948266 | +0.00008 | null |
+| T7 merchant_risk TE | 0.948154 | −0.00003 | null |
+| S2 smooth 100 | 0.948115 | −0.00007 | null |
+| S1 smooth 5 | 0.948102 | −0.00008 | null |
+| T10 distance TE | 0.948069 | −0.00011 | null |
+| T9 amount TE | 0.947980 | −0.00020 | null / slightly harmful |
+
+- **Residual z of about 3 doesn't pay.** Four columns at z 2.6–3.8 gave nothing when target-encoded, while hours (z = 13) gave +0.0008 and age (z = 20) about +0.0004. Model misspecification inflates chi2/df a little everywhere, so a working threshold is z ≳ 10. The lookup axis is now down to age.
+- Smoothing is flat between 5 and 100.
+
+### 2026-11-03 — Batch 6 pre-registered (`scripts/batch6_bagged.sh`)
+Effects are now ~0.0003–0.0005, comparable to the single-seed noise at T5. So the deciding twins are **seed-bagged** (seed_bag 3, which averages 3 model seeds per fold).
+- T5b: T5 bagged (the base).
+- T6b: + age TE, the decision.
+- N3c: T6b with 3 leaves.
+- T5s2: a third T5 seed, to measure the noise.

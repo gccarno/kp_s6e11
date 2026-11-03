@@ -1,6 +1,6 @@
 # STATUS — S6E11 (credit-card fraud, ROC AUC)
 
-**Updated 2026-11-03 · Phase 2 (batch 5 running) · deadline 2026-11-30 23:59 UTC (27 days)**
+**Updated 2026-11-03 · Phase 2 (batch 6 running) · deadline 2026-11-30 23:59 UTC (27 days)**
 
 | | |
 |---|---|
@@ -16,8 +16,14 @@
 - Capacity optimum is 3–4 leaves; stumps lose 0.0008, so some interactions matter.
 - Null or closed: teacher, original rows, flag count, frequency columns, lower learning rate.
 
-## Running now (oci-free, batch 5, strict twins of T5)
-T6 + age TE · T7–T10 TE of merchant_risk / balance / amount / distance · N3b 3 leaves · S1/S2 smoothing 5/100 · T5s1 seed twin.
+## Batch 5 (vs T5)
+- Age TE +0.00041: 3rd replication at about +0.00045, just under the gate.
+- TE of merchant risk / balance / amount / distance (residual z about 3): all null. Working threshold z ≳ 10.
+- 3 leaves +0.00026 (replicates). Smoothing 5 and 100: flat.
+- T5 seed twin −0.00039, so single-seed noise at T5 is about the size of the effects being tested.
+
+## Running now (oci-free, batch 6, seed-bagged ×3)
+T5b (base) · T6b + age TE (decision) · N3c 3 leaves · T5s2 seed twin.
 
 ## Open items
 - Dashboard: https://claude.ai/artifact/AK3ntv2PnY1a4YkYEEWMfV
