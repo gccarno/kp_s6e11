@@ -226,3 +226,34 @@ Effects are now ~0.0003–0.0005, comparable to the single-seed noise at T5. So 
 
 ### Checkpoint 2 (2026-11-03): representation
 Proposed adopted representation: **LightGBM, 3–4 leaves, seed_bag 3, plus smoothed in-fold TE of `hours_since_last_txn` and `customer_age`** (N3c, OOF 0.948823; +0.0042 over A0). The open decision is whether a replicated sub-gate effect can be adopted (see STATUS).
+
+### 2026-11-03: Checkpoint 2 held open (Phase 2 closure)
+The user asked whether we were getting ahead of ourselves. Partly yes: Checkpoint 2 was called before three exit tests were met. Those tests are a frozen Gate 1, a public score for the representation, and the residual loop closed on the new best model. Checkpoint 2 stays open until about Nov 5–6 (plan file, "Phase 2 closure").
+
+**Residual test on N3c (`d3c52c27`).**
+- Per-value keys are clean. The largest is merchant_risk_score at z 4.2. Hours (−3.2) and age (−2.3) are absorbed. No pair (column × category, age × everything, FLAGS tuple) reaches z 2.
+- **Digit keys are not clean.** Digits come from round(v×100), and the test is conditioned on N3c's OOF residuals.
+
+| key | groups | chi2/df | z |
+|---|---|---|---|
+| account_balance_usd thousands digit | 10 | 7.96 | **15.6** |
+| amount_usd tens-of-cents digit | 10 | 7.37 | **14.2** |
+| amount_usd cents (00–99) | 100 | 2.50 | **10.6** |
+| distance_from_home_km tens-of-hundredths | 10 | 4.82 | 8.5 |
+| merchant_risk_score units digit | 10 | 4.29 | 7.4 |
+| amount_usd units digit | 10 | 3.48 | 5.5 |
+
+These are the only keys above z 10. The per-value test can't see them because a digit pools thousands of distinct values. This was the Phase 2 plan item "amount rounding/digit features", which had never been run.
+
+**Batch 7 pre-registered (`scripts/batch7_digits.sh`).** These are strict twins of N3c.
+- New key `fe_digit_decimals` (default 0, so the old path is unchanged). It computes digits in exact integer arithmetic, so powers can be negative (cents).
+- All four runs use powers −2..3.
+
+| run | digits of | expectation |
+|---|---|---|
+| DG1 | amount_usd | |
+| DG2 | account_balance_usd | |
+| DG3 | distance_from_home_km | smaller |
+| DG4 | all of the above + merchant_risk_score | ≥ best single |
+
+Gate: +0.0005 OOF over N3c 0.948823, or the frozen Gate 1 once fitted.

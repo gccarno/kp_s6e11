@@ -62,6 +62,7 @@ DEFAULTS = {
     "freq_cols": [],                 # log1p(train+test value count)
     "fe_digit_cols": [],             # floor(v / 10^p) % 10 per power
     "fe_digit_powers": [0, 1, 2, 3],
+    "fe_digit_decimals": 0,          # >0: digits from round(v*10^dec) as integers; powers may go to -dec
     "fe_quant_cols": [],             # quantisation ladder floor(v / d)
     "fe_quant_divisors": [5, 25, 100],
     "fe_quant_divisors_by_col": {},
@@ -207,10 +208,16 @@ def base_features(train, test, cfg):
             df[f"freq_{c}"] = np.log1p(df[c].map(counts).astype(float).values)
         feats_num.append(f"freq_{c}")
 
+    dec = int(cfg["fe_digit_decimals"])
     for c in cfg["fe_digit_cols"]:
         for p in cfg["fe_digit_powers"]:
             for df in (tr, te):
-                df[f"digit_{c}_{p}"] = np.floor_divide(df[c].to_numpy(np.float64), 10.0 ** p) % 10
+                if dec == 0:
+                    df[f"digit_{c}_{p}"] = np.floor_divide(df[c].to_numpy(np.float64), 10.0 ** p) % 10
+                else:  # exact integer arithmetic so negative powers (cents) aren't float-truncated
+                    assert p >= -dec, (c, p, dec)
+                    iv = np.rint(df[c].to_numpy(np.float64) * 10 ** dec).astype(np.int64)
+                    df[f"digit_{c}_{p}"] = ((iv // 10 ** (p + dec)) % 10).astype(np.float64)
             feats_num.append(f"digit_{c}_{p}")
 
     by_col = cfg["fe_quant_divisors_by_col"] or {}
