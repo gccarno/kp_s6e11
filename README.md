@@ -343,3 +343,19 @@ The user asked: why not run both candidate bases briefly and let the public lead
   - **HYPOTHESIS:** in-context learning is a different inductive bias from the GBDTs, so it gives a new view for the blend. In S6E10, TabPFN was 0.0010 below our GBDT solo but passed Gate 2 by a wide margin.
   - **Prediction:** solo 0.947–0.949, i.e. at or below DG4 (0.94916).
   - **GATE:** ADD contribution to the Phase 4 ours-only blend at constant pool size. The solo score is reported, not gated.
+
+### 2026-11-05: Batch 8 OOF results (public A/B pending)
+
+| Run | OOF | Comparison |
+|---|---|---|
+| DG4s1 | 0.949199 | DG4 0.949164 |
+| DG4s2 | 0.949221 | DG4 0.949164 |
+| T5D | 0.948625 | T5b 0.948232 |
+
+- **DG4 seeds:** the 3-seed spread is 0.00006, consistent with seed SD 0.0002 after bagging. The DG4 mean is 0.949195.
+- **T5D:** +0.00039 over T5b, **below gate** (+0.0007).
+  - Digits now replicate on a second base: +0.00034 on N3c and +0.00039 on T5b. The size is stable at about +0.0004 and never reaches the gate on its own.
+  - Step 0 gives them a mechanism: GPT-2 token structure.
+- **Next:** the decision rule (above) is applied after the Nov 5 23:15 UTC submissions score.
+  - The VM queue is DG4, DG1, DG4s1, DG4s2, T5D, then auto-fill.
+  - The b8q auto-enqueue step stalled, so I killed it and queued the runs by hand.
