@@ -82,11 +82,21 @@ def _join(fields, order, comma):
 
 def build_seq(ft, fields, order, mode, y=None):
     """Returns (ids, loss_mask). loss_mask marks the tokens whose log-prob counts."""
-    body = _join(fields, order, ft.comma)
+    body = _join(fields, order, ft.comma) if mode != "anywhere" else None
     if mode == "text_first":
         pre = ft.lab[y] + ft.comma
         ids = pre + body + [ft.eos]
         mask = [0] * len(pre) + [1] * (len(body) + 1)
+    elif mode == "anywhere":
+        # GReaT's own training format: the label is one more field at a random position.
+        # `order` here ranges over len(cols) + 1 slots; slot len(cols) is the label.
+        lab_field = ft.lab[y]
+        parts = [lab_field if k == len(fields) else fields[k] for k in order]
+        ids = []
+        for n_, f in enumerate(parts):
+            ids += (ft.comma if n_ else []) + f
+        ids += [ft.eos]
+        mask = [1] * len(ids)
     elif mode == "text_last":
         ids = body + ft.comma + ft.lab_prefix + ([ft.lab_tok[y]] if y is not None else [])
         mask = [0] * (len(ids) - 1) + [1] if y is not None else [0] * len(ids)
@@ -191,7 +201,7 @@ def _opt(model, p, total_steps):
     return opt, sch
 
 
-def train_lm(m, w, ft, fields, y, p, mode, dev, steps, rng, tag):
+def train_lm(m, w, ft, fields, y, p, mode, dev, steps, rng, tag, on_step=None):
     """Causal-LM fine-tune: loss on every masked token (text_first: all feature tokens;
     text_last: the label token). Returns rows/s after a short warmup."""
     torch = _torch()
@@ -210,7 +220,8 @@ def train_lm(m, w, ft, fields, y, p, mode, dev, steps, rng, tag):
         idx = perm[(s * bs) % n: (s * bs) % n + bs]
         if len(idx) < bs:
             perm = rng.permutation(n); idx = perm[:bs]
-        seqs, masks = zip(*(build_seq(ft, fields[i], rng.permutation(len(ft.cols)), mode, int(y[i]))
+        nslot = len(ft.cols) + (mode == "anywhere")
+        seqs, masks = zip(*(build_seq(ft, fields[i], rng.permutation(nslot), mode, int(y[i]))
                             for i in idx))
         ids, att, lm = (torch.from_numpy(a).to(dev) for a in pad(seqs, masks, ft.eos))
         with torch.autocast(dev, dtype=torch.float16, enabled=dev == "cuda"):
@@ -222,6 +233,8 @@ def train_lm(m, w, ft, fields, y, p, mode, dev, steps, rng, tag):
         torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0)
         scaler.step(opt); scaler.update(); sch.step()
         seen += len(idx)
+        if on_step is not None:
+            on_step(s + 1)
         if s % max(1, steps // 10) == 0:
             print(f"    [{tag}] step {s}/{steps} loss {loss.item():.4f}", flush=True)
     if dev == "cuda":
@@ -265,6 +278,30 @@ def score_lm(m, w, ft, fields, p, mode, dev, prior, rng, n_orders):
                     lo += (ll[:, 1] - ll[:, 0]) / n_orders
             out[a:a + len(chunk)] = 1 / (1 + np.exp(-lo))
     return out
+
+
+def train_replica(m, w, ft, p, dev, rng, save_dir=None):
+    """GReaT-style LM on the 20k original rows (label at a random position, loss on every
+    token). With save_dir, saves the weights every `replica_save_epochs` and at the end, so
+    a kernel that hits the time limit still leaves a usable checkpoint."""
+    import os
+    og, og_y = load_origin()
+    fo = ft.rows(og)
+    per_epoch = max(1, len(fo) // p["batch"])
+    r_steps = int(p["replica_epochs"] * per_epoch)
+    every = max(1, int(p["replica_save_epochs"] * per_epoch))
+
+    def save(step, final=False):
+        if save_dir and (final or step % every == 0):
+            os.makedirs(save_dir, exist_ok=True)
+            m.save_pretrained(save_dir)
+            with open(os.path.join(save_dir, "progress.txt"), "w") as fh:
+                fh.write(f"step {step} of {r_steps} ({step / per_epoch:.1f} epochs)\n")
+            print(f"    replica saved at step {step}/{r_steps} ({step / per_epoch:.1f} ep)", flush=True)
+
+    r = train_lm(m, w, ft, fo, og_y, p, "anywhere", dev, r_steps, rng, "replica", on_step=save)
+    save(r_steps, final=True)
+    print(f"    replica: {r_steps} steps ({p['replica_epochs']} ep) at {r:,.0f} rows/s", flush=True)
 
 
 # ------------------------------------------------------------------ embed mode
@@ -337,7 +374,7 @@ def _cols(X):
 
 def fit_predict_llm(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
     import gc
-    import os
+    import os  # noqa: F811
     os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
     torch = _torch()
     from transformers import AutoTokenizer
@@ -349,6 +386,21 @@ def fit_predict_llm(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
     cols = _cols(Xtr)
     ngpu = torch.cuda.device_count() if dev == "cuda" else 0
     print(f"    llm: device {dev} x{ngpu}, cols {len(cols)}, train {len(Xtr):,}", flush=True)
+
+    if p["replica_only"]:
+        # Fold-independent (original rows only): train once, save the weights as kernel
+        # output for later kernels to start from, and return the prior for every fold.
+        flat = (np.full(len(Xva), prior), np.full(len(Xte), prior), 0)
+        if _DONE["timed"]:
+            return flat
+        _DONE["timed"] = True
+        tok = AutoTokenizer.from_pretrained(p["backbone"])
+        ft = FieldTokens(tok, cols)
+        m, w = make_lm(p, dev)
+        train_replica(m, w, ft, p, dev, rng, save_dir=os.path.join(os.environ.get("KOUT", "."), "replica"))
+        del m, w
+        gc.collect()
+        return flat
 
     if p["time_only"]:
         flat = (np.full(len(Xva), prior), np.full(len(Xte), prior), 0)
@@ -402,14 +454,10 @@ def fit_predict_llm(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
     ft = FieldTokens(tok, cols)
     m, w = make_lm(p, dev)
     if mode == "text_first" and p["replica_epochs"]:
-        # Replica: the same LM objective on the original rows first (GReaT's own training
-        # data), so the classifier starts from a model of the generator. Once per process.
+        # Replica: GReaT's objective on the original rows first (the generator's own
+        # training data), so the classifier starts from a model of the generator.
         if "state" not in _REPLICA:
-            og, og_y = load_origin()
-            fo = ft.rows(og)
-            r_steps = int(p["replica_epochs"] * len(fo) / p["batch"])
-            r = train_lm(m, w, ft, fo, og_y, p, mode, dev, r_steps, rng, "replica")
-            print(f"    replica: {r_steps} steps at {r:,.0f} rows/s", flush=True)
+            train_replica(m, w, ft, p, dev, rng)
             _REPLICA["state"] = {k: v.detach().cpu().clone() for k, v in m.state_dict().items()}
         else:
             m.load_state_dict(_REPLICA["state"])

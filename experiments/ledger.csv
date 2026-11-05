@@ -62,3 +62,4 @@ X2,3,family,DG4,leg,LEG-PENDING-GATE2,XGBoost (GPU) on DG4: OOF 0.947773 at defa
 M1,3,family,DG4,leg,LEG-PENDING-GATE2,MLP (PLR+emb) on DG4: OOF 0.946825 (8 min). Gate 2 at blend.
 L0t,3g,llm,,timing,TIMING-OK,T4 x1: embed 1.1 h/fold; text_last 13.5 h; text_first 23.2 h (+ replica 9.6 h) at 1 ep, 8 orders. Text modes need recipe cuts.
 L1,3g,llm,,leg,RUNNING,LLM + tabular embeddings (GPT-2 small reads 24 field vectors), 1 epoch, 4 orders: GPU leg 2.
+R0,3g,llm,,replica,RUNNING,GReaT-style GPT-2 replica on the 20k original rows (50 ep, label anywhere); weights saved as kernel output for the text legs.

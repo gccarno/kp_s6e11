@@ -176,7 +176,8 @@ DEFAULTS = {
     # time_pred_rows scored rows) and returns the prior; full_*_rows set the projection.
     "llm_params": {"mode": "text_first", "backbone": "gpt2", "epochs": 1.0, "lr": 5e-5,
                    "batch": 32, "pred_batch": 64, "n_orders": 8,
-                   "replica_epochs": 0, "replica_rows": 20000,
+                   "replica_epochs": 0, "replica_rows": 20000, "replica_only": False,
+                   "replica_save_epochs": 10,
                    "time_only": False, "modes": ["embed", "text_last", "text_first"],
                    "time_steps": 200, "time_pred_rows": 1024,
                    "full_train_rows": 559968, "full_val_rows": 139992, "full_test_rows": 299984},

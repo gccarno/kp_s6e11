@@ -439,3 +439,13 @@ The user asked: why not run both candidate bases briefly and let the public lead
 - **HYPOTHESIS:** a pretrained transformer reading the row as a set of field vectors is a new inductive bias (attention across fields) for the blend.
 - **PREDICT:** solo 0.940–0.948 (S6E10's Q-FT was public-notebook grade, below GBDTs).
 - **GATE:** Gate 2 ADD at constant pool size.
+
+### 2026-11-05: R0 (GReaT-style replica) pre-registered: GPU week-1 budget
+- **Why now:** the replica learns from the 20k original rows only, which are the generator's own training data. So it is fold-independent, has no leakage, runs once, and becomes the starting point for both text legs.
+  - In the S6E10 writeup a 60-epoch replica beat an 8-epoch one by +1.2e-3 AUC after fine-tuning.
+  - Running it this week uses quota that would otherwise be lost. The leg order is unchanged; this is preparation for leg 3.
+- **R0 config:** `learner: llm, replica_only: true, replica_epochs: 50`, GPT-2 small, batch 32, lr 5e-5.
+  - Rows are written as `" col is value"` fields in a random order, with the label as one more field at a random position, as GReaT trains. The loss is on every token.
+  - It saves weights every 10 epochs and at the end to the kernel output `replica/`, so a timeout still leaves a checkpoint. It returns the prior for every fold and is never submitted.
+- **Projection:** 1.0M rows at about 35 rows/s (L0t) ≈ 7.9 h, so 8.5 h with load and save.
+- **GPU this week:** about 8 h used, plus L1 5.5 h and R0 8.5 h, ≈ 22 of about 30 h.
