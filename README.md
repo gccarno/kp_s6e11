@@ -290,3 +290,18 @@ Reading:
 Under DG4 the digit residuals collapse: amount tens-of-cents 14.2 → 3.0, balance tens-of-dollars 15.6 → 2.9, distance 8.5 → 2.2, merchant_risk units 7.4 → −0.1. So the lookup is absorbed. It was worth about +0.0003 AUC: strong statistically, small in AUC, which fits a large effect on few rows.
 
 Queued on the VM for tonight: DG4, then DG1.
+
+### 2026-11-04: Batch 8 pre-registered (public A/B of the two candidate bases; `scripts/batch8_public_ab.sh`, oci-free)
+The user asked: why not run both candidate bases briefly and let the public leaderboard pick? Checkpoint 2 is choosing between **DG4** (best OOF 0.949164, built on sub-gate gains) and **T5** (the last base that passed the gate on its own).
+- DG4s1, DG4s2: seed twins of DG4. With tonight's DG4 that gives three public scores, to set against the four T5-family seeds already scored (T5 0.94859, T5s1 0.94877, T5s2 0.94868, T5b 0.94856; mean 0.94865).
+- T5D: T5b + all digits, a strict twin of T5b. It separates "digits" from "age TE + 3 leaves".
+
+**What public can and can't show.**
+- Expected DG4 − T5 gap: 0.885 × 0.0010 ≈ **+0.0009 public**.
+- The public split's paired SD is 0.00079. Averaging seeds removes model noise but **not** split noise: the same 20% of rows score every submission.
+- So a gap near +0.0009 is about 1.1 SD. That is suggestive, not decisive.
+
+**Decision rule, set before the scores arrive:**
+- DG4 seed-mean ≥ T5 seed-mean + 0.0004 → DG4 is the base.
+- DG4 more than 0.0004 *below* → T5 is the base, and the age/leaves/digit gains are treated as OOF overfit.
+- Anything in between → unresolved. The base follows OOF (DG4), and T5 stays as the Final A hedge.

@@ -52,3 +52,6 @@ DG1,2,digits,N3c,probe,BELOW-GATE,"0.948996, +0.00017 vs N3c: amount digits, und
 DG2,2,digits,N3c,probe,BELOW-GATE,"0.948993, +0.00017 vs N3c: balance digits (residual z 15.6 on tens-of-dollars digit), under the gate."
 DG3,2,digits,N3c,probe,,"0.948846, +0.00002 vs N3c: distance digits null."
 DG4,2,digits,N3c,probe,BELOW-GATE,"0.949164 best OOF, +0.00034 vs N3c: all digits; under the +0.0005 gate (single twin)."
+DG4s1,2,seed-noise,DG4,calibration,RUNNING,Seed twin of DG4 for the public A/B (DG4 vs T5).
+DG4s2,2,seed-noise,DG4,calibration,RUNNING,Second seed twin of DG4 for the public A/B.
+T5D,2,digits,T5b,probe,RUNNING,T5b + all digits: do digits help without age TE / 3 leaves?
