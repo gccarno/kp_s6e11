@@ -305,3 +305,33 @@ The user asked: why not run both candidate bases briefly and let the public lead
 - DG4 seed-mean ≥ T5 seed-mean + 0.0004 → DG4 is the base.
 - DG4 more than 0.0004 *below* → T5 is the base, and the age/leaves/digit gains are treated as OOF overfit.
 - Anything in between → unresolved. The base follows OOF (DG4), and T5 stays as the Final A hedge.
+
+### 2026-11-04: Plan amended with a GPU track and tabular LLMs; Step 0 shows the data is GPT-2/GReaT generated
+**Source.** The S6E10 1st-place writeup (Chris Deotte, "TFMs and LLMs with tabular data") argues Playground data is made by **GReaT**:
+- GPT-2 is fine-tuned on the original data as `"column is value"` text, in a random column order.
+- It samples rows label first.
+- His best single model is a GPT-2 that reads the row as text with the target first and scores with Bayes' rule: 0.96242 OOF, vs tuned XGBoost 0.96149 and TabPFN-3.5 0.96115.
+
+**Plan change (user):**
+- Three tabular-LLM legs are added after TabPFN-3.5, in this order: LLM + tabular embeddings, LLM + text target last, LLM + text target first.
+- GPU work moves to its own track, starting now, so no weekly Kaggle GPU quota is wasted. The track is independent of the Checkpoint 2 base decision, because these models read raw columns or raw text.
+- Calendar and recipe: plan file, section "Tabular LLMs".
+
+**Step 0 (`scripts/great_fingerprint.py`, CPU, analysis only). Result: positive.**
+- **Tokenizer fingerprint on `account_balance_usd`:**
+  - In the original, 12.4% of balances are 3 GPT-2 tokens (`_455|.|52`: a 3-digit number is one token).
+  - In train, 0.02% are, even though train has *more* balances below 1000 (35% vs 24%).
+  - Train writes them as two tokens (`_6|09|.|86`), the "prefix + 2-digit" pattern of the 4-digit balances (`_11|10|.|88`). A sampler working in GPT-2 tokens does this; a numeric generator wouldn't.
+  - It is the same kind of fingerprint the writeup reports for S6E10 distances.
+- **Label signal beyond magnitude in the first token** (z of fraud rate by first GPT-2 token, vs value quantiles with the same number of bins):
+  - balance 18.8 vs 12.1;
+  - distance 3.4 vs 1.5;
+  - amount 141 vs 93.
+
+  This fits Phase 2's digit residuals (z 14–16), which DG4 absorbed for +0.00034 OOF: they are the trees seeing the generator's token structure indirectly.
+- **Other signs:**
+  - Train writes the target as `0.0`/`1.0` (the original uses `0`/`1`): it was parsed back from generated text.
+  - Low-temperature duplicates (`609.86` twice in a random sample of 8).
+- **Label rate:** 0.01670 in train vs 0.01695 in the original. Inconclusive without the replica model.
+
+**Consequence.** The target-first ("Storyteller") leg is expected to be the strongest single model here, as in S6E10. The order in the GPU queue still follows the user's plan. Week 1 holds TabPFN-3.5 plus the timing smokes for all three LLM kernels; the first GPU kernel launches only after the user approves.
