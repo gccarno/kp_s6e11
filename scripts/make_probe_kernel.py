@@ -58,6 +58,8 @@ if _after != _before:
 
 """
 PIP = {"tabpfn": "tabpfn==9.0.0", "tabicl": "tabicl==2.1.1"}
+# Learners that need no pip install but download weights from Hugging Face (GPT-2).
+NET = {"llm"}
 
 
 def slug_for(tag):
@@ -85,7 +87,7 @@ def make(tag, cfg, sha, run_id, gpu=False):
         "enable_gpu": gpu, "enable_tpu": False,
         # No internet unless the learner needs a pip package (tabpfn), and then only behind
         # INSTALL's version guard: an offline kernel cannot silently change library versions.
-        "enable_internet": bool(spec),
+        "enable_internet": bool(spec) or cfg.get("learner") in NET,
         "dataset_sources": [CODE_DATASET, ORIGIN_DATASET],
         "competition_sources": [COMPETITION], "kernel_sources": [], "model_sources": [],
         "keywords": [],

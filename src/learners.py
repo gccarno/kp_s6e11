@@ -87,6 +87,10 @@ def fit_predict(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
     if name == "tabicl":
         return _fit_predict_tabicl(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat)
 
+    if name == "llm":
+        from llm_tab import fit_predict_llm
+        return fit_predict_llm(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat)
+
     raise ValueError(f"unknown learner {name!r}")
 
 

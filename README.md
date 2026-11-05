@@ -395,3 +395,28 @@ The user asked: why not run both candidate bases briefly and let the public lead
 - Each is a strict twin of DG4: the GPU params are inert for LightGBM and are in the base.
 - **HYPOTHESIS:** other families err in different places from LightGBM on the same features.
 - **GATE:** ADD contribution to the ours-only blend at constant pool size (Gate 2). The solo score is reported only.
+
+### 2026-11-05: Batch 9 collected; LLM learner built; L0t timing kernel pre-registered
+
+| Run | Model | OOF | T4 time |
+|---|---|---|---|
+| X2 | XGBoost | 0.947773 | 3 min |
+| K2 | CatBoost | 0.947492 | 10 min |
+| M1 | MLP | 0.946825 | 8 min |
+
+- All three are below DG4's 0.949164 on their own, which is expected at default capacity; each was tuned for nothing. Gate 2 decides them at the Phase 4 blend.
+- **GPU used this week:** about 8 T4-hours (Z1 7.5 h, plus the batch 9 runs and the smoke test).
+
+**`src/llm_tab.py`** (`learner: "llm"`, params in `llm_params`):
+- **Modes:**
+  - `embed`: each field is one vector (column embedding plus a value lookup or PLR), fed to GPT-2 via `inputs_embeds`.
+  - `text_last`: next-token " 1" vs " 0".
+  - `text_first`: Bayes over 2 labels, log-sum-exp over `n_orders` field orders, with an optional GReaT-style replica pre-train on the 20k original rows.
+- **Rows** become `" col is value"` fields, pre-tokenised once per distinct value, shuffled every step, and joined with ",". Values are written as the csv writes them (`dataset.INT_COLS`; flags as True/False).
+- **Compute:** fp16 autocast; DataParallel over T4×2, with the per-row loss reduced inside forward so the gather stays small; fused cross-entropy, so only one fp32 copy of the (B, L, 50257) logits exists.
+- **Harness wiring:** `make_probe_kernel.NET` turns internet on for the Hugging Face weights. `llm` joins `collect_run.TFM_LEARNERS`, so every launch needs `--projected-hours`.
+- **Tested** on CPU with `sshleifer/tiny-gpt2`: all three modes train, score and return finite predictions, and the timing mode prints its projections. A text_first row is about 225 GPT-2 tokens. pytest: 16 passed.
+
+**L0t (pre-registered, timing only, never submitted):** `learner: llm, time_only: true` on fold 0 of the full data, GPT-2 small, batch 32, 8 orders, T4.
+- For each mode it measures training rows/s over 200 steps and scoring sequences/s over 1,024 rows, then prints the per-fold hours at 1 epoch, plus the replica cost for 60 epochs on 20k rows.
+- **Decision it feeds:** the reduced recipe (epochs, orders, test-scoring strategy) for each leg. No leg launches without a projection under 11 h per kernel.

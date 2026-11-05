@@ -44,7 +44,7 @@ OUT_DIR = Path(os.environ.get("KOUT", "/kaggle/working" if ON_KAGGLE else
 # ---------------------------------------------------------------------- config
 DEFAULTS = {
     "run_tag": "baseline",
-    "learner": "lgb",                # lgb | xgb | cat | glm | mlp | tabpfn | tabicl
+    "learner": "lgb",                # lgb | xgb | cat | glm | mlp | tabpfn | tabicl | llm
     "model_seed": SEED,
     "seed_bag": 1,                   # average this many model seeds inside each fold
     "n_folds": N_FOLDS,
@@ -171,11 +171,20 @@ DEFAULTS = {
     # Phase 5 TabICL v2 (learners._fit_predict_tabicl): stratified context rows per fold,
     # ensemble members (and how many run at once), predict batch rows, the KV cache mode,
     # and the Hugging Face checkpoint.
+    # Tabular LLMs (src/llm_tab.py; plan "Tabular LLMs"): mode embed | text_last | text_first.
+    # time_only prices every mode in `modes` on fold 0 (time_steps training steps,
+    # time_pred_rows scored rows) and returns the prior; full_*_rows set the projection.
+    "llm_params": {"mode": "text_first", "backbone": "gpt2", "epochs": 1.0, "lr": 5e-5,
+                   "batch": 32, "pred_batch": 64, "n_orders": 8,
+                   "replica_epochs": 0, "replica_rows": 20000,
+                   "time_only": False, "modes": ["embed", "text_last", "text_first"],
+                   "time_steps": 200, "time_pred_rows": 1024,
+                   "full_train_rows": 559968, "full_val_rows": 139992, "full_test_rows": 299984},
     "tabicl_params": {"context": 250000, "n_estimators": 4, "est_batch": 1, "batch": 8192,
                       "kv_cache": False, "ckpt": "tabicl-classifier-v2-20260212.ckpt"},
 }
 DICT_KEYS = ["lgb_params", "xgb_params", "cat_params", "glm_params", "teacher_params",
-             "teacher_cat_params", "mlp_params", "tabpfn_params", "tabicl_params"]
+             "teacher_cat_params", "mlp_params", "tabpfn_params", "tabicl_params", "llm_params"]
 
 
 def load_cfg(override=None):

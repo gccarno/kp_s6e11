@@ -21,6 +21,10 @@ RAW_NUM = ["amount_usd", "hours_since_last_txn", "txn_count_last_24h",
            "account_balance_usd", "cvv_retry_count", "velocity_score", "time_of_day_hour",
            "day_of_week", "merchant_risk_score", "prior_disputes"] + FLAGS
 RAW_CAT = ["merchant_category", "card_type", "auth_method", "channel", "device_type"]
+# Integer-valued columns (the csv writes them without a decimal point); used by llm_tab to
+# write values exactly as the generator saw them.
+INT_COLS = ["txn_count_last_24h", "card_age_months", "customer_age", "cvv_retry_count",
+            "time_of_day_hour", "day_of_week", "prior_disputes"]
 
 
 def _find(name, kaggle_glob):
@@ -68,5 +72,5 @@ def dataset_features(tr, te, cfg, feats_num, feats_cat):
     return tr, te, feats_num, feats_cat
 
 
-__all__ = ["ID", "TARGET", "RAW_NUM", "RAW_CAT", "FLAGS", "ON_KAGGLE",
+__all__ = ["ID", "TARGET", "RAW_NUM", "RAW_CAT", "FLAGS", "INT_COLS", "ON_KAGGLE",
            "load_competition", "load_origin", "dataset_features"]

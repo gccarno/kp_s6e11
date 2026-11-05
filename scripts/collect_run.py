@@ -123,7 +123,7 @@ def adopt(override):
     return sha, run_id, ref, status
 
 
-TFM_LEARNERS = {"tabpfn", "tabicl"}
+TFM_LEARNERS = {"tabpfn", "tabicl", "llm"}
 SESSION_LIMIT_H = 12.0      # Kaggle kernel hard limit
 SESSION_MARGIN_H = 1.0
 

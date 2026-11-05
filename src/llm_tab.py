@@ -1,0 +1,426 @@
+"""Tabular LLM learners (plan: "Tabular LLMs"; README §8, 2026-11-04).
+
+Three ways for a pretrained GPT-2 to read one table row, after the S6E10 1st-place writeup:
+  embed       every field becomes one learned vector (column embedding + value embedding),
+              fed to GPT-2 through inputs_embeds; a classification head on the last position.
+  text_last   the row as text, target LAST ("..., is_fraud is 1"): P(target | features)
+              read off the next-token probabilities of " 1" vs " 0".
+  text_first  the row as text, target FIRST ("is_fraud is 1, ..."): P(features | target),
+              scored for both labels and turned around with Bayes' rule, log-sum-exp over
+              several random field orders.
+
+Why text: Step 0 (scripts/great_fingerprint.py) shows this data was sampled by GPT-2 from
+"column is value" text (GReaT). A model reading the same text can learn the generator's
+token-level quirks, which the trees only see indirectly (the digit features).
+
+Fields are always shuffled (rows have no natural order; it is also augmentation). Values are
+written as the csv writes them: ints as 36, floats as 42.86 / 3233.0, flags True/False.
+
+time_only: train each mode for a few hundred steps, score a few thousand rows, and print a
+full-run projection (hours per fold), then return the prior. One kernel prices all modes.
+"""
+import math
+import time
+
+import numpy as np
+import pandas as pd
+
+from dataset import FLAGS, INT_COLS, RAW_CAT, RAW_NUM, load_origin
+
+TARGET_TXT = "is_fraud"
+_DONE = {"timed": False}
+_REPLICA = {}
+
+
+# ------------------------------------------------------------------ text
+def fmt_value(col, v):
+    if v is None or (isinstance(v, float) and math.isnan(v)):
+        return "None"
+    if col in FLAGS:
+        return "True" if int(v) else "False"
+    if col in INT_COLS:
+        return str(int(v))
+    if col in RAW_CAT:
+        return str(v)
+    return repr(float(v))   # float64 shortest repr == how pandas/csv wrote it
+
+
+class FieldTokens:
+    """Pre-tokenises every distinct " col is value" once; a row is then a list of token-id
+    lists, one per field, that can be shuffled and joined with "," without re-tokenising."""
+
+    def __init__(self, tok, cols):
+        self.tok, self.cols, self.cache = tok, cols, {}
+        self.comma = tok(",").input_ids
+        self.eos = tok.eos_token_id
+        self.lab = {y: tok(f" {TARGET_TXT} is {y}").input_ids for y in (0, 1)}
+        self.lab_prefix = tok(f" {TARGET_TXT} is").input_ids          # text_last prompt
+        self.lab_tok = {y: tok(f" {y}").input_ids[0] for y in (0, 1)}  # single tokens
+
+    def rows(self, X):
+        out = [[None] * len(self.cols) for _ in range(len(X))]
+        for k, c in enumerate(self.cols):
+            vals = X[c].astype(object).to_numpy()
+            for i, v in enumerate(vals):
+                s = fmt_value(c, v)
+                key = (c, s)
+                ids = self.cache.get(key)
+                if ids is None:
+                    ids = self.cache[key] = self.tok(f" {c} is {s}").input_ids
+                out[i][k] = ids
+        return out
+
+
+def _join(fields, order, comma):
+    seq = []
+    for n, k in enumerate(order):
+        if n:
+            seq += comma
+        seq += fields[k]
+    return seq
+
+
+def build_seq(ft, fields, order, mode, y=None):
+    """Returns (ids, loss_mask). loss_mask marks the tokens whose log-prob counts."""
+    body = _join(fields, order, ft.comma)
+    if mode == "text_first":
+        pre = ft.lab[y] + ft.comma
+        ids = pre + body + [ft.eos]
+        mask = [0] * len(pre) + [1] * (len(body) + 1)
+    elif mode == "text_last":
+        ids = body + ft.comma + ft.lab_prefix + ([ft.lab_tok[y]] if y is not None else [])
+        mask = [0] * (len(ids) - 1) + [1] if y is not None else [0] * len(ids)
+    else:
+        raise ValueError(mode)
+    return ids, mask
+
+
+def pad(seqs, masks, pad_id):
+    L = max(map(len, seqs))
+    ids = np.full((len(seqs), L), pad_id, np.int64)
+    att = np.zeros((len(seqs), L), np.int64)
+    lm = np.zeros((len(seqs), L), np.float32)
+    for i, (s, m) in enumerate(zip(seqs, masks)):
+        ids[i, :len(s)], att[i, :len(s)], lm[i, :len(m)] = s, 1, m
+    return ids, att, lm
+
+
+# ------------------------------------------------------------------ models
+def _torch():
+    import torch
+    return torch
+
+
+def make_lm(p, dev):
+    from transformers import GPT2LMHeadModel
+    torch = _torch()
+
+    class SeqLogProb(torch.nn.Module):
+        """Returns per-row summed log-prob of the masked tokens (and the last-position
+        logits for text_last). Reducing inside forward keeps DataParallel's gather small."""
+
+        def __init__(self, m):
+            super().__init__()
+            self.m = m
+
+        def forward(self, ids, att, lm, lab_ids):
+            logits = self.m(input_ids=ids, attention_mask=att).logits
+            # Fused CE instead of log_softmax + gather: one fp32 (B, L, 50257) copy, not two.
+            tok_lp = -torch.nn.functional.cross_entropy(
+                logits[:, :-1].transpose(1, 2), ids[:, 1:], reduction="none")
+            s = (tok_lp * lm[:, 1:]).sum(1)
+            last = att.sum(1) - 1                          # index of the last real token
+            last_lp = torch.log_softmax(logits[torch.arange(len(ids), device=ids.device), last].float(), -1)
+            return s, last_lp[:, lab_ids]
+
+    m = GPT2LMHeadModel.from_pretrained(p["backbone"]).to(dev)
+    w = SeqLogProb(m)
+    if dev == "cuda" and torch.cuda.device_count() > 1:
+        w = torch.nn.DataParallel(w)
+    return m, w
+
+
+def make_embed(p, dev, cols, cards, num_stats):
+    from transformers import GPT2Model
+    torch = _torch()
+    nn = torch.nn
+
+    class RowAsSet(nn.Module):
+        """One vector per field: column embedding + value embedding (lookup for categoricals,
+        flags and ints; a small PLR-style MLP for floats). GPT-2 reads the fields (shuffled
+        per step) plus a final [CLS] slot; the head reads the [CLS] hidden state."""
+
+        def __init__(self):
+            super().__init__()
+            self.gpt = GPT2Model.from_pretrained(p["backbone"])
+            d = self.gpt.config.n_embd
+            self.col = nn.Embedding(len(cols) + 1, d)
+            self.cat = nn.ModuleDict({c: nn.Embedding(n + 1, d) for c, n in cards.items()})
+            self.freq = nn.Parameter(torch.randn(len(num_stats), 16) * 0.5)
+            self.num = nn.ModuleList([nn.Sequential(nn.Linear(32, d), nn.GELU(), nn.Linear(d, d))
+                                      for _ in num_stats])
+            self.head = nn.Linear(d, 1)
+
+        def forward(self, xcat, xnum, order):
+            B = len(xcat if xcat is not None else xnum)
+            parts = []
+            ci = ni = 0
+            for k, c in enumerate(cols):
+                if c in cards:
+                    v = self.cat[c](xcat[:, ci]); ci += 1
+                else:
+                    a = 2 * math.pi * xnum[:, ni, None] * self.freq[ni]
+                    v = self.num[ni](torch.cat([a.sin(), a.cos()], -1)); ni += 1
+                parts.append(v + self.col.weight[k])
+            h = torch.stack(parts, 1)[:, order]
+            h = torch.cat([h, self.col.weight[-1].expand(B, 1, -1)], 1)
+            out = self.gpt(inputs_embeds=h).last_hidden_state[:, -1]
+            return self.head(out)[:, 0].float()
+
+    m = RowAsSet().to(dev)
+    w = torch.nn.DataParallel(m) if dev == "cuda" and torch.cuda.device_count() > 1 else m
+    return m, w
+
+
+# ------------------------------------------------------------------ training
+def _opt(model, p, total_steps):
+    torch = _torch()
+    from transformers import get_linear_schedule_with_warmup
+    opt = torch.optim.AdamW(model.parameters(), lr=p["lr"], weight_decay=0.0)
+    sch = get_linear_schedule_with_warmup(opt, int(0.02 * total_steps), max(total_steps, 1))
+    return opt, sch
+
+
+def train_lm(m, w, ft, fields, y, p, mode, dev, steps, rng, tag):
+    """Causal-LM fine-tune: loss on every masked token (text_first: all feature tokens;
+    text_last: the label token). Returns rows/s after a short warmup."""
+    torch = _torch()
+    bs, n = p["batch"], len(fields)
+    opt, sch = _opt(m, p, steps)
+    scaler = torch.cuda.amp.GradScaler(enabled=dev == "cuda")
+    lab = torch.tensor([ft.lab_tok[0], ft.lab_tok[1]], device=dev)
+    m.train()
+    t0, warm, seen = time.time(), min(20, steps // 5), 0
+    perm = rng.permutation(n)
+    for s in range(steps):
+        if s == warm:
+            if dev == "cuda":
+                torch.cuda.synchronize()
+            t0, seen = time.time(), 0
+        idx = perm[(s * bs) % n: (s * bs) % n + bs]
+        if len(idx) < bs:
+            perm = rng.permutation(n); idx = perm[:bs]
+        seqs, masks = zip(*(build_seq(ft, fields[i], rng.permutation(len(ft.cols)), mode, int(y[i]))
+                            for i in idx))
+        ids, att, lm = (torch.from_numpy(a).to(dev) for a in pad(seqs, masks, ft.eos))
+        with torch.autocast(dev, dtype=torch.float16, enabled=dev == "cuda"):
+            s_lp, _ = w(ids, att, lm, lab)
+        loss = -(s_lp.sum() / lm[:, 1:].sum().clamp(min=1))
+        opt.zero_grad(set_to_none=True)
+        scaler.scale(loss).backward()
+        scaler.unscale_(opt)
+        torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0)
+        scaler.step(opt); scaler.update(); sch.step()
+        seen += len(idx)
+        if s % max(1, steps // 10) == 0:
+            print(f"    [{tag}] step {s}/{steps} loss {loss.item():.4f}", flush=True)
+    if dev == "cuda":
+        torch.cuda.synchronize()
+    return seen / max(time.time() - t0, 1e-9)
+
+
+def score_lm(m, w, ft, fields, p, mode, dev, prior, rng, n_orders):
+    """text_first: log-odds = logit(prior) + LSE_o lp(x|1,o) - LSE_o lp(x|0,o).
+    text_last: mean over orders of log p(" 1") - log p(" 0") at the label slot."""
+    torch = _torch()
+    m.eval()
+    bs = p["pred_batch"]
+    lab = torch.tensor([ft.lab_tok[0], ft.lab_tok[1]], device=dev)
+    out = np.empty(len(fields))
+    with torch.no_grad():
+        for a in range(0, len(fields), bs):
+            chunk = fields[a:a + bs]
+            orders = [[rng.permutation(len(ft.cols)) for _ in chunk] for _ in range(n_orders)]
+            if mode == "text_first":
+                lp = np.zeros((2, n_orders, len(chunk)))
+                for yv in (0, 1):
+                    for o in range(n_orders):
+                        seqs, masks = zip(*(build_seq(ft, f, orders[o][i], mode, yv)
+                                            for i, f in enumerate(chunk)))
+                        ids, att, lm = (torch.from_numpy(x).to(dev) for x in pad(seqs, masks, ft.eos))
+                        with torch.autocast(dev, dtype=torch.float16, enabled=dev == "cuda"):
+                            s, _ = w(ids, att, lm, lab)
+                        lp[yv, o] = s.float().cpu().numpy()
+                lse = lambda x: x.max(0) + np.log(np.exp(x - x.max(0)).sum(0))
+                lo = math.log(prior / (1 - prior)) + lse(lp[1]) - lse(lp[0])
+            else:
+                lo = np.zeros(len(chunk))
+                for o in range(n_orders):
+                    seqs, masks = zip(*(build_seq(ft, f, orders[o][i], mode, None)
+                                        for i, f in enumerate(chunk)))
+                    ids, att, lm = (torch.from_numpy(x).to(dev) for x in pad(seqs, masks, ft.eos))
+                    with torch.autocast(dev, dtype=torch.float16, enabled=dev == "cuda"):
+                        _, ll = w(ids, att, lm, lab)
+                    ll = ll.float().cpu().numpy()
+                    lo += (ll[:, 1] - ll[:, 0]) / n_orders
+            out[a:a + len(chunk)] = 1 / (1 + np.exp(-lo))
+    return out
+
+
+# ------------------------------------------------------------------ embed mode
+def embed_arrays(X, cols, cards, cat_maps, num_stats):
+    xc = np.stack([X[c].astype(object).map(cat_maps[c]).fillna(0).astype(np.int64).to_numpy()
+                   for c in cols if c in cards], 1)
+    xn = np.stack([((X[c].astype(float) - mu) / sd).fillna(0).to_numpy(np.float32)
+                   for c, (mu, sd) in num_stats.items()], 1)
+    return xc, xn
+
+
+def run_embed(p, dev, Xtr, ytr, Xs, cols, steps, rng, tag, timing=False):
+    """Returns (rows/s train, [predictions for each X in Xs], rows/s predict)."""
+    torch = _torch()
+    discrete = [c for c in cols if c in RAW_CAT or c in FLAGS or c in INT_COLS]
+    cat_maps = {c: {v: i + 1 for i, v in enumerate(pd.unique(Xtr[c].astype(object)))} for c in discrete}
+    cards = {c: len(cat_maps[c]) for c in discrete}
+    num_stats = {c: (float(Xtr[c].mean()), float(Xtr[c].std() or 1.0)) for c in cols if c not in cards}
+    m, w = make_embed(p, dev, cols, cards, num_stats)
+    xc, xn = embed_arrays(Xtr, cols, cards, cat_maps, num_stats)
+    yt = np.asarray(ytr, np.float32)
+    bs, n = p["batch"], len(xc)
+    opt, sch = _opt(m, p, steps)
+    scaler = torch.cuda.amp.GradScaler(enabled=dev == "cuda")
+    m.train()
+    t0, warm, seen = time.time(), min(20, steps // 5), 0
+    for s in range(steps):
+        if s == warm:
+            if dev == "cuda":
+                torch.cuda.synchronize()
+            t0, seen = time.time(), 0
+        idx = rng.integers(0, n, bs)
+        order = torch.from_numpy(rng.permutation(len(cols))).to(dev)
+        with torch.autocast(dev, dtype=torch.float16, enabled=dev == "cuda"):
+            z = w(torch.from_numpy(xc[idx]).to(dev), torch.from_numpy(xn[idx]).to(dev), order)
+        loss = torch.nn.functional.binary_cross_entropy_with_logits(z, torch.from_numpy(yt[idx]).to(dev))
+        opt.zero_grad(set_to_none=True)
+        scaler.scale(loss).backward()
+        scaler.step(opt); scaler.update(); sch.step()
+        seen += bs
+        if s % max(1, steps // 10) == 0:
+            print(f"    [{tag}] step {s}/{steps} loss {loss.item():.4f}", flush=True)
+    if dev == "cuda":
+        torch.cuda.synchronize()
+    rate = seen / max(time.time() - t0, 1e-9)
+    m.eval()
+    preds, t1, npred = [], time.time(), 0
+    with torch.no_grad():
+        for X in Xs:
+            a_c, a_n = embed_arrays(X, cols, cards, cat_maps, num_stats)
+            z = np.zeros(len(a_c))
+            for o in range(p["n_orders"]):
+                order = torch.from_numpy(rng.permutation(len(cols))).to(dev)
+                for a in range(0, len(a_c), p["pred_batch"]):
+                    with torch.autocast(dev, dtype=torch.float16, enabled=dev == "cuda"):
+                        z[a:a + p["pred_batch"]] += w(torch.from_numpy(a_c[a:a + p["pred_batch"]]).to(dev),
+                                                      torch.from_numpy(a_n[a:a + p["pred_batch"]]).to(dev),
+                                                      order).float().cpu().numpy() / p["n_orders"]
+            preds.append(1 / (1 + np.exp(-z)))
+            npred += len(a_c)
+    prate = npred * p["n_orders"] / max(time.time() - t1, 1e-9)
+    del m, w
+    return rate, preds, prate
+
+
+# ------------------------------------------------------------------ entry point
+def _cols(X):
+    return [c for c in RAW_NUM + RAW_CAT if c in X.columns]
+
+
+def fit_predict_llm(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
+    import gc
+    import os
+    os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
+    torch = _torch()
+    from transformers import AutoTokenizer
+    p = cfg["llm_params"]
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    rng = np.random.default_rng(cfg["model_seed"])
+    torch.manual_seed(cfg["model_seed"])
+    prior = float(np.mean(ytr))
+    cols = _cols(Xtr)
+    ngpu = torch.cuda.device_count() if dev == "cuda" else 0
+    print(f"    llm: device {dev} x{ngpu}, cols {len(cols)}, train {len(Xtr):,}", flush=True)
+
+    if p["time_only"]:
+        flat = (np.full(len(Xva), prior), np.full(len(Xte), prior), 0)
+        if _DONE["timed"]:
+            return flat
+        _DONE["timed"] = True
+        tok = AutoTokenizer.from_pretrained(p["backbone"])
+        ft = FieldTokens(tok, cols)
+        n_tr, n_va, n_te = p["full_train_rows"], p["full_val_rows"], p["full_test_rows"]
+        sub = Xtr.iloc[: p["time_pred_rows"]]
+        t = time.time(); fr = ft.rows(Xtr); tok_rate = len(Xtr) / (time.time() - t)
+        lens = [len(build_seq(ft, f, np.arange(len(cols)), "text_first", 0)[0]) for f in fr[:2000]]
+        print(f"    TIMING tokenise {tok_rate:,.0f} rows/s; text_first seq len mean {np.mean(lens):.0f} "
+              f"max {max(lens)}; vocab cache {len(ft.cache):,}", flush=True)
+        for mode in p["modes"]:
+            torch.cuda.empty_cache() if dev == "cuda" else None
+            if dev == "cuda":
+                torch.cuda.reset_peak_memory_stats()
+            if mode == "embed":
+                tr_rate, _, pr_rate = run_embed(p, dev, Xtr, ytr, [sub], cols, p["time_steps"], rng, "embed")
+                passes = p["n_orders"]
+            else:
+                m, w = make_lm(p, dev)
+                tr_rate = train_lm(m, w, ft, fr, np.asarray(ytr), p, mode, dev, p["time_steps"], rng, mode)
+                t = time.time()
+                score_lm(m, w, ft, fr[: p["time_pred_rows"]], p, mode, dev, prior, rng, p["n_orders"])
+                passes = p["n_orders"] * (2 if mode == "text_first" else 1)
+                pr_rate = p["time_pred_rows"] * passes / (time.time() - t)
+                del m, w
+            peak = torch.cuda.max_memory_allocated() / 2**30 if dev == "cuda" else 0
+            train_h = n_tr * p["epochs"] / tr_rate / 3600
+            score_h = (n_va + n_te) * passes / pr_rate / 3600
+            print(f"    TIMING {mode}: train {tr_rate:,.0f} rows/s, score {pr_rate:,.0f} seq/s "
+                  f"({passes} passes/row), peak {peak:.1f} GB | per fold at {p['epochs']} ep: "
+                  f"train {train_h:.2f} h + score {score_h:.2f} h = {train_h + score_h:.2f} h", flush=True)
+            if mode == "text_first" and p["replica_epochs"]:
+                print(f"    TIMING replica ({p['replica_rows']:,} orig rows x {p['replica_epochs']} ep): "
+                      f"{p['replica_rows'] * p['replica_epochs'] / tr_rate / 3600:.2f} h (once)", flush=True)
+            gc.collect()
+        return flat
+
+    mode = p["mode"]
+    n_tr = len(Xtr)
+    steps = max(1, int(p["epochs"] * n_tr / p["batch"]))
+    if mode == "embed":
+        rate, (pv, pt), _ = run_embed(p, dev, Xtr, ytr, [Xva, Xte], cols, steps, rng, "embed")
+        print(f"    llm embed: {rate:,.0f} rows/s", flush=True)
+        return pv, pt, steps
+
+    tok = AutoTokenizer.from_pretrained(p["backbone"])
+    ft = FieldTokens(tok, cols)
+    m, w = make_lm(p, dev)
+    if mode == "text_first" and p["replica_epochs"]:
+        # Replica: the same LM objective on the original rows first (GReaT's own training
+        # data), so the classifier starts from a model of the generator. Once per process.
+        if "state" not in _REPLICA:
+            og, og_y = load_origin()
+            fo = ft.rows(og)
+            r_steps = int(p["replica_epochs"] * len(fo) / p["batch"])
+            r = train_lm(m, w, ft, fo, og_y, p, mode, dev, r_steps, rng, "replica")
+            print(f"    replica: {r_steps} steps at {r:,.0f} rows/s", flush=True)
+            _REPLICA["state"] = {k: v.detach().cpu().clone() for k, v in m.state_dict().items()}
+        else:
+            m.load_state_dict(_REPLICA["state"])
+    fr = ft.rows(Xtr)
+    rate = train_lm(m, w, ft, fr, np.asarray(ytr), p, mode, dev, steps, rng, mode)
+    print(f"    llm {mode}: {steps} steps at {rate:,.0f} rows/s", flush=True)
+    t = time.time()
+    pv = score_lm(m, w, ft, ft.rows(Xva), p, mode, dev, prior, rng, p["n_orders"])
+    pt = score_lm(m, w, ft, ft.rows(Xte), p, mode, dev, prior, rng, p["n_orders"])
+    print(f"    llm {mode}: scored {len(Xva) + len(Xte):,} rows in {(time.time() - t) / 60:.1f} min", flush=True)
+    del m, w
+    gc.collect()
+    torch.cuda.empty_cache() if dev == "cuda" else None
+    return pv, pt, steps
