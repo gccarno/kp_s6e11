@@ -359,3 +359,39 @@ The user asked: why not run both candidate bases briefly and let the public lead
 - **Next:** the decision rule (above) is applied after the Nov 5 23:15 UTC submissions score.
   - The VM queue is DG4, DG1, DG4s1, DG4s2, T5D, then auto-fill.
   - The b8q auto-enqueue step stalled, so I killed it and queued the runs by hand.
+
+### 2026-11-05: Public A/B result; Z1 result; Checkpoint 2 closed; Phase 3 starts (user approved)
+**Public A/B** (submitted manually at 11:10 UTC so the answer came the same day; the scheduler's dedupe guard skips them tonight):
+
+| Run | Public |
+|---|---|
+| DG4 | 0.94895 |
+| DG4s1 | 0.94884 |
+| DG4s2 | 0.94901 |
+| **DG4 mean** | **0.94893** |
+| T5 family mean | 0.94865 |
+| T5D (T5b + digits) | 0.94894 |
+| DG1 | 0.94847 |
+
+- **The rule says unresolved:** DG4 − T5 = **+0.00028**, between −0.0004 and +0.0004. Per the pre-registered rule, the base follows OOF, so **DG4 is the base**, and T5 stays as the Final A hedge.
+- **What's behind it, a split worth recording:**
+  - **The digits transfer to public:** T5D − T5b = +0.00038 and DG4 − N3c = +0.00031, matching their OOF gains (+0.0004 and +0.0003).
+  - **Age TE and 3 leaves still don't show on public:** DG4 ≈ T5D (0.94893 vs 0.94894), and N3c ≈ T5 family.
+  - So the public-confirmed part of DG4 is T5 + digits. Age TE and 3 leaves stay in the base on OOF evidence alone (replicated ×4 and ×3).
+
+**Z1, TabPFN-3.5 (`e35db2a5`):**
+- OOF **0.948088**, inside the predicted 0.947–0.949. Runtime 7.5 T4-hours.
+- Logit correlation with DG4 is 0.974.
+- A quick 2-way logit blend with DG4 gives 0.949420 at w = 0.3, **+0.00026**. The weight was chosen in-sample, so this is indicative only; the formal Gate 2 comes in the Phase 4 blend.
+
+**Checkpoint 2 closed.**
+- Representation is **DG4**: 3 leaves, hours + age TE, seed_bag 3, and the digit features of amount, balance, distance and merchant risk.
+- Gate 1 is frozen at +0.0007.
+
+**Phase 3, batch 9 (pre-registered): family legs on DG4, on Kaggle T4.** They run on GPU so this week's quota isn't wasted.
+- **K2 `learner: cat`** (CatBoost, `task_type: GPU`, default params). At baseline K1 was +0.0013 over A0.
+- **X2 `learner: xgb`** (`device: cuda`, default params). At baseline X1 was +0.0009.
+- **M1 `learner: mlp`** (PLR + embeddings, defaults).
+- Each is a strict twin of DG4: the GPU params are inert for LightGBM and are in the base.
+- **HYPOTHESIS:** other families err in different places from LightGBM on the same features.
+- **GATE:** ADD contribution to the ours-only blend at constant pool size (Gate 2). The solo score is reported only.

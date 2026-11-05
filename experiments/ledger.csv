@@ -56,4 +56,7 @@ DG4s1,2,seed-noise,DG4,calibration,CALIBRATION,DG4 seed 5001: OOF 0.949199 (DG4 
 DG4s2,2,seed-noise,DG4,calibration,CALIBRATION,DG4 seed 5002: OOF 0.949221; 3-seed spread 0.00006. Public A/B pending.
 T5D,2,digits,T5b,probe,BELOW-GATE,T5b + digits: OOF 0.948625 (+0.00039 vs T5b 0.948232; gate +0.0007). Digits replicate on a 2nd base (DG4 +0.00034).
 Z0s,3g,tfm,,smoke,SMOKE-OK,TabPFN-3.5 smoke: 0.9364 at 5% rows / 2 folds in 3 min; code path OK. Never submitted.
-Z1,3g,tfm,A0,leg,RUNNING,TabPFN-3.5 full fold context (~560k rows) on raw columns: GPU-track leg 1.
+Z1,3g,tfm,A0,leg,LEG-PENDING-GATE2,TabPFN-3.5 full context: OOF 0.948088 (7.5 T4-h); corr 0.974 with DG4; quick blend +0.00026.
+K2,3,family,DG4,leg,RUNNING,CatBoost (GPU) on DG4 base: family leg for the blend.
+X2,3,family,DG4,leg,RUNNING,XGBoost (GPU) on DG4 base: family leg for the blend.
+M1,3,family,DG4,leg,RUNNING,MLP (PLR + embeddings) on DG4 base: family leg for the blend.
