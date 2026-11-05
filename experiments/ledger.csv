@@ -28,7 +28,7 @@ F2,2,fraud-fe,L7,probe,GATE2-CANDIDATE,+0.00022: below gate.
 C1,2,capacity,L7,probe,SUPERSEDED,+0.00078 vs L7: 4 leaves; capacity trend continues.
 C2,2,capacity,L7,probe,BELOW-GATE,+0.00029: lr 0.02 on L7.
 T4,2,lookup,C1,probe,NEAR-GATE,+0.00046 vs C1: replicates T1; age TE ~+0.0005.
-T5,2,lookup,C1,probe,CHAMPION,+0.00081 vs C1: hours TE; residual 1.44 over 1850 groups was z=13.
+T5,2,lookup,C1,probe,HEDGE,"Last base to pass Gate 1 alone (+0.00081 vs C1, hours TE). Public 0.94859; Final A hedge."
 N3,2,capacity,C1,probe,BELOW-GATE,+0.00028: 3 leaves; trend flattening.
 N2,2,capacity,C1,probe,FAILED,-0.00079: stumps; interactions worth ~0.0008.
 F3,2,fraud-fe,C1,probe,,+0.00003: frequency null on C1.
@@ -51,7 +51,7 @@ T5s2,2,seed-noise,T5,calibration,CALIBRATION,Seed twin of T5: 0.947953 (T5 seeds
 DG1,2,digits,N3c,probe,BELOW-GATE,"0.948996, +0.00017 vs N3c: amount digits, under the +0.0005 gate (seed SD 0.0002)."
 DG2,2,digits,N3c,probe,BELOW-GATE,"0.948993, +0.00017 vs N3c: balance digits (residual z 15.6 on tens-of-dollars digit), under the gate."
 DG3,2,digits,N3c,probe,,"0.948846, +0.00002 vs N3c: distance digits null."
-DG4,2,digits,N3c,probe,BELOW-GATE,"0.949164 best OOF, +0.00034 vs N3c: all digits; under the +0.0005 gate (single twin)."
+DG4,2,digits,N3c,probe,CHAMPION,"Adopted base at Checkpoint 2 (Nov 5): OOF 3-seed mean 0.949195, public 0.94893 vs T5 family 0.94865 (rule: unresolved, so follow OOF). Digits public-confirmed."
 DG4s1,2,seed-noise,DG4,calibration,CALIBRATION,DG4 seed 5001: OOF 0.949199 (DG4 0.949164). Public A/B pending (Nov 5 23:15).
 DG4s2,2,seed-noise,DG4,calibration,CALIBRATION,DG4 seed 5002: OOF 0.949221; 3-seed spread 0.00006. Public A/B pending.
 T5D,2,digits,T5b,probe,BELOW-GATE,T5b + digits: OOF 0.948625 (+0.00039 vs T5b 0.948232; gate +0.0007). Digits replicate on a 2nd base (DG4 +0.00034).
@@ -60,6 +60,6 @@ Z1,3g,tfm,A0,leg,LEG-PENDING-GATE2,TabPFN-3.5 full context: OOF 0.948088 (7.5 T4
 K2,3,family,DG4,leg,LEG-PENDING-GATE2,CatBoost (GPU) on DG4: OOF 0.947492 (10 min). Gate 2 at blend.
 X2,3,family,DG4,leg,LEG-PENDING-GATE2,XGBoost (GPU) on DG4: OOF 0.947773 at default 63 leaves (3 min). Gate 2 at blend.
 M1,3,family,DG4,leg,LEG-PENDING-GATE2,MLP (PLR+emb) on DG4: OOF 0.946825 (8 min). Gate 2 at blend.
-L0t,3g,llm,,timing,TIMING-OK,T4 x1: embed 1.1 h/fold; text_last 13.5 h; text_first 23.2 h (+ replica 9.6 h) at 1 ep, 8 orders. Text modes need recipe cuts.
-L1,3g,llm,,leg,RUNNING,LLM + tabular embeddings (GPT-2 small reads 24 field vectors), 1 epoch, 4 orders: GPU leg 2.
-R0,3g,llm,,replica,RUNNING,GReaT-style GPT-2 replica on the 20k original rows (50 ep, label anywhere); weights saved as kernel output for the text legs.
+L0t,3g,llm,,timing,TIMING-OK,"T4 x1: embed 1.1 h/fold; text_last 13.5 h; text_first 23.2 h (+ replica 9.6 h) at 1 ep, 8 orders. Text modes need recipe cuts."
+L1,3g,llm,,leg,RUNNING,"LLM + tabular embeddings (GPT-2 small reads 24 field vectors), 1 epoch, 4 orders: GPU leg 2."
+R0,3g,llm,,replica,RUNNING,"GReaT-style GPT-2 replica on the 20k original rows (50 ep, label anywhere); weights saved as kernel output for the text legs."

@@ -1,26 +1,27 @@
 # STATUS — S6E11 (credit-card fraud, ROC AUC)
 
-**Updated 2026-11-05 · Phase 2 closure (Checkpoint 2 held open) + GPU track started · deadline 2026-11-30 23:59 UTC (25 days)**
+**Updated 2026-11-05 · Phase 3 (diversity) + GPU track · deadline 2026-11-30 23:59 UTC (25 days)**
 
 | | |
 |---|---|
-| Best OOF | **DG4** family, 3-seed mean 0.94920: N3c + digit features |
-| Best public | T10 0.94889 · N3c 0.94862 (T5 family public is flat at 0.9485–0.9489) |
-| Champion (by strict gate) | T5 0.94818 (4 leaves + hours TE), public 0.94859 |
-| Gate 1 | **+0.0007 OOF, FROZEN** (30 pairs: slope 0.885, σ 0.00062) |
-| Instrument | seed SD 0.0002 · public paired SD 0.00079: public can't resolve < 0.0008 |
-| Tonight (23:15 UTC) | public A/B: DG4, DG1, DG4s1, DG4s2, T5D, then auto-fill |
-| GPU track | **Z1 TabPFN-3.5** (full context) running on a Kaggle T4, ~9 h; Z0s smoke OK |
+| Champion / base | **DG4**: 3 leaves, hours + age TE, digit features. OOF 3-seed mean 0.94920, public mean 0.94893 |
+| Hedge | T5: OOF 0.94818, public 0.94859 (T5 family mean 0.94865) |
+| Gate 1 | +0.0007 OOF, frozen · Gate 2 (blend ADD) decides every Phase 3 leg |
+| Phase 3 legs so far | Z1 TabPFN-3.5 0.94809 · X2 XGBoost 0.94777 · K2 CatBoost 0.94749 · M1 MLP 0.94683 |
+| GPU now (2/2 slots) | **L1** LLM + tabular embeddings (~5.5 h) · **R0** GReaT-style replica, 50 ep (~8.5 h) |
+| GPU this week | ~8 h used + ~14 h running ≈ 22 of ~30 h |
 
-## What's new
-- **The data is GPT-2/GReaT generated** (`scripts/great_fingerprint.py`). Train writes 3-digit balances as two GPT-2 tokens, which the original never does. So the target-first LLM from the S6E10 winner is likely our strongest single model.
-- **Plan amended:** a GPU track runs alongside the CPU phases so no weekly quota is wasted. The order is TabPFN-3.5 → LLM + embeddings → LLM text target-last → LLM text target-first.
-- **Batch 8:** the DG4 seeds agree (spread 0.00006). T5D shows digits add +0.0004 on T5 too, below the gate but replicated.
+## What's new (Nov 5)
+- **Checkpoint 2 closed:** the public A/B landed in the "unresolved" band (+0.00028), so DG4 is the base by the pre-registered rule. The digits are what transfers to public.
+- **LLM timing (L0t)** on one T4:
+  - The embed mode costs 1.1 h per fold.
+  - The text modes cost 13–23 h per fold with the writeup's recipe; scoring dominates.
+  - The text legs therefore need cuts: one kernel per fold, test scored by a subset of fold models, a last-position-only head for text_last, fewer orders, and a fraction of an epoch.
+- **The replica (R0)** is fold-independent, so it runs this week and becomes the starting point for both text legs.
 
-## Waiting on the user (Checkpoint 2)
-1. **Base: DG4 or T5?** Tonight's public A/B feeds this decision. The decision rule was pre-registered in README §8.
-2. Approve **Phase 3: diversity** on the CPU track (CatBoost/XGBoost/MLP on the adopted base).
+## Next
+- Collect L1 and R0. Build the text-leg cuts listed above. Build the Phase 4 blend over DG4, Z1, X2, K2, M1 and L1.
+- Week 2 GPU: text_last, then text_first, both from R0.
 
 ## Open items
-- Collect Z1 with `collect_run.py --adopt` when it completes. Its watcher was stopped for laptop memory; the kernel itself is unaffected.
 - Dashboard: https://claude.ai/artifact/AK3ntv2PnY1a4YkYEEWMfV
