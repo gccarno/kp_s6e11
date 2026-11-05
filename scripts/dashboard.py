@@ -30,7 +30,7 @@ DEADLINE = datetime.fromisoformat(DEADLINE_UTC)
 FIRST_DAY = datetime(2026, 11, 1, tzinfo=timezone.utc)
 # README section 4 -- the instrument. Set at Checkpoint 1 (Phase 1), then frozen. None
 # renders as "not yet measured". (S6E10 values: 0.00014 / 0.000152 / 0.000039.)
-GATE1 = 0.0005           # PROPOSED at Checkpoint 1 (sigma/slope = 0.00053 over 10 pairs)
+GATE1 = 0.0007           # FROZEN 2026-11-04 (sigma/slope = 0.000696 over 30 pairs)
 PUBLIC_SD = 0.000787     # paired public dAUC SD, A0 vs A0s1
 SEED_FLOOR = 0.000133    # SD of OOF over 6 A0 seeds
 # Contest close (README section 8). Filled after the deadline:

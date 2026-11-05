@@ -21,9 +21,9 @@ K1,1,family,A0,calibration,CALIBRATION,CatBoost: OOF 0.94585 (+0.0013) on a Kagg
 L7s1,1,seed-noise,L7,calibration,CALIBRATION,"Seed twin of L7 (L7 seeds: 0.946601, 0.946555, 0.946723)."
 L7s2,1,seed-noise,L7,calibration,CALIBRATION,"Seed twin of L7 (L7 seeds: 0.946601, 0.946555, 0.946723)."
 T1,2,lookup,L7,probe,NEAR-GATE,+0.00049 vs L7 (gate +0.0005): age TE works where AGEC failed.
-T2,2,teacher,L7,probe,NULL,-0.00004: teacher null; 339 original frauds too few.
+T2,2,teacher,L7,probe,,-0.00004: teacher null; 339 original frauds too few.
 O1,2,origin,L7,probe,FAILED,-0.00042: original rows hurt.
-F1,2,fraud-fe,L7,probe,NULL,+0.00008: flag count null.
+F1,2,fraud-fe,L7,probe,,+0.00008: flag count null.
 F2,2,fraud-fe,L7,probe,GATE2-CANDIDATE,+0.00022: below gate.
 C1,2,capacity,L7,probe,SUPERSEDED,+0.00078 vs L7: 4 leaves; capacity trend continues.
 C2,2,capacity,L7,probe,BELOW-GATE,+0.00029: lr 0.02 on L7.
@@ -31,20 +31,24 @@ T4,2,lookup,C1,probe,NEAR-GATE,+0.00046 vs C1: replicates T1; age TE ~+0.0005.
 T5,2,lookup,C1,probe,CHAMPION,+0.00081 vs C1: hours TE; residual 1.44 over 1850 groups was z=13.
 N3,2,capacity,C1,probe,BELOW-GATE,+0.00028: 3 leaves; trend flattening.
 N2,2,capacity,C1,probe,FAILED,-0.00079: stumps; interactions worth ~0.0008.
-F3,2,fraud-fe,C1,probe,NULL,+0.00003: frequency null on C1.
-C3,2,capacity,C1,probe,NULL,-0.00009: lr 0.02 on C1.
+F3,2,fraud-fe,C1,probe,,+0.00003: frequency null on C1.
+C3,2,capacity,C1,probe,,-0.00009: lr 0.02 on C1.
 C1s1,2,seed-noise,C1,calibration,CALIBRATION,Seed twin of C1 (0.947378/0.947202/0.947316).
 C1s2,2,seed-noise,C1,calibration,CALIBRATION,Seed twin of C1 (0.947378/0.947202/0.947316).
 T6,2,lookup,T5,probe,NEAR-GATE,+0.00041 vs T5: 3rd age-TE replication.
-T7,2,lookup,T5,probe,NULL,-0.00003: merchant_risk TE (z=3.6).
-T8,2,lookup,T5,probe,NULL,+0.00008: balance TE (z=3.8).
-T9,2,lookup,T5,probe,NULL,-0.00020: amount TE (z=3.0).
-T10,2,lookup,T5,probe,NULL,-0.00011: distance TE (z=2.6).
+T7,2,lookup,T5,probe,,-0.00003: merchant_risk TE (z=3.6).
+T8,2,lookup,T5,probe,,+0.00008: balance TE (z=3.8).
+T9,2,lookup,T5,probe,,-0.00020: amount TE (z=3.0).
+T10,2,lookup,T5,probe,,-0.00011: distance TE (z=2.6).
 N3b,2,capacity,T5,probe,BELOW-GATE,+0.00026: 3 leaves on T5 (replicates N3).
-S1,2,lookup,T5,probe,NULL,-0.00008: te_smooth 5.
-S2,2,lookup,T5,probe,NULL,-0.00007: te_smooth 100.
+S1,2,lookup,T5,probe,,-0.00008: te_smooth 5.
+S2,2,lookup,T5,probe,,-0.00007: te_smooth 100.
 T5s1,2,seed-noise,T5,calibration,CALIBRATION,Seed twin of T5: 0.947792 (T5 0.948183; diff 0.00039).
 T5b,2,seed-noise,T5,base,BASE,0.948232: T5 seed-bagged x3 (+0.00026 vs T5 seed mean 0.947976).
 T6b,2,lookup,T5b,probe,NEAR-GATE,+0.00038 vs T5b: 4th age-TE replication (mean +0.00044).
 N3c,2,capacity,T6b,probe,CANDIDATE,0.948823 best OOF: T6b with 3 leaves (+0.00021; 3rd replication). Checkpoint 2 decision.
 T5s2,2,seed-noise,T5,calibration,CALIBRATION,Seed twin of T5: 0.947953 (T5 seeds SD 0.00020).
+DG1,2,digits,N3c,probe,BELOW-GATE,"0.948996, +0.00017 vs N3c: amount digits, under the +0.0005 gate (seed SD 0.0002)."
+DG2,2,digits,N3c,probe,BELOW-GATE,"0.948993, +0.00017 vs N3c: balance digits (residual z 15.6 on tens-of-dollars digit), under the gate."
+DG3,2,digits,N3c,probe,,"0.948846, +0.00002 vs N3c: distance digits null."
+DG4,2,digits,N3c,probe,BELOW-GATE,"0.949164 best OOF, +0.00034 vs N3c: all digits; under the +0.0005 gate (single twin)."

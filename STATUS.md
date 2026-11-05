@@ -1,22 +1,23 @@
 # STATUS — S6E11 (credit-card fraud, ROC AUC)
 
-**Updated 2026-11-03 · Phase 2 → Checkpoint 2 · deadline 2026-11-30 23:59 UTC (27 days)**
+**Updated 2026-11-04 · Phase 2 closure (Checkpoint 2 held open) · deadline 2026-11-30 23:59 UTC (26 days)**
 
 | | |
 |---|---|
-| Best OOF | **N3c** 0.94882: LightGBM 3 leaves, seed_bag 3, TE of hours + age |
-| Champion (by strict gate) | T5 0.94818 (4 leaves + hours TE); bagged T5b 0.94823 |
-| Start of contest | A0 0.94458 → +0.0042 OOF since |
-| Instrument | T5 seed SD 0.00020 · public paired SD 0.00079 · slope 0.886 · σ 0.00047 |
-| Gate 1 | +0.0005 OOF proposed; re-fit after tonight's scores |
-| Submissions | Tonight 23:15 UTC: 8 calibration runs + T5, C1. Nov 4 queue starts N3c, T6b, T5b |
+| Best OOF | **DG4** 0.94916: N3c + digit features of amount, balance, distance, merchant_risk |
+| Best public | T10 0.94889 · N3c 0.94862 (T5 family public is flat at 0.9485–0.9489) |
+| Champion (by strict gate) | T5 0.94818 (4 leaves + hours TE), public 0.94859 |
+| Gate 1 | **+0.0007 OOF, FROZEN** (30 pairs: slope 0.885, σ 0.00062) |
+| Instrument | seed SD 0.0002 · public paired SD 0.00079: public can't resolve < 0.0008 |
+| Tonight | VM queue DG4, DG1, then auto-fill |
 
-## Phase 2 in one paragraph
-Two columns are lookups the trees can't read: `hours_since_last_txn` (+0.0008 when target-encoded) and `customer_age` (+0.00044, four replications). Trees of 3–4 leaves are best. The original dataset, flag count, frequency columns and four weaker TE candidates were all null.
+## Phase 2 closure so far
+- **The residual loop on N3c** is clean on raw values. The digit keys were not clean (z 14–16). DG4 absorbs them (z → ~3) for +0.00034 OOF.
+- **Public confirmation:** the A0 → T5 step transferred (+0.0036 OOF → +0.0031 public). The last ~0.0006 OOF (age TE, 3 leaves) is invisible on public, since its noise is larger than the effect. That's OOF-only evidence, though replicated.
 
 ## Waiting on the user (Checkpoint 2)
-1. **Adopt the age TE and 3 leaves despite being under the +0.0005 single-twin gate?** Each replicated 3–4 times (mean +0.00044 and +0.00025). Recommended: yes. Gate 1 guards against single noisy results; repeated twins answer the same question.
-2. Approve **Phase 3: diversity**. CatBoost and XGBoost on the N3c representation (Kaggle kernels), an MLP, and later TabPFN on T4s. Then blending (Gate 2).
+1. **Adopt sub-gate but replicated gains** (age TE ×4, 3 leaves ×3, digits ×1) for a base of DG4? Or keep T5, the last base that passed the gate on its own?
+2. Approve **Phase 3: diversity** (CatBoost/XGBoost/MLP on the adopted base, then blending).
 
 ## Open items
 - Dashboard: https://claude.ai/artifact/AK3ntv2PnY1a4YkYEEWMfV

@@ -10,3 +10,4 @@ lookup,open,T1 T4 T5 T6,hours TE +0.0008 (T5); age TE +0.0004-0.0005 x3; z~3 num
 teacher,closed,,T2 null: original has only 339 frauds.
 origin,closed,,O1 -0.0004: original rows hurt.
 fraud-fe,closed,,Flag count null; frequency null on C1.
+digits,open,DG1 DG2 DG3 DG4,"DG4 (all digits) +0.00034, best OOF 0.949164; digit residuals absorbed (z 14-16 -> ~3). Below the frozen +0.0007 gate."

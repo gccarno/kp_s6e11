@@ -46,13 +46,13 @@ The harness was ported from `../kaggle_playground_s6e10` (see the `kaggle-contes
 |---|---|---|
 | Seed-noise floor | **OOF SD 0.000133** over 6 A0 seeds (range 0.00036); public SD 0.00036 (range 0.00094). S6E10: 0.000039 | batch 1 |
 | Paired dAUC SD, seed-twin pair (A0 vs A0s1) | public **0.000787** · private **0.000370** · full OOF 0.000220 | `split_resolution.py`, 400 boots |
-| OOF→public fit, 10 pairs | slope **0.886**, residual σ **0.000473**, Spearman 0.90 | `oof_lb_fit.py`, 2026-11-02 |
-| **SHIPPING GATE** (σ ÷ slope) | **+0.0005 OOF — PROPOSED at Checkpoint 1**; re-fit after the Nov 3 slots (≥ 18 pairs), then frozen | |
+| OOF→public fit, 30 pairs | slope **0.885**, residual σ **0.000616**, Spearman 0.92 (10 pairs on Nov 2: 0.886 / 0.000473) | `oof_lb_fit.py`, 2026-11-04 |
+| **SHIPPING GATE** (σ ÷ slope) | **+0.0007 OOF — FROZEN 2026-11-04** (0.000696 over 30 pairs; proposed +0.0005 at Checkpoint 1) | `oof_lb_fit.py` |
 
 How to read these:
 - **A public delta below about 0.0008 is unreadable**, and a single public score is good to about ±0.0034. Judge on OOF.
 - The private split resolves about 2× better than public (0.00037), but that is still 2.5× S6E10's, so expect real shake-up room among near-equal models.
-- The gate is 4× the OOF seed SD. Probes smaller than +0.0005 can still be real; they go to Gate 2 (blend ADD/SWAP), never to a solo ship.
+- The gate is about 5× the OOF seed SD. Probes smaller than +0.0007 can still be real; they go to Gate 2 (blend ADD/SWAP), never to a solo ship.
 
 ## 5. Standing decisions (2026-11-01)
 
@@ -257,3 +257,36 @@ These are the only keys above z 10. The per-value test can't see them because a 
 | DG4 | all of the above + merchant_risk_score | ≥ best single |
 
 Gate: +0.0005 OOF over N3c 0.948823, or the frozen Gate 1 once fitted.
+
+### 2026-11-04: Gate 1 frozen; first public read of the representation; batch 7 results
+**Gate 1 frozen at +0.0007 OOF.** That is σ/slope over 30 OOF→public pairs: slope 0.885, residual σ 0.000616, Spearman 0.92. It is stricter than the proposed +0.0005. Under it, only C1 (+0.00078) and T5 (+0.00081) passed as single twins. Age TE, 3 leaves and digits all sit below it. They can still be adopted on replication, which is the open Checkpoint 2 question, or enter through Gate 2.
+
+**Public scores for the Phase 2 representation.**
+
+| run | OOF | public | public − OOF |
+|---|---|---|---|
+| T5 | 0.948183 | 0.94859 | +0.00041 |
+| T5b | 0.948232 | 0.94856 | +0.00033 |
+| T6b | 0.948614 | 0.94877 | +0.00016 |
+| N3c | 0.948823 | 0.94862 | −0.00020 |
+
+The typical public − OOF offset is +0.00092. N3c therefore sits about 0.0011 below the line, about 1.8σ.
+
+Across all 12 public scores in the T5 family (OOF 0.9478–0.9488), public is flat at 0.9485–0.9489. The public split's paired SD (0.00079) is larger than the whole OOF spread within the family, so public can neither confirm nor refute the age TE / 3-leaf gains.
+
+Reading:
+- The big step transferred. A0 → T5 is +0.0036 OOF and +0.0031 public, as the slope predicts.
+- The last ~0.0006 of OOF (age TE, 3 leaves) is unconfirmed on public. Treat it as OOF-only evidence: four replications for age TE, three for 3 leaves.
+
+**Batch 7 (digits; strict twins of N3c 0.948823).** One correction first: the balance key at z 15.6 is the **tens-of-dollars** digit, not thousands as written above.
+
+| run | OOF | Δ | verdict |
+|---|---|---|---|
+| DG1 amount digits | 0.948996 | +0.00017 | below gate |
+| DG2 balance digits | 0.948993 | +0.00017 | below gate |
+| DG3 distance digits | 0.948846 | +0.00002 | null |
+| **DG4 all four** | **0.949164** | **+0.00034** | below gate; best OOF |
+
+Under DG4 the digit residuals collapse: amount tens-of-cents 14.2 → 3.0, balance tens-of-dollars 15.6 → 2.9, distance 8.5 → 2.2, merchant_risk units 7.4 → −0.1. So the lookup is absorbed. It was worth about +0.0003 AUC: strong statistically, small in AUC, which fits a large effect on few rows.
+
+Queued on the VM for tonight: DG4, then DG1.
