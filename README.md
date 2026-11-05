@@ -335,3 +335,11 @@ The user asked: why not run both candidate bases briefly and let the public lead
 - **Label rate:** 0.01670 in train vs 0.01695 in the original. Inconclusive without the replica model.
 
 **Consequence.** The target-first ("Storyteller") leg is expected to be the strongest single model here, as in S6E10. The order in the GPU queue still follows the user's plan. Week 1 holds TabPFN-3.5 plus the timing smokes for all three LLM kernels; the first GPU kernel launches only after the user approves.
+
+### 2026-11-05: GPU track, leg 1: TabPFN-3.5 (Z0s smoke, Z1 pre-registered)
+- **Z0s smoke (`a68bc0ca`):** 5% of rows, 2 folds, T4. OOF 0.9364 in 3 min. The install, checkpoint, `tfm_lean` patch and code path all work on S6E11 columns. Never submitted.
+- **Z1, pre-registered:** `learner: tabpfn` on the raw columns, with the full fold context of about 560k rows and `n_estimators=1`. It is the same recipe as S6E10's Z1.
+  - **Projected time:** about 9 T4-hours (S6E10 took about 8 h at the same context size).
+  - **HYPOTHESIS:** in-context learning is a different inductive bias from the GBDTs, so it gives a new view for the blend. In S6E10, TabPFN was 0.0010 below our GBDT solo but passed Gate 2 by a wide margin.
+  - **Prediction:** solo 0.947–0.949, i.e. at or below DG4 (0.94916).
+  - **GATE:** ADD contribution to the Phase 4 ours-only blend at constant pool size. The solo score is reported, not gated.

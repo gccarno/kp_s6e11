@@ -55,3 +55,5 @@ DG4,2,digits,N3c,probe,BELOW-GATE,"0.949164 best OOF, +0.00034 vs N3c: all digit
 DG4s1,2,seed-noise,DG4,calibration,RUNNING,Seed twin of DG4 for the public A/B (DG4 vs T5).
 DG4s2,2,seed-noise,DG4,calibration,RUNNING,Second seed twin of DG4 for the public A/B.
 T5D,2,digits,T5b,probe,RUNNING,T5b + all digits: do digits help without age TE / 3 leaves?
+Z0s,3g,tfm,,smoke,SMOKE-OK,TabPFN-3.5 smoke: 0.9364 at 5% rows / 2 folds in 3 min; code path OK. Never submitted.
+Z1,3g,tfm,A0,leg,RUNNING,TabPFN-3.5 full fold context (~560k rows) on raw columns: GPU-track leg 1.
