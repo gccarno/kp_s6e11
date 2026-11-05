@@ -58,5 +58,5 @@ T5D,2,digits,T5b,probe,BELOW-GATE,T5b + digits: OOF 0.948625 (+0.00039 vs T5b 0.
 Z0s,3g,tfm,,smoke,SMOKE-OK,TabPFN-3.5 smoke: 0.9364 at 5% rows / 2 folds in 3 min; code path OK. Never submitted.
 Z1,3g,tfm,A0,leg,LEG-PENDING-GATE2,TabPFN-3.5 full context: OOF 0.948088 (7.5 T4-h); corr 0.974 with DG4; quick blend +0.00026.
 K2,3,family,DG4,leg,RUNNING,CatBoost (GPU) on DG4 base: family leg for the blend.
-X2,3,family,DG4,leg,RUNNING,XGBoost (GPU) on DG4 base: family leg for the blend.
+X2,3,family,DG4,leg,LEG-PENDING-GATE2,XGBoost (GPU) on DG4: OOF 0.947773 at default 63 leaves (3 min). Gate 2 at blend.
 M1,3,family,DG4,leg,RUNNING,MLP (PLR + embeddings) on DG4 base: family leg for the blend.
