@@ -60,4 +60,5 @@ Z1,3g,tfm,A0,leg,LEG-PENDING-GATE2,TabPFN-3.5 full context: OOF 0.948088 (7.5 T4
 K2,3,family,DG4,leg,LEG-PENDING-GATE2,CatBoost (GPU) on DG4: OOF 0.947492 (10 min). Gate 2 at blend.
 X2,3,family,DG4,leg,LEG-PENDING-GATE2,XGBoost (GPU) on DG4: OOF 0.947773 at default 63 leaves (3 min). Gate 2 at blend.
 M1,3,family,DG4,leg,LEG-PENDING-GATE2,MLP (PLR+emb) on DG4: OOF 0.946825 (8 min). Gate 2 at blend.
-L0t,3g,llm,,timing,RUNNING,Tabular-LLM timing kernel: all 3 modes priced on a T4 (GPT-2 small); returns the prior, never submitted.
+L0t,3g,llm,,timing,TIMING-OK,T4 x1: embed 1.1 h/fold; text_last 13.5 h; text_first 23.2 h (+ replica 9.6 h) at 1 ep, 8 orders. Text modes need recipe cuts.
+L1,3g,llm,,leg,RUNNING,LLM + tabular embeddings (GPT-2 small reads 24 field vectors), 1 epoch, 4 orders: GPU leg 2.

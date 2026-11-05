@@ -420,3 +420,22 @@ The user asked: why not run both candidate bases briefly and let the public lead
 **L0t (pre-registered, timing only, never submitted):** `learner: llm, time_only: true` on fold 0 of the full data, GPT-2 small, batch 32, 8 orders, T4.
 - For each mode it measures training rows/s over 200 steps and scoring sequences/s over 1,024 rows, then prints the per-fold hours at 1 epoch, plus the replica cost for 60 epochs on 20k rows.
 - **Decision it feeds:** the reduced recipe (epochs, orders, test-scoring strategy) for each leg. No leg launches without a projection under 11 h per kernel.
+
+### 2026-11-05: L0t timing result; L1 (LLM + tabular embeddings) pre-registered
+**L0t (`9573c345`, 11 min, T4 ×1: the Kaggle "T4" accelerator is one GPU, so DataParallel did not engage):**
+
+| Mode | Train rows/s | Score seq/s | Peak memory | Hours per fold (1 ep, 8 orders) |
+|---|---|---|---|---|
+| embed | 346 | 1,615 | 2.3 GB | **1.06** (train 0.45 + score 0.61) |
+| text_last | 36 | 106 | 10.8 GB | 13.5 (train 4.3 + score 9.3) |
+| text_first | 35 | 105 (16 passes per row) | 10.8 GB | 23.2 (train 4.5 + score 18.7), plus replica 9.6 h at 60 ep |
+
+- A text row is 225 GPT-2 tokens. Our long snake_case column names cost about a third of them.
+- On a T4 the text modes are about 17× slower than the writeup's A100 (600 rows/s).
+- **Consequence:** the text legs can't use the writeup's recipe on free compute. Scoring dominates the cost: 2 labels × orders × (val + test) on each fold. The cuts are planned in the next entry and need code: a last-position-only head for text_last, test scored by a subset of fold models, one kernel per fold, fewer orders, and a fraction of an epoch.
+
+**L1, pre-registered:** `learner: llm, mode: embed`, 1 epoch, batch 128, lr 1e-4, 4 orders, all 5 folds in one kernel.
+- **Projected time:** about 5.5 T4-hours (≤ 1.06 h per fold at batch 32; the larger batch should only be faster).
+- **HYPOTHESIS:** a pretrained transformer reading the row as a set of field vectors is a new inductive bias (attention across fields) for the blend.
+- **PREDICT:** solo 0.940–0.948 (S6E10's Q-FT was public-notebook grade, below GBDTs).
+- **GATE:** Gate 2 ADD at constant pool size.
