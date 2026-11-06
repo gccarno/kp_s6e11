@@ -449,3 +449,34 @@ The user asked: why not run both candidate bases briefly and let the public lead
   - It saves weights every 10 epochs and at the end to the kernel output `replica/`, so a timeout still leaves a checkpoint. It returns the prior for every fold and is never submitted.
 - **Projection:** 1.0M rows at about 35 rows/s (L0t) ≈ 7.9 h, so 8.5 h with load and save.
 - **GPU this week:** about 8 h used, plus L1 5.5 h and R0 8.5 h, ≈ 22 of about 30 h.
+
+### 2026-11-06: L1 and R0 collected; text_last cuts built; LT1 folds 0–1 pre-registered
+**L1 (`683f7e77`, LLM + tabular embeddings, 1.8 h): OOF 0.917295. Fails Gate 2.**
+- Fold AUCs range 0.911–0.925. That's 0.03 below DG4 and below the predicted band of 0.940–0.948.
+- **Gate 2** vs pool DG4 Z1 X2 K2 M1 (rank mean 0.949155): ADD −0.00150 (sd 0.00012), SWAP −0.00194. In the nested logit stack its weight is −0.014, and the stack moves by +0.00001.
+- **Verdict:** GATE2-FAIL. No more GPU goes to the embed mode.
+  - **Why it's weak:** one epoch is about 4.4k steps for a transformer whose field vectors start untrained (only GPT-2's body is pretrained, and it was pretrained on text, not on these vectors). The training loss was still noisy (0.04–0.14).
+  - The writeup's Q-FT was not a top model either. The text modes are where the generator hypothesis bites.
+
+**R0 (`319385f9`, 5.4 h): the replica is done.**
+- 50 epochs on the 20k original rows at 51 rows/s. This kernel got **T4 ×2** (log: `device cuda x2`), unlike L0t's ×1, so Kaggle's "T4" can come as one or two GPUs.
+- Per-token loss: 3.57 → 0.610 at epoch 5 → 0.598 at epoch 45. It was nearly flat after about 5 epochs.
+- The weights are in the kernel output `replica/` (`gcarno/s6e11-r0`) and are mounted into later kernels as a kernel source.
+
+**Code (default path bit-identical, checked on a 5% sample at HEAD vs the working tree):**
+- **`only_folds`:** runs a subset of folds. Skipped folds stay NaN in the OOF, and the test prediction averages only the fold models that ran.
+  - `scripts/merge_folds.py` joins the parts into one archived run. It refuses overlapping or missing folds.
+  - It was tested by splitting X2 into 3 parts and re-joining: OOF 0.947773 exactly, test difference 2e-16.
+- **text_last last-position head:** trains and scores on the prompt ending `"... is_fraud is"`, running the LM head on the last token only. This is the same quantity as before, log p(label | prompt), but the (B, 225, 50257) logits are never formed.
+- **`llm_params.init_from`:** a kernel slug. `make_probe_kernel` adds it to `kernel_sources`, and `llm_tab` loads `replica/` from it, failing loudly if it's missing.
+- **`llm_params.test_orders`:** the number of orders used to score test (0 means `n_orders`).
+
+**LT1, pre-registered (GPU leg 3: LLM + text, target last).**
+- **Config:** `mode: text_last`, `init_from: s6e11-r0`, 0.5 epoch, batch 32, lr 5e-5, val 2 orders, test 1 order per fold (so the 5-fold test mean covers 5 orders).
+- **Kernels:** one per fold. Folds 0 and 1 run now (`LT1f0`, `LT1f1`); folds 2–4 run in week 2. `merge_folds.py` then gives `LT1`.
+- **Projection per fold:** 3.7 h if last-position-only gives no speedup (train 280k at 36 rows/s, 2.2 h; score 580k sequences at 106/s, 1.5 h), and about 2.5 h if it gives about 1.5×.
+- **GPU this week:** about 16.5 h used plus 2 × ≤ 4 h, ≈ 24.5 of about 30 h.
+- **HYPOTHESIS:** if GReaT generated the rows, a GPT-2 that has already modelled the original data (R0) learns P(label | fields) through the same token structure the generator used. That includes the digit residuals the GBDTs only reach through DG4's hand-made digit features.
+- **MECHANISM:** the 3-token vs 2-token balance split and first-token label z (Step 0) are visible to a token model directly.
+- **PREDICT:** fold AUC 0.940–0.948 (S6E10: target-last ~0.961 vs tuned XGB 0.9615, roughly at par). Per-fold AUC is compared with DG4's AUC on the same fold.
+- **GATE:** Gate 2 ADD at constant pool size, on the merged 5-fold LT1 only. Fold 0–1 AUCs are an early read, not a decision.

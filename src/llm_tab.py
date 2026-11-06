@@ -121,7 +121,25 @@ def _torch():
     return torch
 
 
-def make_lm(p, dev):
+def _weights(p):
+    """Backbone to load: the R0 replica (kernel output mounted as a kernel source) when
+    init_from names one, else the Hugging Face backbone. Fails loudly if it is missing."""
+    if not p.get("init_from"):
+        return p["backbone"]
+    import glob
+    import os
+    hits = [os.path.dirname(c) for c in glob.glob("/kaggle/input/**/replica/config.json", recursive=True)
+            if p["init_from"] in c]
+    if len(hits) != 1:
+        raise SystemExit(f"init_from {p['init_from']!r}: found {hits}")
+    print(f"    llm: init from {hits[0]}", flush=True)
+    return hits[0]
+
+
+def make_lm(p, dev, last_only=False):
+    """last_only (text_last): run the transformer body, then the LM head on the last real
+    token only -- the label is predicted there and nowhere else, so the (B, L, 50257)
+    logits that dominate memory and a third of the FLOPs are never formed."""
     from transformers import GPT2LMHeadModel
     torch = _torch()
 
@@ -134,16 +152,21 @@ def make_lm(p, dev):
             self.m = m
 
         def forward(self, ids, att, lm, lab_ids):
+            last = att.sum(1) - 1                          # index of the last real token
+            rows = torch.arange(len(ids), device=ids.device)
+            if last_only:
+                h = self.m.transformer(input_ids=ids, attention_mask=att).last_hidden_state
+                last_lp = torch.log_softmax(self.m.lm_head(h[rows, last]).float(), -1)
+                return torch.zeros(len(ids), device=ids.device), last_lp[:, lab_ids]
             logits = self.m(input_ids=ids, attention_mask=att).logits
             # Fused CE instead of log_softmax + gather: one fp32 (B, L, 50257) copy, not two.
             tok_lp = -torch.nn.functional.cross_entropy(
                 logits[:, :-1].transpose(1, 2), ids[:, 1:], reduction="none")
             s = (tok_lp * lm[:, 1:]).sum(1)
-            last = att.sum(1) - 1                          # index of the last real token
-            last_lp = torch.log_softmax(logits[torch.arange(len(ids), device=ids.device), last].float(), -1)
+            last_lp = torch.log_softmax(logits[rows, last].float(), -1)
             return s, last_lp[:, lab_ids]
 
-    m = GPT2LMHeadModel.from_pretrained(p["backbone"]).to(dev)
+    m = GPT2LMHeadModel.from_pretrained(_weights(p)).to(dev)
     w = SeqLogProb(m)
     if dev == "cuda" and torch.cuda.device_count() > 1:
         w = torch.nn.DataParallel(w)
@@ -221,12 +244,17 @@ def train_lm(m, w, ft, fields, y, p, mode, dev, steps, rng, tag, on_step=None):
         if len(idx) < bs:
             perm = rng.permutation(n); idx = perm[:bs]
         nslot = len(ft.cols) + (mode == "anywhere")
-        seqs, masks = zip(*(build_seq(ft, fields[i], rng.permutation(nslot), mode, int(y[i]))
-                            for i in idx))
+        last = mode == "text_last"   # prompt ends at "is_fraud is"; label read at the last slot
+        seqs, masks = zip(*(build_seq(ft, fields[i], rng.permutation(nslot), mode,
+                                      None if last else int(y[i])) for i in idx))
         ids, att, lm = (torch.from_numpy(a).to(dev) for a in pad(seqs, masks, ft.eos))
         with torch.autocast(dev, dtype=torch.float16, enabled=dev == "cuda"):
-            s_lp, _ = w(ids, att, lm, lab)
-        loss = -(s_lp.sum() / lm[:, 1:].sum().clamp(min=1))
+            s_lp, ll = w(ids, att, lm, lab)
+        if last:
+            yb = torch.from_numpy(np.asarray(y[idx], dtype=np.int64)).to(dev)
+            loss = -ll.float().gather(1, yb[:, None]).mean()
+        else:
+            loss = -(s_lp.sum() / lm[:, 1:].sum().clamp(min=1))
         opt.zero_grad(set_to_none=True)
         scaler.scale(loss).backward()
         scaler.unscale_(opt)
@@ -423,7 +451,7 @@ def fit_predict_llm(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
                 tr_rate, _, pr_rate = run_embed(p, dev, Xtr, ytr, [sub], cols, p["time_steps"], rng, "embed")
                 passes = p["n_orders"]
             else:
-                m, w = make_lm(p, dev)
+                m, w = make_lm(p, dev, last_only=mode == "text_last")
                 tr_rate = train_lm(m, w, ft, fr, np.asarray(ytr), p, mode, dev, p["time_steps"], rng, mode)
                 t = time.time()
                 score_lm(m, w, ft, fr[: p["time_pred_rows"]], p, mode, dev, prior, rng, p["n_orders"])
@@ -452,7 +480,7 @@ def fit_predict_llm(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
 
     tok = AutoTokenizer.from_pretrained(p["backbone"])
     ft = FieldTokens(tok, cols)
-    m, w = make_lm(p, dev)
+    m, w = make_lm(p, dev, last_only=mode == "text_last")
     if mode == "text_first" and p["replica_epochs"]:
         # Replica: GReaT's objective on the original rows first (the generator's own
         # training data), so the classifier starts from a model of the generator.
@@ -466,7 +494,7 @@ def fit_predict_llm(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
     print(f"    llm {mode}: {steps} steps at {rate:,.0f} rows/s", flush=True)
     t = time.time()
     pv = score_lm(m, w, ft, ft.rows(Xva), p, mode, dev, prior, rng, p["n_orders"])
-    pt = score_lm(m, w, ft, ft.rows(Xte), p, mode, dev, prior, rng, p["n_orders"])
+    pt = score_lm(m, w, ft, ft.rows(Xte), p, mode, dev, prior, rng, p["test_orders"] or p["n_orders"])
     print(f"    llm {mode}: scored {len(Xva) + len(Xte):,} rows in {(time.time() - t) / 60:.1f} min", flush=True)
     del m, w
     gc.collect()

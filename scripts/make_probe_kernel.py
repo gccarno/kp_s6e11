@@ -89,7 +89,11 @@ def make(tag, cfg, sha, run_id, gpu=False):
         # INSTALL's version guard: an offline kernel cannot silently change library versions.
         "enable_internet": bool(spec) or cfg.get("learner") in NET,
         "dataset_sources": [CODE_DATASET, ORIGIN_DATASET],
-        "competition_sources": [COMPETITION], "kernel_sources": [], "model_sources": [],
+        "competition_sources": [COMPETITION],
+        # llm_params.init_from: start from an earlier kernel's output (the R0 replica weights).
+        "kernel_sources": ([f"{KAGGLE_USER}/{cfg['llm_params']['init_from']}"]
+                           if cfg.get("llm_params", {}).get("init_from") else []),
+        "model_sources": [],
         "keywords": [],
     }
     (out / "kernel-metadata.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")

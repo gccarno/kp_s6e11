@@ -61,5 +61,7 @@ K2,3,family,DG4,leg,LEG-PENDING-GATE2,CatBoost (GPU) on DG4: OOF 0.947492 (10 mi
 X2,3,family,DG4,leg,LEG-PENDING-GATE2,XGBoost (GPU) on DG4: OOF 0.947773 at default 63 leaves (3 min). Gate 2 at blend.
 M1,3,family,DG4,leg,LEG-PENDING-GATE2,MLP (PLR+emb) on DG4: OOF 0.946825 (8 min). Gate 2 at blend.
 L0t,3g,llm,,timing,TIMING-OK,"T4 x1: embed 1.1 h/fold; text_last 13.5 h; text_first 23.2 h (+ replica 9.6 h) at 1 ep, 8 orders. Text modes need recipe cuts."
-L1,3g,llm,,leg,RUNNING,"LLM + tabular embeddings (GPT-2 small reads 24 field vectors), 1 epoch, 4 orders: GPU leg 2."
-R0,3g,llm,,replica,RUNNING,"GReaT-style GPT-2 replica on the 20k original rows (50 ep, label anywhere); weights saved as kernel output for the text legs."
+L1,3g,llm,,leg,GATE2-FAIL,"LLM + tabular embeddings, 1 ep: OOF 0.91730; Gate 2 ADD -0.00150, stack weight ~0. Embed mode closed."
+R0,3g,llm,,replica,DONE,"GReaT-style GPT-2 replica, 20k original rows, 50 ep (5.4 h, T4 x2); loss 0.598, flat after ~5 ep. Weights in gcarno/s6e11-r0 replica/."
+LT1f0,3g,llm,,leg-part,RUNNING,"text_last GPT-2 from R0, fold 0: 0.5 ep, 2 val orders, 1 test order."
+LT1f1,3g,llm,,leg-part,RUNNING,"text_last GPT-2 from R0, fold 1 (merged with folds 2-4 into LT1 in week 2)."

@@ -48,6 +48,9 @@ DEFAULTS = {
     "model_seed": SEED,
     "seed_bag": 1,                   # average this many model seeds inside each fold
     "n_folds": N_FOLDS,
+    # Run only these fold indices (one GPU kernel per fold for the text LLM legs). Skipped
+    # folds stay NaN in the OOF; scripts/merge_folds.py joins the parts into one run.
+    "only_folds": [],
     "cv_seed": CV_SEED,
     # SMOKE TESTS ONLY: train on a stratified fraction of train.csv. Any value < 1 makes the
     # OOF incomparable with every full run -- never use it for a probe.
@@ -178,6 +181,9 @@ DEFAULTS = {
                    "batch": 32, "pred_batch": 64, "n_orders": 8,
                    "replica_epochs": 0, "replica_rows": 20000, "replica_only": False,
                    "replica_save_epochs": 10,
+                   # init_from: a kernel slug whose output holds replica/ (e.g. "s6e11-r0"),
+                   # mounted via kernel_sources; test_orders: orders for test scoring (0 = n_orders).
+                   "init_from": "", "test_orders": 0,
                    "time_only": False, "modes": ["embed", "text_last", "text_first"],
                    "time_steps": 200, "time_pred_rows": 1024,
                    "full_train_rows": 559968, "full_val_rows": 139992, "full_test_rows": 299984},
@@ -444,12 +450,16 @@ def main():
         print(f"origin TE support rows: {len(og_X)} (statistics only, never fit on)")
 
     skf = StratifiedKFold(cfg["n_folds"], shuffle=True, random_state=cfg["cv_seed"])
-    oof = np.zeros(len(train))
+    only = [int(x) for x in cfg["only_folds"]]
+    oof = np.full(len(train), np.nan) if only else np.zeros(len(train))
     fold_id = np.full(len(train), -1, dtype=np.int8)
     test_proba = np.zeros(len(test))
+    n_run = len(only) if only else cfg["n_folds"]
     fold_aucs, best_iters = [], []
 
     for f, (i, j) in enumerate(skf.split(train[feats], y)):
+        if only and f not in only:
+            continue
         Xtr, ytr, Xva, yva, Xte = build_fold(cfg, frame, f, i, j)
         n_model_features = Xtr.shape[1]
         # Seed-bagging INSIDE a fold: averages the fitting randomness without touching the
@@ -461,7 +471,7 @@ def main():
             a, t_, i_ = fit_predict(c, Xtr, ytr, Xva, yva, Xte, feats_cat)
             pv += a / bag; pt += t_ / bag; bi = max(bi, i_)
         oof[j], fold_id[j] = pv, f
-        test_proba += pt / cfg["n_folds"]
+        test_proba += pt / n_run
         fold_aucs.append(roc_auc_score(yva, pv))
         best_iters.append(bi)
         print(f"fold {f}  auc={fold_aucs[-1]:.6f}  best_iter={bi}", flush=True)
@@ -469,7 +479,8 @@ def main():
         del Xtr, Xva, Xte, pv, pt
         gc.collect()
 
-    final_auc = roc_auc_score(y, oof)
+    cov = fold_id >= 0                     # all rows unless only_folds
+    final_auc = roc_auc_score(y[cov], oof[cov])
     lr = cfg["learner"]
     print(f"\nOOF AUC = {final_auc:.6f}   folds {np.mean(fold_aucs):.6f} "
           f"+/- {np.std(fold_aucs):.6f}")
