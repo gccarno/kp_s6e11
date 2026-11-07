@@ -534,3 +534,14 @@ The user asked: why not run both candidate bases briefly and let the public lead
   - **MECHANISM:** the same "lookup is invisible as a magnitude" argument as `te_cols`, applied at digit-key level. In the public notebook this gave +0.0015 over TE-all.
   - **PREDICT:** OOF +0.0003 to +0.001 over DG4 (smaller than the notebook's, because DG4 already has positional digits). Rank corr with DG4 below TA1's 0.994.
   - **GATE:** Gate 1 (+0.0007 vs DG4) decides the base. Gate 2 vs pool DG4 Z1 X2 K2 M1 TA1 decides the leg. Both are reported.
+
+### 2026-11-07 (evening): DK1 passes both gates; B4st queued; LT1 folds 2–3 in, fold 4 launched
+- **DK1:** OOF **0.950482** vs DG4 0.949164, so **+0.00132**, above the predicted +0.0003–0.001. **Gate 1 PASS.**
+  - **Every fold improves:** +0.00164, +0.00067, +0.00150, +0.00212, +0.00064.
+  - **Rank corr:** 0.983 with DG4 and 0.986 with TA1, the most distinct of any lgb run so far.
+  - **Gate 2 vs pool DG4 Z1 X2 K2 M1 TA1:** ADD +0.000439 (sd 0.000029), SWAP +0.000540 → PASS.
+  - **Reading:** the per-value TE in TA1 was mostly redundant. The digit *keys* are what DG4 lacked, the int part and the cents especially, because positional digits as magnitudes can't isolate one value cheaply. TA1's stack weight falls to about 0 once DK1 is in, so DK1 covers it.
+  - **Base:** DK1 is the base candidate, pending the checkpoint (adoption plus `eda_report.py` rerun). Its first public read is tonight.
+- **B4st:** nested logit stack DK1 DG4 Z1 X2 K2 M1 TA1, OOF 0.950532 (+0.00005 over DK1 alone, 0.4 sd). Weights: DK1 0.78, Z1 0.23, the rest ≈ 0. The old pool members (all on the DG4 base) are now largely redundant. They'll need retraining on DK1 features to matter.
+- **Tonight's queue (VM):** DK1, B4st, B3st, TA1, Z1, X2, K2.
+- **LT1f2 / f3:** AUC 0.94710 / 0.94338 vs DG4 0.95410 / 0.94930 on the same folds, a steady −0.006 to −0.007 gap across four folds. **LT1f4** launched 20:56Z.
