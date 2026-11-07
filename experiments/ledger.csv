@@ -63,9 +63,12 @@ M1,3,family,DG4,leg,LEG-PENDING-GATE2,MLP (PLR+emb) on DG4: OOF 0.946825 (8 min)
 L0t,3g,llm,,timing,TIMING-OK,"T4 x1: embed 1.1 h/fold; text_last 13.5 h; text_first 23.2 h (+ replica 9.6 h) at 1 ep, 8 orders. Text modes need recipe cuts."
 L1,3g,llm,,leg,GATE2-FAIL,"LLM + tabular embeddings, 1 ep: OOF 0.91730; Gate 2 ADD -0.00150, stack weight ~0. Embed mode closed."
 R0,3g,llm,,replica,DONE,"GReaT-style GPT-2 replica, 20k original rows, 50 ep (5.4 h, T4 x2); loss 0.598, flat after ~5 ep. Weights in gcarno/s6e11-r0 replica/."
-LT1f0,3g,llm,,leg-part,RUNNING,"text_last GPT-2 from R0, fold 0: 0.5 ep, 2 val orders, 1 test order."
-LT1f1,3g,llm,,leg-part,RUNNING,"text_last GPT-2 from R0, fold 1 (merged with folds 2-4 into LT1 in week 2)."
+LT1f0,3g,llm,,leg-part,DONE,"text_last GPT-2 from R0, fold 0: AUC 0.94138 (DG4 same fold 0.94770), corr 0.92; 1.5 h T4."
+LT1f1,3g,llm,,leg-part,DONE,"text_last GPT-2 from R0, fold 1: AUC 0.94375 (DG4 same fold 0.95038), corr 0.93; 1.5 h T4."
 B1st,4,blend,,blend,FINAL-A-CANDIDATE,"Nested logit stack DG4 Z1 X2 K2 M1: OOF 0.94934, public 0.94915 (+0.0002 vs DG4)."
 B1rm,4,blend,,blend,SCORED,"Rank mean DG4 Z1 X2 K2 M1: OOF 0.94916, public 0.94914."
 B2rm,4,blend,,blend,SCORED,"Rank mean DG4 + Z1: OOF 0.94932, public 0.94908."
-TA1,2r,te,DG4,probe,RUNNING,DG4 + per-value TE on all 18 non-flag columns (public Digit Keys notebook idea).
+TA1,2r,te,DG4,probe,GATE1-FAIL/GATE2-PASS,"TE all 18 cols: OOF 0.949189 (+0.00003 vs DG4, Gate 1 fail) but corr 0.994 and Gate 2 ADD +0.00017 (6.7 sd), SWAP +0.00024; stack weight 0.41."
+LT1f2,3g,llm,,leg-part,RUNNING,"text_last GPT-2 from R0, fold 2 (launched Nov 7 16:18Z)."
+LT1f3,3g,llm,,leg-part,RUNNING,"text_last GPT-2 from R0, fold 3 (launched Nov 7 16:18Z)."
+B3st,4,blend,B1st,blend,QUEUED,Nested logit stack DG4 Z1 X2 K2 M1 TA1: OOF 0.949459 (+0.00012 vs B1st). Queued for Nov 7 23:15Z.

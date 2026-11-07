@@ -515,3 +515,14 @@ The user asked: why not run both candidate bases briefly and let the public lead
   - **PREDICT:** OOF +0.001 to +0.002 over DG4 (the notebook's +0.0024 was measured over raw GBDTs; DG4 already holds hours, age and digits).
   - **GATE:** Gate 1 (+0.0007).
 - **Next if TA1 passes:** digit keys as TE'd categoricals (needs a `fe_digit_keys` key in `base_features`), then a GLM member on the TE features.
+
+### 2026-11-07 (pm): TA1 fails Gate 1 but passes Gate 2; B3st queued; LT1 folds 0–1 healthy, 2–3 launched
+- **Slate fix:** R0, L0t (OOF 0.5) and L1 (Gate 2 fail) were first in tonight's auto-fill. They're now NOSUBMIT.
+- **TA1 (per-value TE on all 18 non-flag columns):** OOF 0.949189 vs DG4 0.949164, so +0.00003. **Gate 1 FAIL** (pre-registered +0.0007; predicted +0.001–0.002).
+  - Rank corr with DG4 is 0.994, yet a 50/50 DG4+TA1 rank blend gives 0.949385, above B1st (0.949337).
+  - **Gate 2 vs pool DG4 Z1 X2 K2 M1: ADD +0.000174 (sd 0.000026), SWAP +0.000241 → PASS.** In the logit stack, TA1 takes the largest weight (0.41).
+  - **Reading:** the TE'd columns don't make a stronger single tree model (DG4 already has hours, age and digits). They give the same model a differently-smoothed view whose errors are partly independent. The notebook's +0.0024 was over raw GBDTs, and most of it was already in DG4.
+  - **What it means for the plan:** this isn't a new base, so the base stays DG4. TA1 joins the pool as a leg. The digit-key TE probe (`fe_digit_keys`) is still next, measured both ways (Gate 1 vs DG4, Gate 2 vs the pool with TA1).
+- **B3st:** nested logit stack DG4 Z1 X2 K2 M1 TA1, OOF 0.949459 (+0.00012 vs B1st, paired sd 0.00008). Queued for tonight with TA1 solo (an OOF→LB pair).
+- **LT1 folds 0–1 (after the fix):** trained cleanly, 1.5 h each on T4 (projected 2.5–3.7 h). Fold AUC 0.94138 / 0.94375 vs DG4 0.94770 / 0.95038 on the same folds, rank corr 0.92 / 0.93. Inside the predicted 0.940–0.948. Kernel logs downloaded empty, so the read is from the OOF files.
+- **LT1 folds 2–3 launched** 16:18Z (T4, projected 1.6 h). Fold 4 follows when a GPU slot frees up, then `merge_folds.py` → LT1 → Gate 2.
