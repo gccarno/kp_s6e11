@@ -65,3 +65,7 @@ L1,3g,llm,,leg,GATE2-FAIL,"LLM + tabular embeddings, 1 ep: OOF 0.91730; Gate 2 A
 R0,3g,llm,,replica,DONE,"GReaT-style GPT-2 replica, 20k original rows, 50 ep (5.4 h, T4 x2); loss 0.598, flat after ~5 ep. Weights in gcarno/s6e11-r0 replica/."
 LT1f0,3g,llm,,leg-part,RUNNING,"text_last GPT-2 from R0, fold 0: 0.5 ep, 2 val orders, 1 test order."
 LT1f1,3g,llm,,leg-part,RUNNING,"text_last GPT-2 from R0, fold 1 (merged with folds 2-4 into LT1 in week 2)."
+B1st,4,blend,,blend,FINAL-A-CANDIDATE,"Nested logit stack DG4 Z1 X2 K2 M1: OOF 0.94934, public 0.94915 (+0.0002 vs DG4)."
+B1rm,4,blend,,blend,SCORED,"Rank mean DG4 Z1 X2 K2 M1: OOF 0.94916, public 0.94914."
+B2rm,4,blend,,blend,SCORED,"Rank mean DG4 + Z1: OOF 0.94932, public 0.94908."
+TA1,2r,te,DG4,probe,RUNNING,DG4 + per-value TE on all 18 non-flag columns (public Digit Keys notebook idea).
