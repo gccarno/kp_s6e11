@@ -492,3 +492,26 @@ The user asked: why not run both candidate bases briefly and let the public lead
 - **Lesson:** check the status of every GPU launch about 15 minutes after launching it. Starting up and the first step are where code-path bugs show.
 - **Relaunched:** LT1f0 and LT1f1 with the same pre-registered config.
 - **Submissions audit (user question):** 50 submissions, 0 run_ids submitted twice, 0 byte-identical submission files.
+
+### 2026-11-07: Review: public rank 432/947; blends B1st/B1rm/B2rm; TE-all probe (TA1) pre-registered
+- **Pool blends, first public reads:**
+
+  | Blend | OOF | Public | vs DG4 public (0.94895) |
+  |---|---|---|---|
+  | B1st (nested logit stack: DG4 Z1 X2 K2 M1) | 0.949337 | **0.94915** | +0.00020 |
+  | B1rm (rank mean, same 5) | 0.949155 | 0.94914 | +0.00019 |
+  | B2rm (DG4 + Z1) | 0.949315 | 0.94908 | +0.00013 |
+
+  OOF gains of about +0.0002 transfer one for one. B1st is the current Final A candidate.
+- **Leaderboard:** top 0.95300; rank 100 at 0.95237; a crowd at exactly 0.95287 (a copied public stack). **We're rank 432 at 0.94915, 0.003 below rank 100.** Blending moves us +0.0002, so the gap is representation, not diversity.
+- **What we missed (public notebook aphoristicartist "Digit Keys + Stack", Part 2, same CV split):**
+  - Per-value out-of-fold TE on **every** column: +0.0024 over raw GBDTs (0.94875).
+  - TE'd **digit keys** (`int(x)`, `int(x/10)`, cents, one-decimal) on the six decimal columns: +0.0015 more (0.95029 single LightGBM, 4 leaves).
+  - A logistic-regression member carries the largest stack weight (0.30). Stack 0.95064 OOF, public 0.95096. Others stack these to 0.9521–0.9529.
+  - Our residual scan judged per-value keys clean (max z 4.2 on N3c), so we TE'd only hours and age, and our digit features go to the trees as numbers, never as TE'd keys.
+  - **The lesson:** a scan that says "clean" can still leave AUC on the table when the effect is spread thinly over many values. The playbook rule "a lookup shows as z ≳ 10" was too strict here.
+- **TA1, pre-registered:** strict twin of DG4 with `te_cols` = all 13 non-flag numeric columns + 5 categoricals (flags are their own TE).
+  - **HYPOTHESIS:** the generator gives single values their own fraud rate in more columns than hours and age.
+  - **PREDICT:** OOF +0.001 to +0.002 over DG4 (the notebook's +0.0024 was measured over raw GBDTs; DG4 already holds hours, age and digits).
+  - **GATE:** Gate 1 (+0.0007).
+- **Next if TA1 passes:** digit keys as TE'd categoricals (needs a `fe_digit_keys` key in `base_features`), then a GLM member on the TE features.
