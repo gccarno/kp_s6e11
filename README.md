@@ -480,3 +480,15 @@ The user asked: why not run both candidate bases briefly and let the public lead
 - **MECHANISM:** the 3-token vs 2-token balance split and first-token label z (Step 0) are visible to a token model directly.
 - **PREDICT:** fold AUC 0.940–0.948 (S6E10: target-last ~0.961 vs tuned XGB 0.9615, roughly at par). Per-fold AUC is compared with DG4's AUC on the same fold.
 - **GATE:** Gate 2 ADD at constant pool size, on the merged 5-fold LT1 only. Fold 0–1 AUCs are an early read, not a decision.
+
+### 2026-11-07: LT1f0/f1 crashed (DataParallel bug); fixed and relaunched
+- **What happened:** both kernels got T4 ×2 and died at the first training step with a CUDA "scatter gather index out of bounds" assert.
+- **Cause:** `SeqLogProb.forward` took the 2-element label-token tensor as an argument. `DataParallel` splits every tensor argument along dim 0, so each GPU got 1 label id, and `gather(y = 1)` went out of bounds.
+  - L0t had ×1, so it was never exercised.
+  - R0 ran ×2 but never read the label logits.
+  - text_first scoring on ×2 would have been silently fine, because it uses only the sequence log-prob.
+- **Fix:** the label ids are a non-persistent module buffer, which replication copies whole. Both text modes pass the CPU smoke test.
+- **Cost:** a few minutes of GPU. The kernels died at startup, so about 13 h of last week's quota went unused because the failure wasn't checked until the week had rolled over.
+- **Lesson:** check the status of every GPU launch about 15 minutes after launching it. Starting up and the first step are where code-path bugs show.
+- **Relaunched:** LT1f0 and LT1f1 with the same pre-registered config.
+- **Submissions audit (user question):** 50 submissions, 0 run_ids submitted twice, 0 byte-identical submission files.

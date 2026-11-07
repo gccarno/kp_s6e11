@@ -136,7 +136,7 @@ def _weights(p):
     return hits[0]
 
 
-def make_lm(p, dev, last_only=False):
+def make_lm(p, dev, ft, last_only=False):
     """last_only (text_last): run the transformer body, then the LM head on the last real
     token only -- the label is predicted there and nowhere else, so the (B, L, 50257)
     logits that dominate memory and a third of the FLOPs are never formed."""
@@ -147,11 +147,16 @@ def make_lm(p, dev, last_only=False):
         """Returns per-row summed log-prob of the masked tokens (and the last-position
         logits for text_last). Reducing inside forward keeps DataParallel's gather small."""
 
-        def __init__(self, m):
+        def __init__(self, m, lab_ids):
             super().__init__()
             self.m = m
+            # A buffer, not a forward() argument: DataParallel splits every tensor argument
+            # along dim 0, so a 2-element label list became 1 element per GPU on T4 x2
+            # (LT1f0/f1 died on an out-of-bounds gather). Buffers are copied whole.
+            self.register_buffer("lab_ids", torch.tensor(lab_ids), persistent=False)
 
-        def forward(self, ids, att, lm, lab_ids):
+        def forward(self, ids, att, lm):
+            lab_ids = self.lab_ids
             last = att.sum(1) - 1                          # index of the last real token
             rows = torch.arange(len(ids), device=ids.device)
             if last_only:
@@ -167,7 +172,7 @@ def make_lm(p, dev, last_only=False):
             return s, last_lp[:, lab_ids]
 
     m = GPT2LMHeadModel.from_pretrained(_weights(p)).to(dev)
-    w = SeqLogProb(m)
+    w = SeqLogProb(m, [ft.lab_tok[0], ft.lab_tok[1]]).to(dev)
     if dev == "cuda" and torch.cuda.device_count() > 1:
         w = torch.nn.DataParallel(w)
     return m, w
@@ -231,7 +236,6 @@ def train_lm(m, w, ft, fields, y, p, mode, dev, steps, rng, tag, on_step=None):
     bs, n = p["batch"], len(fields)
     opt, sch = _opt(m, p, steps)
     scaler = torch.cuda.amp.GradScaler(enabled=dev == "cuda")
-    lab = torch.tensor([ft.lab_tok[0], ft.lab_tok[1]], device=dev)
     m.train()
     t0, warm, seen = time.time(), min(20, steps // 5), 0
     perm = rng.permutation(n)
@@ -249,7 +253,7 @@ def train_lm(m, w, ft, fields, y, p, mode, dev, steps, rng, tag, on_step=None):
                                       None if last else int(y[i])) for i in idx))
         ids, att, lm = (torch.from_numpy(a).to(dev) for a in pad(seqs, masks, ft.eos))
         with torch.autocast(dev, dtype=torch.float16, enabled=dev == "cuda"):
-            s_lp, ll = w(ids, att, lm, lab)
+            s_lp, ll = w(ids, att, lm)
         if last:
             yb = torch.from_numpy(np.asarray(y[idx], dtype=np.int64)).to(dev)
             loss = -ll.float().gather(1, yb[:, None]).mean()
@@ -276,7 +280,6 @@ def score_lm(m, w, ft, fields, p, mode, dev, prior, rng, n_orders):
     torch = _torch()
     m.eval()
     bs = p["pred_batch"]
-    lab = torch.tensor([ft.lab_tok[0], ft.lab_tok[1]], device=dev)
     out = np.empty(len(fields))
     with torch.no_grad():
         for a in range(0, len(fields), bs):
@@ -290,7 +293,7 @@ def score_lm(m, w, ft, fields, p, mode, dev, prior, rng, n_orders):
                                             for i, f in enumerate(chunk)))
                         ids, att, lm = (torch.from_numpy(x).to(dev) for x in pad(seqs, masks, ft.eos))
                         with torch.autocast(dev, dtype=torch.float16, enabled=dev == "cuda"):
-                            s, _ = w(ids, att, lm, lab)
+                            s, _ = w(ids, att, lm)
                         lp[yv, o] = s.float().cpu().numpy()
                 lse = lambda x: x.max(0) + np.log(np.exp(x - x.max(0)).sum(0))
                 lo = math.log(prior / (1 - prior)) + lse(lp[1]) - lse(lp[0])
@@ -301,7 +304,7 @@ def score_lm(m, w, ft, fields, p, mode, dev, prior, rng, n_orders):
                                         for i, f in enumerate(chunk)))
                     ids, att, lm = (torch.from_numpy(x).to(dev) for x in pad(seqs, masks, ft.eos))
                     with torch.autocast(dev, dtype=torch.float16, enabled=dev == "cuda"):
-                        _, ll = w(ids, att, lm, lab)
+                        _, ll = w(ids, att, lm)
                     ll = ll.float().cpu().numpy()
                     lo += (ll[:, 1] - ll[:, 0]) / n_orders
             out[a:a + len(chunk)] = 1 / (1 + np.exp(-lo))
@@ -424,7 +427,7 @@ def fit_predict_llm(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
         _DONE["timed"] = True
         tok = AutoTokenizer.from_pretrained(p["backbone"])
         ft = FieldTokens(tok, cols)
-        m, w = make_lm(p, dev)
+        m, w = make_lm(p, dev, ft)
         train_replica(m, w, ft, p, dev, rng, save_dir=os.path.join(os.environ.get("KOUT", "."), "replica"))
         del m, w
         gc.collect()
@@ -451,7 +454,7 @@ def fit_predict_llm(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
                 tr_rate, _, pr_rate = run_embed(p, dev, Xtr, ytr, [sub], cols, p["time_steps"], rng, "embed")
                 passes = p["n_orders"]
             else:
-                m, w = make_lm(p, dev, last_only=mode == "text_last")
+                m, w = make_lm(p, dev, ft, last_only=mode == "text_last")
                 tr_rate = train_lm(m, w, ft, fr, np.asarray(ytr), p, mode, dev, p["time_steps"], rng, mode)
                 t = time.time()
                 score_lm(m, w, ft, fr[: p["time_pred_rows"]], p, mode, dev, prior, rng, p["n_orders"])
@@ -480,7 +483,7 @@ def fit_predict_llm(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
 
     tok = AutoTokenizer.from_pretrained(p["backbone"])
     ft = FieldTokens(tok, cols)
-    m, w = make_lm(p, dev, last_only=mode == "text_last")
+    m, w = make_lm(p, dev, ft, last_only=mode == "text_last")
     if mode == "text_first" and p["replica_epochs"]:
         # Replica: GReaT's objective on the original rows first (the generator's own
         # training data), so the classifier starts from a model of the generator.
