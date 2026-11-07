@@ -72,3 +72,4 @@ TA1,2r,te,DG4,probe,GATE1-FAIL/GATE2-PASS,"TE all 18 cols: OOF 0.949189 (+0.0000
 LT1f2,3g,llm,,leg-part,RUNNING,"text_last GPT-2 from R0, fold 2 (launched Nov 7 16:18Z)."
 LT1f3,3g,llm,,leg-part,RUNNING,"text_last GPT-2 from R0, fold 3 (launched Nov 7 16:18Z)."
 B3st,4,blend,B1st,blend,QUEUED,Nested logit stack DG4 Z1 X2 K2 M1 TA1: OOF 0.949459 (+0.00012 vs B1st). Queued for Nov 7 23:15Z.
+DK1,2r,te,DG4,probe,RUNNING,"DG4 + TE'd digit keys (int, int/10, cents, 1-decimal) on the 6 decimal columns."

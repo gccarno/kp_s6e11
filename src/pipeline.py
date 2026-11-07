@@ -66,6 +66,11 @@ DEFAULTS = {
     "fe_digit_cols": [],             # floor(v / 10^p) % 10 per power
     "fe_digit_powers": [0, 1, 2, 3],
     "fe_digit_decimals": 0,          # >0: digits from round(v*10^dec) as integers; powers may go to -dec
+    # Digit KEYS for target encoding (TA1 follow-up; public "Digit Keys + Stack" notebook):
+    # per listed column, int(x), int(x/10), cents and one-decimal as integer keys. They are
+    # TE'd per fold in apply_supervised and the raw keys are then dropped, so the learner
+    # sees only te_dk_* (a key's value is a lookup, not a magnitude).
+    "fe_digit_keys": [],
     "fe_quant_cols": [],             # quantisation ladder floor(v / d)
     "fe_quant_divisors": [5, 25, 100],
     "fe_quant_divisors_by_col": {},
@@ -210,6 +215,26 @@ def load_cfg(override=None):
 
 
 # ------------------------------------------------------------------ feature build
+DIGIT_KEYS = ("int", "div10", "cents", "d1")
+
+
+def digit_keys(s):
+    """Integer lookup keys from a 2-decimal column, by exact x100 integer arithmetic (no
+    float truncation): int(x), int(x/10), the cents, and x truncated to one decimal.
+    NaN stays NaN (the TE maps it to the prior)."""
+    x = s.to_numpy(np.float64)
+    ok = ~np.isnan(x)
+    iv = np.zeros(len(x), dtype=np.int64)
+    iv[ok] = np.rint(x[ok] * 100).astype(np.int64)
+    out = {"int": iv // 100, "div10": iv // 1000, "cents": iv % 100, "d1": iv // 10}
+    res = {}
+    for k in DIGIT_KEYS:
+        v = out[k].astype(np.float64)
+        v[~ok] = np.nan
+        res[k] = v
+    return res
+
+
 def base_features(train, test, cfg):
     """UNSUPERVISED transforms only -- safe to compute once over train + test."""
     feats_num = [c for c in RAW_NUM if c not in cfg["drop_cols"]]
@@ -235,6 +260,12 @@ def base_features(train, test, cfg):
                     iv = np.rint(df[c].to_numpy(np.float64) * 10 ** dec).astype(np.int64)
                     df[f"digit_{c}_{p}"] = ((iv // 10 ** (p + dec)) % 10).astype(np.float64)
             feats_num.append(f"digit_{c}_{p}")
+
+    for c in cfg["fe_digit_keys"]:
+        for df in (tr, te):
+            for name, v in digit_keys(df[c]).items():
+                df[f"dk_{c}_{name}"] = v
+        feats_num += [f"dk_{c}_{name}" for name in DIGIT_KEYS]
 
     by_col = cfg["fe_quant_divisors_by_col"] or {}
     for c in cfg["fe_quant_cols"]:
@@ -365,6 +396,11 @@ def apply_supervised(cfg, Xtr, ytr, Xva, Xte, seed, support=None):
             apply_target_encoding(Xtr, ytr, Xva, Xte, cfg["te_cols"], cfg, seed, pseudo=pseudo,
                                   support=support)
             print(f"  te_pseudo pass1: mean soft label {pseudo.mean():.6f}", flush=True)
+    if cfg["fe_digit_keys"]:
+        keys = [f"dk_{c}_{k}" for c in cfg["fe_digit_keys"] for k in DIGIT_KEYS]
+        apply_target_encoding(Xtr, ytr, Xva, Xte, keys, cfg, seed, support=support)
+        for X in (Xtr, Xva, Xte):
+            X.drop(columns=keys, inplace=True)
     if cfg["te_bin_cols"]:
         apply_key_target_encoding(Xtr, ytr, Xva, Xte, cfg["te_bin_cols"], cfg["te_bin_smooth"],
                                   cfg["te_bins"], cfg, seed, "teb_")

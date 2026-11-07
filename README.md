@@ -526,3 +526,11 @@ The user asked: why not run both candidate bases briefly and let the public lead
 - **B3st:** nested logit stack DG4 Z1 X2 K2 M1 TA1, OOF 0.949459 (+0.00012 vs B1st, paired sd 0.00008). Queued for tonight with TA1 solo (an OOF→LB pair).
 - **LT1 folds 0–1 (after the fix):** trained cleanly, 1.5 h each on T4 (projected 2.5–3.7 h). Fold AUC 0.94138 / 0.94375 vs DG4 0.94770 / 0.95038 on the same folds, rank corr 0.92 / 0.93. Inside the predicted 0.940–0.948. Kernel logs downloaded empty, so the read is from the OOF files.
 - **LT1 folds 2–3 launched** 16:18Z (T4, projected 1.6 h). Fold 4 follows when a GPU slot frees up, then `merge_folds.py` → LT1 → Gate 2.
+
+### 2026-11-07 (pm): DK1 (TE'd digit keys) pre-registered
+- **New key `fe_digit_keys`** (default `[]`; with it off, a smoke run's OOF is md5-identical to HEAD): for each listed column it builds `int(x)`, `int(x/10)`, cents and one-decimal as exact ×100 integer keys. They're TE'd per fold (the same encoder and smoothing as `te_cols`) and then the raw keys are dropped, so the learner sees only `te_dk_*`.
+- **DK1:** strict twin of DG4 with `fe_digit_keys` = the six decimal columns (amount_usd, hours_since_last_txn, distance_from_home_km, account_balance_usd, velocity_score, merchant_risk_score). That's 24 TE columns.
+  - **HYPOTHESIS:** the generator gives specific integer parts, tens and cents their own fraud rate. DG4 hands those digits to the trees as magnitudes (0–9 per position), and a tree needs many splits to isolate one value. A TE gives each value its own rate directly.
+  - **MECHANISM:** the same "lookup is invisible as a magnitude" argument as `te_cols`, applied at digit-key level. In the public notebook this gave +0.0015 over TE-all.
+  - **PREDICT:** OOF +0.0003 to +0.001 over DG4 (smaller than the notebook's, because DG4 already has positional digits). Rank corr with DG4 below TA1's 0.994.
+  - **GATE:** Gate 1 (+0.0007 vs DG4) decides the base. Gate 2 vs pool DG4 Z1 X2 K2 M1 TA1 decides the leg. Both are reported.

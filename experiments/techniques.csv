@@ -1,7 +1,8 @@
 technique,family,match,planned,columns,what_it_does,note
 Raw columns,baseline,,A0,all 24,"Each column given to the model as-is: 13 numerics and 6 flags as magnitudes, 5 categoricals as native categories.",A0 = 0.94458 OOF. Every probe descends from this.
 Seed bag,variance,seed_bag,,,Average several model seeds inside each fold.,Null in S6E10; kept for calibration only.
-Teacher,original data,teacher,Phase 2,all,"A model fit on the 20k-row original only; its logit becomes one feature.",53% of S6E10's gain (with key profiles). Only 339 frauds in the original here.
+Teacher,original data,teacher,Phase 2,all,A model fit on the 20k-row original only; its logit becomes one feature.,53% of S6E10's gain (with key profiles). Only 339 frauds in the original here.
 Key profile,unsupervised,profile_keys,Phase 2,,"Per-key means of the other numerics over train+test, plus log group size.",S6E10's route profile.
 Flag count,dataset,fe_flag_count,Phase 2,6 flags,Number of risk flags set on the transaction.,
-Digit features,unsupervised,fe_digit_cols,Phase 2 closure,"amount, balance, distance, merchant_risk","Each decimal digit of a value (cents to thousands) as its own feature; fe_digit_decimals uses exact integer arithmetic.",Residual test on N3c: digit keys z 14-16. Batch 7.
+Digit features,unsupervised,fe_digit_cols,Phase 2 closure,"amount, balance, distance, merchant_risk",Each decimal digit of a value (cents to thousands) as its own feature; fe_digit_decimals uses exact integer arithmetic.,Residual test on N3c: digit keys z 14-16. Batch 7.
+Digit-key TE,supervised,fe_digit_keys,DK1,the 6 decimal columns,"int(x), int(x/10), cents and one-decimal as integer keys, each target-encoded per fold; raw keys dropped.","Public ""Digit Keys + Stack"" idea; DK1 pending."
