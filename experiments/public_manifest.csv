@@ -1,0 +1,2 @@
+dataset,name,oof_file,test_file,oof_auc,fold_aucs,fold_std,folds,oof_sha,flags,keep,tag
+megayak/s6e11-target-first-lm,megayak_lm,megayak__s6e11-target-first-lm/oof_megayak_lm.npy,megayak__s6e11-target-first-lm/test_megayak_lm.npy,0.950428,0.948506 0.950682 0.956085 0.950604 0.946381,0.00323,no fold file,c115066c474fd6e6,,True,P_megayak_megayak_lm

@@ -45,7 +45,7 @@ PUB = REPO_ROOT / "data" / "public"
 MANIFEST = REPO_ROOT / "experiments" / "public_manifest.csv"
 LEDGER = REPO_ROOT / "experiments" / "ledger.csv"
 # N_TRAIN / N_TEST come from config.py
-LEAK_AUC = None        # S6E11: set in Phase 5 from the honest public members
+LEAK_AUC = 0.953       # S6E11 (Nov 8): just above the best honest singles (DK1 0.9505, public GLM-boost 0.9511)
 DUP_RHO = 0.999
 META = re.compile(r"stack|blend|ens(emble)?\b|anchor|twin|submission|meta|hill", re.I)
 # Known blend outputs re-hosted under member-like names: {(dataset, member_name), ...}.
@@ -201,6 +201,12 @@ def cmd_import():
         if r.tag in have:
             continue
         oof, te = load(PUB / r.oof_file, N_TRAIN), load(PUB / r.test_file, N_TEST)
+        # Logits/log-odds (any value outside [0, 1]) -> probabilities, monotone so ranks
+        # are unchanged. Archived files are read as probabilities by blend.py's logit stack,
+        # which clipped megayak's LM log-odds to 0/1 (Nov 8).
+        for a in (oof, te):
+            if np.nanmin(a) < 0 or np.nanmax(a) > 1:
+                a[:] = 1.0 / (1.0 + np.exp(-a))
         run_id = "p" + hashlib.sha256(f"{r.dataset}/{r.name}".encode()).hexdigest()[:7]
         out = PREDS_DIR / run_id
         out.mkdir(parents=True, exist_ok=True)

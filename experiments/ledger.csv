@@ -91,4 +91,7 @@ DK5,5,representation,DK1,probe,RUNNING,DK1 + log count of every TE key value (ho
 DK6,5,representation,DK1,probe,RUNNING,DK1 + leading-digit keys lead1/lead2 (digit-trie).
 DK7,5,representation,DK1,probe,RUNNING,"DK1 + 3 joint keys (merchant_category x risk, foreign x IP mismatch, category x amount)."
 DK8,5,capacity,DK1,probe,RUNNING,DK1 with 2-leaf trees.
-GB1,5,representation,DK1,probe,RUNNING,"DK1 lgb boosted from the fold GLM logit (additive first, trees for the rest)."
+GB1,5,representation,DK1,probe,GATE1-FAIL/GATE2-PASS,"GLM-offset lgb on DK1: OOF 0.950344 (-0.00014). Gate 2 vs {DK1,Z1}: ADD +0.000377 (6.7 sd), SWAP +0.00045."
+P_megayak_megayak_lm,5,public,,member,INFO,"Public target-first compact GPT-2 (megayak, our folds): OOF 0.950428, rank corr 0.962 with DK1. Gate 2 ADD +0.0010 (12 sd); stack weight 0.60 -> 0.95143. Final B only."
+TF0t,5,llm,,timing,RUNNING,"Compact target-first LM timing on T4 (fold 0, 300 steps, 10 orders). Never submitted."
+TFR,5,llm,,replica,RUNNING,"Compact replica: GPT-2 on the 20k original rows, 30 epochs, label at a random position. Init for the TF folds."

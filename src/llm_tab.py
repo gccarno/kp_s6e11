@@ -71,6 +71,50 @@ class FieldTokens:
         return out
 
 
+class CompactTokens:
+    """compact rows (megayak's format): each column is ONE new learned token followed by the
+    GPT-2 tokens of its value; no "col is", no commas. Column tokens are inputs only (their
+    order is our own shuffle, so predicting them is noise); `input_only` marks them.
+    used_ids() is every token that can ever be a target, for a restricted softmax."""
+
+    def __init__(self, tok, cols):
+        self.tok, self.cols, self.cache = tok, cols, {}
+        v0 = len(tok)
+        self.col_id = {c: v0 + k for k, c in enumerate(cols)}
+        self.lab_col = v0 + len(cols)
+        self.n_new = len(cols) + 1
+        self.input_only = set(self.col_id.values()) | {self.lab_col}
+        self.comma = []
+        self.eos = tok.eos_token_id
+        self.lab_tok = {y: tok(f" {y}").input_ids[0] for y in (0, 1)}
+        self.lab = {y: [self.lab_col, self.lab_tok[y]] for y in (0, 1)}
+        self.lab_prefix = [self.lab_col]
+        self._targets = {self.eos, self.lab_tok[0], self.lab_tok[1]}
+
+    def rows(self, X):
+        out = [[None] * len(self.cols) for _ in range(len(X))]
+        for k, c in enumerate(self.cols):
+            vals = X[c].astype(object).to_numpy()
+            cid = self.col_id[c]
+            for i, v in enumerate(vals):
+                key = (c, fmt_value(c, v))
+                ids = self.cache.get(key)
+                if ids is None:
+                    vt = self.tok(f" {key[1]}").input_ids
+                    self._targets.update(vt)
+                    ids = self.cache[key] = [cid] + vt
+                out[i][k] = ids
+        return out
+
+    def used_ids(self):
+        return sorted(self._targets)
+
+    def col_name_ids(self):
+        """GPT-2 tokens of each new token's name, to initialise its embedding."""
+        names = list(self.cols) + [TARGET_TXT]
+        return [self.tok(f" {n}").input_ids for n in names]
+
+
 def _join(fields, order, comma):
     seq = []
     for n, k in enumerate(order):
@@ -102,6 +146,9 @@ def build_seq(ft, fields, order, mode, y=None):
         mask = [0] * (len(ids) - 1) + [1] if y is not None else [0] * len(ids)
     else:
         raise ValueError(mode)
+    io = getattr(ft, "input_only", None)
+    if io:
+        mask = [0 if t in io else m_ for t, m_ in zip(ids, mask)]
     return ids, mask
 
 
@@ -147,18 +194,36 @@ def make_lm(p, dev, ft, last_only=False):
         """Returns per-row summed log-prob of the masked tokens (and the last-position
         logits for text_last). Reducing inside forward keeps DataParallel's gather small."""
 
-        def __init__(self, m, lab_ids):
+        def __init__(self, m, lab_ids, used=None):
             super().__init__()
             self.m = m
             # A buffer, not a forward() argument: DataParallel splits every tensor argument
             # along dim 0, so a 2-element label list became 1 element per GPU on T4 x2
             # (LT1f0/f1 died on an out-of-bounds gather). Buffers are copied whole.
             self.register_buffer("lab_ids", torch.tensor(lab_ids), persistent=False)
+            self.compact = used is not None
+            if self.compact:
+                n_tot = m.transformer.wte.weight.shape[0]
+                remap = torch.full((n_tot,), -1, dtype=torch.long)
+                remap[torch.tensor(used)] = torch.arange(len(used))
+                self.register_buffer("used", torch.tensor(used), persistent=False)
+                self.register_buffer("remap", remap, persistent=False)
 
         def forward(self, ids, att, lm):
             lab_ids = self.lab_ids
             last = att.sum(1) - 1                          # index of the last real token
             rows = torch.arange(len(ids), device=ids.device)
+            if self.compact:
+                # Restricted softmax over the tokens that can ever be targets (~1.4k of
+                # 50k): the head is the tied embedding rows of those tokens only.
+                h = self.m.transformer(input_ids=ids, attention_mask=att).last_hidden_state
+                W = self.m.transformer.wte.weight[self.used]
+                logits = h[:, :-1] @ W.t()
+                tgt = self.remap[ids[:, 1:]]
+                tok_lp = -torch.nn.functional.cross_entropy(
+                    logits.float().transpose(1, 2), tgt.clamp(min=0), reduction="none")
+                s = (tok_lp * lm[:, 1:] * (tgt >= 0)).sum(1)
+                return s, torch.zeros(len(ids), 2, device=ids.device)
             if last_only:
                 h = self.m.transformer(input_ids=ids, attention_mask=att).last_hidden_state
                 last_lp = torch.log_softmax(self.m.lm_head(h[rows, last]).float(), -1)
@@ -171,8 +236,21 @@ def make_lm(p, dev, ft, last_only=False):
             last_lp = torch.log_softmax(logits[rows, last].float(), -1)
             return s, last_lp[:, lab_ids]
 
-    m = GPT2LMHeadModel.from_pretrained(_weights(p)).to(dev)
-    w = SeqLogProb(m, [ft.lab_tok[0], ft.lab_tok[1]]).to(dev)
+    m = GPT2LMHeadModel.from_pretrained(_weights(p))
+    used = None
+    if isinstance(ft, CompactTokens):
+        n_tot = ft.lab_col + 1
+        if m.transformer.wte.weight.shape[0] != n_tot:
+            # Fresh backbone: add one embedding per column (+ the label column), each
+            # initialised to the mean embedding of its name's GPT-2 tokens.
+            m.resize_token_embeddings(n_tot)
+            with torch.no_grad():
+                E = m.transformer.wte.weight
+                for k, ids in enumerate(ft.col_name_ids()):
+                    E[ft.col_id[ft.cols[0]] + k] = E[torch.tensor(ids)].mean(0)
+        used = ft.used_ids()
+    m = m.to(dev)
+    w = SeqLogProb(m, [ft.lab_tok[0], ft.lab_tok[1]], used).to(dev)
     if dev == "cuda" and torch.cuda.device_count() > 1:
         w = torch.nn.DataParallel(w)
     return m, w
@@ -330,7 +408,8 @@ def train_replica(m, w, ft, p, dev, rng, save_dir=None):
                 fh.write(f"step {step} of {r_steps} ({step / per_epoch:.1f} epochs)\n")
             print(f"    replica saved at step {step}/{r_steps} ({step / per_epoch:.1f} ep)", flush=True)
 
-    r = train_lm(m, w, ft, fo, og_y, p, "anywhere", dev, r_steps, rng, "replica", on_step=save)
+    r = train_lm(m, w, ft, fo, og_y, p, p.get("replica_mode", "anywhere"), dev, r_steps, rng,
+                 "replica", on_step=save)
     save(r_steps, final=True)
     print(f"    replica: {r_steps} steps ({p['replica_epochs']} ep) at {r:,.0f} rows/s", flush=True)
 
@@ -399,6 +478,19 @@ def run_embed(p, dev, Xtr, ytr, Xs, cols, steps, rng, tag, timing=False):
 
 
 # ------------------------------------------------------------------ entry point
+def _make_ft(p, tok, cols, frames):
+    """FieldTokens, or CompactTokens with every frame pre-tokenised so the restricted
+    softmax covers every token any row (train, val, test, origin) can produce."""
+    if not p.get("compact"):
+        return FieldTokens(tok, cols)
+    ft = CompactTokens(tok, cols)
+    for X in frames:
+        ft.rows(X)
+    print(f"    llm compact: {len(ft.used_ids()):,} target tokens, {len(ft.cache):,} distinct fields",
+          flush=True)
+    return ft
+
+
 def _cols(X):
     return [c for c in RAW_NUM + RAW_CAT if c in X.columns]
 
@@ -426,7 +518,7 @@ def fit_predict_llm(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
             return flat
         _DONE["timed"] = True
         tok = AutoTokenizer.from_pretrained(p["backbone"])
-        ft = FieldTokens(tok, cols)
+        ft = _make_ft(p, tok, cols, [Xtr, Xva, Xte, load_origin()[0]])
         m, w = make_lm(p, dev, ft)
         train_replica(m, w, ft, p, dev, rng, save_dir=os.path.join(os.environ.get("KOUT", "."), "replica"))
         del m, w
@@ -439,7 +531,7 @@ def fit_predict_llm(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
             return flat
         _DONE["timed"] = True
         tok = AutoTokenizer.from_pretrained(p["backbone"])
-        ft = FieldTokens(tok, cols)
+        ft = _make_ft(p, tok, cols, [Xtr, Xva, Xte, load_origin()[0]])
         n_tr, n_va, n_te = p["full_train_rows"], p["full_val_rows"], p["full_test_rows"]
         sub = Xtr.iloc[: p["time_pred_rows"]]
         t = time.time(); fr = ft.rows(Xtr); tok_rate = len(Xtr) / (time.time() - t)
@@ -482,7 +574,7 @@ def fit_predict_llm(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
         return pv, pt, steps
 
     tok = AutoTokenizer.from_pretrained(p["backbone"])
-    ft = FieldTokens(tok, cols)
+    ft = _make_ft(p, tok, cols, [Xtr, Xva, Xte] + ([load_origin()[0]] if p["replica_epochs"] else []))
     m, w = make_lm(p, dev, ft, last_only=mode == "text_last")
     if mode == "text_first" and p["replica_epochs"]:
         # Replica: GReaT's objective on the original rows first (the generator's own

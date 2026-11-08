@@ -634,3 +634,21 @@ The user asked: why not run both candidate bases briefly and let the public lead
   - **PREDICT:** fold AUC 0.948–0.951; Gate 2 ADD > +0.0005 (megayak: 0.35 weight).
 - **Track C (laptop):** fetch and audit the public same-split OOF datasets with `public_lib.py` (fold alignment, leak and near-copy checks), for Final B.
 - **Code added (default off, bit-identical):** `fe_digit_key_extra`, `lgb_init_glm`. The GLM learner is refactored into `_glm_fit`; a smoke run of GLM and DK1 is md5-identical to HEAD.
+
+### 2026-11-08 (night): the public LM measures the lever; compact LM built; GB1 in
+- **Public target-first LM on our stack** (megayak/s6e11-target-first-lm, folds = StratifiedKFold(5, shuffle, 42) = ours, 5 folds finished, Final B only):
+  - OOF 0.950428 (per fold 0.9485 / 0.9507 / 0.9561 / 0.9506 / 0.9464). Rank corr with DK1 **0.962**, the lowest of any strong member.
+  - **Gate 2 vs {DK1, Z1}: ADD +0.00100 (12 sd), SWAP +0.00127.** Logit stack DK1 Z1 LM: **0.951428**, LM weight 0.60. Rank 50/50 DK1+LM: 0.951516.
+  - That's **+0.001 over the stack ceiling** from a single new *family*, which is the input diversity the rebuilt GBDTs lacked. It justifies building our own: Final A must be ours only.
+  - **Import fix:** the file holds log-odds (−15.6 to 9.7), and the logit stack had clipped 99.7% of them to 0/1 (weight 0.009). `public_lib import` now maps any out-of-[0,1] member through a sigmoid (monotone, ranks unchanged). The broken import was removed and redone under the same run_id. `LEAK_AUC` = 0.953.
+- **GB1 (GLM-offset lgb):** OOF 0.950344 (−0.00014 vs DK1). **Gate 1 FAIL** (predicted +0.0003–0.0008); **Gate 2 PASS** (ADD +0.000377, 6.7 sd; SWAP +0.00045).
+- **Compact LM built** (`llm_params.compact`, default off):
+  - **Format:** each column is one new learned token (initialised to the mean of its name's GPT-2 embeddings), followed by the value's GPT-2 tokens as written. The label prefix is `[label-col, " 0"/" 1"]`.
+  - **Loss:** only on value tokens and EOS. Column tokens are inputs only (megayak: their order is our shuffle).
+  - **Softmax:** restricted to the tokens that can ever be targets, via tied-embedding rows and a remap buffer (DataParallel-safe).
+  - **CPU smoke:** rows are 68 tokens vs 225 plain. 1,373 target tokens on full data, which matches megayak's "1,372 used tokens plus END" exactly. Train, score and replica paths run, loss falls, and replica weights save.
+- **GPU now (pre-registered):**
+  - **TF0t:** timing on fold 0 (300 steps, 2,048 rows × 10 orders), ~0.3 h. It prices one fold at 8 epochs, 10 val orders and 4 test orders, as the public recipe uses.
+  - **TFR:** compact replica on the 20k original rows, 30 epochs (megayak: 60), label at a random position, loss on all value tokens. Saves every 5 epochs. Projected ≤ 1.5 h.
+  - Then **TF1 f0–f4** start from TFR. Epochs per fold are set from TF0t so that 5 folds fit in this week's plus next week's quota.
+  - **PREDICT:** fold AUC 0.948–0.951. Gate 2 vs {DK1, Z1}: ADD > +0.0005.
