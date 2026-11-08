@@ -74,14 +74,16 @@ LT1f3,3g,llm,,leg-part,DONE,"text_last GPT-2 from R0, fold 3: AUC 0.94338 (DG4 s
 B3st,4,blend,B1st,blend,SCORED,"Stack DG4 Z1 X2 K2 M1 TA1: OOF 0.949459, public 0.94942 (+0.00027 vs B1st)."
 DK1,2r,te,DG4,probe,CHAMPION,"Adopted base Nov 8: DG4 + TE'd digit keys. OOF 0.950482 (+0.00132), public 0.95071 (+0.00176); every fold up."
 B4st,4,blend,B3st,blend,SCORED,"Stack DK1 DG4 Z1 X2 K2 M1 TA1: OOF 0.950532, public 0.95064 (DK1 solo 0.95071). Old pool adds nothing on public."
-LT1f4,3g,llm,,leg-part,RUNNING,"text_last GPT-2 from R0, fold 4 (launched Nov 7 20:56Z). Then merge -> LT1 -> Gate 2."
-X3,3,family,DK1,leg,RUNNING,XGBoost on the DK1 base (Kaggle T4).
-K3,3,family,DK1,leg,RUNNING,CatBoost on the DK1 base (Kaggle T4).
-M2,3,family,DK1,leg,RUNNING,MLP on the DK1 base (Kaggle T4).
-DK2,2r,te,DK1,probe,RUNNING,DK1 + per-value TE on all 18 columns (does TA1 add on top of digit keys?).
-DK3,2r,te,DK1,probe,RUNNING,DK1 with te_smooth 5 (less shrinkage for sparse keys).
-DK4,2r,te,DK1,probe,RUNNING,DK1 with te_smooth 80 (more shrinkage).
-DK1s1,2r,seed-noise,DK1,calibration,RUNNING,DK1 at model_seed 5001 (noise floor + bag leg).
-G1,3,family,DK1,leg,RUNNING,Logistic regression on the DK1 base (oci-free).
-G2,3,family,G1,leg,RUNNING,GLM + per-value TE on all 18 columns (oci-free).
-B5st,4,blend,,blend,RUNNING,"Nested logit stack of the DK1-base legs that pass Gate 2, plus Z1 and LT1."
+LT1f4,3g,llm,,leg-part,DONE,"text_last GPT-2 from R0, fold 4: AUC 0.93689 (DG4 same fold 0.94462)."
+X3,3,family,DK1,leg,GATE2-PASS,"XGB on DK1: OOF 0.949103 (X2 0.94777). Gate 2 vs {DK1,Z1}: ADD +0.000156 (2.3 sd), SWAP +0.00002. Stack weight ~0."
+K3,3,family,DK1,leg,GATE2-FAIL,"CatBoost on DK1: OOF 0.948878 (K2 0.94749). Gate 2: ADD +0.000129 (1.8 sd), SWAP +0.00002."
+M2,3,family,DK1,leg,GATE2-PASS,"MLP on DK1: OOF 0.948883 (M1 0.94683). Gate 2: ADD +0.000212 (2.8 sd), SWAP +0.000125. Stack weight 0.16."
+DK2,2r,te,DK1,probe,GATE1-FAIL/GATE2-PASS,"DK1 + TE all 18: OOF 0.950420 (-0.00006 vs DK1). Gate 2 vs {DK1,Z1}: ADD +0.000282 (6 sd), SWAP +0.00024; stack ceiling unchanged (0.95056)."
+DK3,2r,te,DK1,probe,GATE1-FAIL,te_smooth 5: OOF 0.950440 (DK1 0.950482). Smoothing is flat around 20.
+DK4,2r,te,DK1,probe,GATE1-FAIL,te_smooth 80: OOF 0.950435. Flat; te_smooth closed.
+DK1s1,2r,seed-noise,DK1,calibration,CALIBRATION,DK1 seed 5001: OOF 0.950472 (DK1 0.950482). Seed noise ~0.00001.
+GL1,3,family,DK1,leg,GATE2-FAIL,"GLM on DK1: OOF 0.946847. Gate 2: ADD -0.000005, SWAP -0.00029."
+GL2,3,family,GL1,leg,GATE2-FAIL,"GLM + TE all 18: OOF 0.946887 (+0.00004 vs GL1; predicted > +0.002). Gate 2: ADD +0.00002, SWAP -0.00027."
+B5st,4,blend,,blend,QUEUED,Stack DK1 Z1 X3 M2: OOF 0.950538 (DK1+Z1 alone 0.950546). Weights DK1 .65 Z1 .23 M2 .16.
+LT1,3g,llm,,leg,GATE2-FAIL,"text_last GPT-2 from R0, 5 folds merged: OOF 0.94112. Gate 2 vs {DK1, Z1}: ADD -0.00127, SWAP -0.00208; stack weight -0.04 (+0.000004). text_last closed."
+B6st,4,blend,B5st,blend,QUEUED,Control: stack of all 10 DK1-base legs: OOF 0.950562 (+0.00002 vs B5st).

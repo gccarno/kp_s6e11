@@ -576,6 +576,28 @@ The user asked: why not run both candidate bases briefly and let the public lead
   | DK3 | Kaggle CPU | te_smooth 5 | Digit keys are sparse (balance int ≈ 43k values, ~16 rows each), so smoothing 20 may over-shrink. Predict ±0.0003 |
   | DK4 | Kaggle CPU | te_smooth 80 | The other side of the bracket. Predict −0.0003–+0.0001 |
   | DK1s1 | Kaggle CPU | model_seed 5001 | Seed noise of the new base (DG4's 3-seed spread was 0.00006). Also a bag leg |
-  | G1 | oci-free | learner glm | The public notebook's GLM had the largest stack weight (0.30). With TE'd keys a linear model reads rates directly. Predict OOF 0.940–0.947; Gate 2 ADD > 0 |
-  | G2 | oci-free | G1 + te_cols all 18 (twin G1) | A GLM can't split raw magnitudes, so per-value TE should help it far more than lgb. Predict G2 > G1 by > +0.002 |
+  | GL1 | oci-free | learner glm | The public notebook's GLM had the largest stack weight (0.30). With TE'd keys a linear model reads rates directly. Predict OOF 0.940–0.947; Gate 2 ADD > 0 |
+  | GL2 | oci-free | GL1 + te_cols all 18 (twin GL1) | A GLM can't split raw magnitudes, so per-value TE should help it far more than lgb. Predict GL2 > GL1 by > +0.002 |
   | B5st | laptop | stack | Nested logit stack of DK1 + whatever passes Gate 2 among the above + Z1 + LT1 (merged). Predict OOF ≥ 0.9507 |
+- **Rename:** G1/G2 → GL1/GL2 (tag G1 is the Phase 1 A0 GLM: OOF 0.94171, public 0.94221, so a GLM is already near GBDT level on raw features).
+- **LT1 (merged 5 folds):** OOF 0.941123 (folds 0.9414 / 0.9438 / 0.9471 / 0.9434 / 0.9369, inside the predicted 0.940–0.948 except fold 4). **Gate 2 FAIL** vs {DK1, Z1}: ADD −0.00127 (sd 0.00014), SWAP −0.00208. In the logit stack its weight is −0.04, worth +0.000004. A GPT-2 reading the rows as text is about 0.009 behind DK1, and what it knows is already in DK1. **text_last is closed.** Next on the GPU track is text_first or a second TabPFN, not more LLM epochs.
+
+### 2026-11-08 (evening): tonight's 10 collected. Rebuilt members are stronger but redundant; the stack ceiling is 0.95056
+| Run | Compute | OOF | vs predict | Gate | Note |
+|---|---|---|---|---|---|
+| X3 xgb | T4 | 0.949103 | ≈ (0.9493) | G2 PASS (ADD 2.3 sd) | +0.0013 over X2: the DK1 view lifts every learner |
+| K3 cat | T4 | 0.948878 | ≈ (0.9490) | G2 fail (1.8 sd) | |
+| M2 mlp | T4 | 0.948883 | ≈ (0.948) | G2 PASS (2.8 sd) | stack weight 0.16, the only new member with real weight |
+| DK2 TE all | CPU | 0.950420 | ✓ (+0.0000–0.0003) | G1 fail (−0.00006), G2 PASS | |
+| DK3 smooth 5 | CPU | 0.950440 | ✓ | G1 fail | |
+| DK4 smooth 80 | CPU | 0.950435 | ✓ | G1 fail | te_smooth flat around 20, **closed** |
+| DK1s1 seed | CPU | 0.950472 | ✓ | calibration | seed noise ~0.00001 |
+| GL1 glm | VM | 0.946847 | ✓ (0.940–0.947) | G2 fail | |
+| GL2 glm + TE all | VM | 0.946887 | ✗ (pred. +0.002, got +0.00004) | G2 fail | |
+| B5st stack DK1 Z1 X3 M2 | laptop | 0.950538 | ✗ (pred. ≥ 0.9507) | — | = DK1+Z1 (0.950546) |
+| B6st stack, all 10 DK1-base legs | laptop | 0.950562 | — | — | control |
+
+- **The main lesson:** on DK1 features the GBDTs and the MLP each gain about 0.0013–0.002 solo, but **none adds above the noise to DK1+Z1**. Every stack lands at 0.95054–0.95056. The DK1 view is now shared by every member, so their errors move together. Diversity has to come from a different *representation*, not a different learner on the same one. That's the same diagnosis as Nov 7, one level up.
+- **The GLM prediction was wrong, and why matters.** The public notebook's GLM carried 0.30 of the weight because its *GBDTs lacked the TE'd keys*. Our GLM gets the same TE'd keys as DK1, so it holds no information DK1 lacks. GL2 > GL1 by only +0.00004: the TE'd keys already linearise the columns that matter.
+- **Tonight's queue (VM, 10):** B6st, B5st, DK2, X3, M2, K3, DK1s1, DK3, DK4, GL1. That's 10 new OOF→LB pairs on the new base, plus a public read on whether the stack ceiling holds (B4st < DK1 on public last night).
+- **Next representation ideas:** more key types (thousands, last digit, cents of the integer columns' products); pair keys (cents × merchant_category); TE'd keys for TabPFN (Z1 still takes 0.22 weight using only raw columns).
