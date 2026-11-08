@@ -561,3 +561,21 @@ The user asked: why not run both candidate bases briefly and let the public lead
 - **B4st < DK1 on public** (−0.00007, within noise). It agrees with OOF (+0.00005, 0.4 sd): the DG4-based pool adds nothing to DK1. **Rebuilding the pool on DK1 features is the next lever.**
 - **TA1 public +0.0005 with no OOF movement** is a public-only effect. By the standing rule it's provisional, its size is halved, and it doesn't become a rule. It's moot anyway, since TA1 has ≈0 weight next to DK1.
 - **Leaderboard (Nov 8, 1115 teams):** top 0.95328, rank 100 0.95275, rank 250 0.95188. **DK1 at 0.95071 is rank ~452.** The field moved up about 0.0004 overnight, so the gap to rank 100 is 0.0020.
+
+### 2026-11-08: Checkpoint: DK1 adopted as base. Tonight's 10 slots pre-registered
+- **Decision (user):** DK1 replaces DG4 as the base. Every new probe is a strict twin of DK1.
+- **Gates:** Gate 1 stays +0.0007 OOF vs DK1. The Nov 8 refit suggests 0.00057, but the gate isn't lowered mid-phase. Gate 2 means ADD > 2 sd and SWAP > 0 vs pool {DK1, Z1} (the only legs B4st weighted).
+- **Pre-registered runs** (one key changed vs DK1 each):
+
+  | Run | Compute | Change | HYPOTHESIS → PREDICT |
+  |---|---|---|---|
+  | X3 | Kaggle T4 | learner xgb | Pool members were redundant because they shared DG4's missing view. On DK1 features they should be strong again. Predict OOF ≈ 0.9493 (X2 0.9478 + ~DK1's gain); Gate 2 ADD > 0 |
+  | K3 | Kaggle T4 | learner cat | As X3. Predict ≈ 0.9490; CatBoost's ordered boosting differs most from lgb, so it has the best Gate 2 chance |
+  | M2 | Kaggle T4 | learner mlp | As X3. Predict ≈ 0.948; the most different errors |
+  | DK2 | Kaggle CPU | te_cols = all 18 | Does TA1's per-value view add on top of digit keys? Predict +0.0000–0.0003 (DK1 took TA1's stack weight) → likely Gate 1 fail |
+  | DK3 | Kaggle CPU | te_smooth 5 | Digit keys are sparse (balance int ≈ 43k values, ~16 rows each), so smoothing 20 may over-shrink. Predict ±0.0003 |
+  | DK4 | Kaggle CPU | te_smooth 80 | The other side of the bracket. Predict −0.0003–+0.0001 |
+  | DK1s1 | Kaggle CPU | model_seed 5001 | Seed noise of the new base (DG4's 3-seed spread was 0.00006). Also a bag leg |
+  | G1 | oci-free | learner glm | The public notebook's GLM had the largest stack weight (0.30). With TE'd keys a linear model reads rates directly. Predict OOF 0.940–0.947; Gate 2 ADD > 0 |
+  | G2 | oci-free | G1 + te_cols all 18 (twin G1) | A GLM can't split raw magnitudes, so per-value TE should help it far more than lgb. Predict G2 > G1 by > +0.002 |
+  | B5st | laptop | stack | Nested logit stack of DK1 + whatever passes Gate 2 among the above + Z1 + LT1 (merged). Predict OOF ≥ 0.9507 |
