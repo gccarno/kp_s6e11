@@ -87,3 +87,8 @@ GL2,3,family,GL1,leg,GATE2-FAIL,"GLM + TE all 18: OOF 0.946887 (+0.00004 vs GL1;
 B5st,4,blend,,blend,QUEUED,Stack DK1 Z1 X3 M2: OOF 0.950538 (DK1+Z1 alone 0.950546). Weights DK1 .65 Z1 .23 M2 .16.
 LT1,3g,llm,,leg,GATE2-FAIL,"text_last GPT-2 from R0, 5 folds merged: OOF 0.94112. Gate 2 vs {DK1, Z1}: ADD -0.00127, SWAP -0.00208; stack weight -0.04 (+0.000004). text_last closed."
 B6st,4,blend,B5st,blend,QUEUED,Control: stack of all 10 DK1-base legs: OOF 0.950562 (+0.00002 vs B5st).
+DK5,5,representation,DK1,probe,RUNNING,DK1 + log count of every TE key value (how many rows stand behind each rate).
+DK6,5,representation,DK1,probe,RUNNING,DK1 + leading-digit keys lead1/lead2 (digit-trie).
+DK7,5,representation,DK1,probe,RUNNING,"DK1 + 3 joint keys (merchant_category x risk, foreign x IP mismatch, category x amount)."
+DK8,5,capacity,DK1,probe,RUNNING,DK1 with 2-leaf trees.
+GB1,5,representation,DK1,probe,RUNNING,"DK1 lgb boosted from the fold GLM logit (additive first, trees for the rest)."

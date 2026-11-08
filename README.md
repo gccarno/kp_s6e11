@@ -601,3 +601,36 @@ The user asked: why not run both candidate bases briefly and let the public lead
 - **The GLM prediction was wrong, and why matters.** The public notebook's GLM carried 0.30 of the weight because its *GBDTs lacked the TE'd keys*. Our GLM gets the same TE'd keys as DK1, so it holds no information DK1 lacks. GL2 > GL1 by only +0.00004: the TE'd keys already linearise the columns that matter.
 - **Tonight's queue (VM, 10):** B6st, B5st, DK2, X3, M2, K3, DK1s1, DK3, DK4, GL1. That's 10 new OOF→LB pairs on the new base, plus a public read on whether the stack ceiling holds (B4st < DK1 on public last night).
 - **Next representation ideas:** more key types (thousands, last digit, cents of the integer columns' products); pair keys (cents × merchant_category); TE'd keys for TabPFN (Z1 still takes 0.22 weight using only raw columns).
+
+## Phase 5 (from 2026-11-08): representation + the target-first LM
+**Why:** every learner on DK1 features lands on the same 0.95055 stack ceiling. By playbook rule 5, diversity has to come from new *inputs* or *families*. We read 8 top public notebooks (wide stack 0.95298, shallow-tree stack 0.9524, megayak's per-value + digit TE, the digit trie, the deep EDA). Text only; nothing executed.
+
+**What the public notebooks have that we don't:**
+1. **A target-first GPT-2** (the S6E10 1st-place recipe), scoring OOF 0.9500–0.9504 solo and taking **0.35 of the blend weight** in megayak's notebook. It's the only family that reads the whole row the way the generator wrote it.
+   - megayak's mechanism (their §0): the generator drew the label *first*, then wrote every field given the label at temperature ≈0.7. They fit flags and auth_method at T 0.65–0.75. So every value *and every token* carries the label.
+   - Our LT1 was text_last, 0.5 epoch, 225-token rows. That's not this recipe.
+   - **Compact rows:** one learned token per column, and the softmax restricted to the ~1.4k tokens in use. That's ~3× faster training and ~4× faster scoring, with no AUC loss (fold 0: 0.94851 compact vs 0.94758 plain).
+2. **Joint keys** where the label isn't additive (deviance scan + G-test): merchant_category × merchant_risk_score (by far the strongest), foreign × IP mismatch (the effects cancel: 25.9% observed vs 62.6% additive), category × amount.
+3. **Boosting from the GLM** (`init_score` = the fold GLM's logit): their best single model (0.95104 vs 0.9504 for plain 4-leaf lgb).
+4. **Value counts** next to each encoding: the GLM gains 0.95047 → 0.95083.
+5. **Digit-trie keys** (length + leading digits), and GPT-2 token keys (+0.0001).
+6. **2-leaf trees** (Optuna's best in the shallow-tree notebook).
+7. **Public same-split OOF libraries**, for Final B only (the 0.9529 crowd is pooled public files).
+
+**Plan:**
+- **Track A (Kaggle CPU, now): five strict twins of DK1.** Each is Gate 1 (+0.0007) for the base and Gate 2 vs {DK1, Z1} for the leg.
+
+  | Run | Change | Mechanism → PREDICT |
+  |---|---|---|
+  | DK5 | `te_count_feature` | Rate reliability: a rate from 3 rows should count less → +0.0001–0.0004 |
+  | DK6 | `fe_digit_key_extra` lead1, lead2 | The generator writes the leading digits first, so they're label-conditioned tokens → +0.0000–0.0003 |
+  | DK7 | `te_pair_cols` (3 pairs, existing binned pair-TE) | Non-additive pairs that per-field TE can't see → +0.0002–0.0008 |
+  | DK8 | `num_leaves` 2 | Near-additive signal, so less capacity means less noise → −0.0002–+0.0003 |
+  | GB1 | `lgb_init_glm` | The trees spend no splits re-learning the additive part → +0.0003–0.0008; the most likely Gate 2 pass |
+
+- **Track B (Kaggle T4): a target-first compact LM** (`llm_params.compact`).
+  - **Steps:** code → CPU smoke → TF0t timing on fold 0 → 5 fold kernels.
+  - **Budget:** projected ~2.5 T4-h per fold (from L0t: 23 h at 225 tokens per row, ÷ ~5 for ~45-token rows, 4 orders). That's ~13 h of this week's remaining ~21 h.
+  - **PREDICT:** fold AUC 0.948–0.951; Gate 2 ADD > +0.0005 (megayak: 0.35 weight).
+- **Track C (laptop):** fetch and audit the public same-split OOF datasets with `public_lib.py` (fold alignment, leak and near-copy checks), for Final B.
+- **Code added (default off, bit-identical):** `fe_digit_key_extra`, `lgb_init_glm`. The GLM learner is refactored into `_glm_fit`; a smoke run of GLM and DK1 is md5-identical to HEAD.

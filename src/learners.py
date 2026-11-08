@@ -13,6 +13,29 @@ import numpy as np
 import pandas as pd
 
 
+def _glm_fit(cfg, Xtr, ytr, Xva, Xte, feats_cat):
+    """Standardised logistic regression on one-hot categoricals + numerics, fit on the
+    training fold only. Returns (logit_tr, logit_va, logit_te, proba_va, proba_te)."""
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.preprocessing import StandardScaler
+    cats = [c for c in feats_cat if c in Xtr.columns]
+
+    def design(X, cols=None):
+        D = pd.get_dummies(X, columns=cats, drop_first=True).astype(float)
+        D = D.fillna(0.0)
+        return D if cols is None else D.reindex(columns=cols, fill_value=0)
+    A = design(Xtr)
+    B, C = design(Xva, A.columns), design(Xte, A.columns)
+    sc = StandardScaler().fit(A)          # fit on the training fold only
+    m = LogisticRegression(max_iter=3000, **cfg["glm_params"]).fit(sc.transform(A), ytr)
+    zA, zB, zC = (m.decision_function(sc.transform(D)) for D in (A, B, C))
+    return zA, zB, zC, m.predict_proba(sc.transform(B))[:, 1], m.predict_proba(sc.transform(C))[:, 1]
+
+
+def _glm_logits(cfg, Xtr, ytr, Xva, Xte, feats_cat):
+    return _glm_fit(cfg, Xtr, ytr, Xva, Xte, feats_cat)[:3]
+
+
 def fit_predict(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
     name = cfg["learner"]
     esr = cfg["early_stopping_rounds"]
@@ -29,6 +52,15 @@ def fit_predict(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
                                monotone_constraints=mono, interaction_constraints=inter, **p)
         # eval_set=, not eval_X=/eval_y=: the latter only exists in LightGBM 4.7+ and broke
         # on Kaggle's pinned image in S6E9 (X3).
+        if cfg["lgb_init_glm"]:
+            # Trees start from the fold GLM's logit and fit only the residual structure.
+            g_tr, g_va, g_te = _glm_logits(cfg, Xtr, ytr, Xva, Xte, feats_cat)
+            m.fit(Xtr, ytr, init_score=g_tr, eval_set=[(Xva, yva)], eval_init_score=[g_va],
+                  eval_metric="auc", callbacks=[lgb.early_stopping(esr, verbose=False)])
+            sig = lambda z: 1.0 / (1.0 + np.exp(-z))
+            return (sig(m.predict(Xva, raw_score=True) + g_va),
+                    sig(m.predict(Xte, raw_score=True) + g_te),
+                    int(m.best_iteration_ or p["n_estimators"]))
         m.fit(Xtr, ytr, eval_set=[(Xva, yva)], eval_metric="auc",
               callbacks=[lgb.early_stopping(esr, verbose=False)])
         return (m.predict_proba(Xva)[:, 1], m.predict_proba(Xte)[:, 1],
@@ -63,20 +95,8 @@ def fit_predict(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
                 int(m.get_best_iteration() or p["iterations"]))
 
     if name == "glm":
-        from sklearn.linear_model import LogisticRegression
-        from sklearn.preprocessing import StandardScaler
-        cats = [c for c in feats_cat if c in Xtr.columns]
-
-        def design(X, cols=None):
-            D = pd.get_dummies(X, columns=cats, drop_first=True).astype(float)
-            D = D.fillna(0.0)
-            return D if cols is None else D.reindex(columns=cols, fill_value=0)
-        A = design(Xtr)
-        B, C = design(Xva, A.columns), design(Xte, A.columns)
-        sc = StandardScaler().fit(A)          # fit on the training fold only
-        m = LogisticRegression(max_iter=3000, **cfg["glm_params"]).fit(sc.transform(A), ytr)
-        return (m.predict_proba(sc.transform(B))[:, 1],
-                m.predict_proba(sc.transform(C))[:, 1], 0)
+        _, _, _, pva, pte = _glm_fit(cfg, Xtr, ytr, Xva, Xte, feats_cat)
+        return pva, pte, 0
 
     if name == "mlp":
         return _fit_predict_mlp(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat)

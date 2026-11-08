@@ -71,6 +71,9 @@ DEFAULTS = {
     # TE'd per fold in apply_supervised and the raw keys are then dropped, so the learner
     # sees only te_dk_* (a key's value is a lookup, not a magnitude).
     "fe_digit_keys": [],
+    # extra key types for fe_digit_keys (digit-trie notebooks): "lead1" / "lead2" = length of
+    # the integer part + its first one / two digits (1371.37 -> 41 / 413).
+    "fe_digit_key_extra": [],
     "fe_quant_cols": [],             # quantisation ladder floor(v / d)
     "fe_quant_divisors": [5, 25, 100],
     "fe_quant_divisors_by_col": {},
@@ -152,6 +155,9 @@ DEFAULTS = {
     # -- learner constraints (lgb only)
     "monotone": {},                  # {column: +1 | -1}
     "additive_only": False,
+    # lgb only: start boosting from a GLM's logit (fit on the training fold, same design as
+    # learner "glm"), so the trees fit only what the additive model misses (megayak v5).
+    "lgb_init_glm": False,
 
     # -- per-learner params
     "early_stopping_rounds": 100,
@@ -216,6 +222,15 @@ def load_cfg(override=None):
 
 # ------------------------------------------------------------------ feature build
 DIGIT_KEYS = ("int", "div10", "cents", "d1")
+DIGIT_KEY_EXTRA = ("lead1", "lead2")
+
+
+def key_types(cfg):
+    extra = list(cfg["fe_digit_key_extra"])
+    bad = [k for k in extra if k not in DIGIT_KEY_EXTRA]
+    if bad:
+        raise ValueError(f"unknown fe_digit_key_extra {bad}; known {DIGIT_KEY_EXTRA}")
+    return list(DIGIT_KEYS) + extra
 
 
 def digit_keys(s):
@@ -226,9 +241,14 @@ def digit_keys(s):
     ok = ~np.isnan(x)
     iv = np.zeros(len(x), dtype=np.int64)
     iv[ok] = np.rint(x[ok] * 100).astype(np.int64)
-    out = {"int": iv // 100, "div10": iv // 1000, "cents": iv % 100, "d1": iv // 10}
+    ip = np.abs(iv) // 100
+    ln = np.where(ip > 0, np.floor(np.log10(np.maximum(ip, 1))).astype(np.int64) + 1, 1)
+    p10 = 10 ** np.maximum(ln - 1, 0)
+    out = {"int": iv // 100, "div10": iv // 1000, "cents": iv % 100, "d1": iv // 10,
+           "lead1": ln * 10 + ip // p10,
+           "lead2": ln * 100 + np.where(ln >= 2, ip // np.maximum(p10 // 10, 1), ip * 10)}
     res = {}
-    for k in DIGIT_KEYS:
+    for k in DIGIT_KEYS + DIGIT_KEY_EXTRA:
         v = out[k].astype(np.float64)
         v[~ok] = np.nan
         res[k] = v
@@ -263,9 +283,10 @@ def base_features(train, test, cfg):
 
     for c in cfg["fe_digit_keys"]:
         for df in (tr, te):
-            for name, v in digit_keys(df[c]).items():
-                df[f"dk_{c}_{name}"] = v
-        feats_num += [f"dk_{c}_{name}" for name in DIGIT_KEYS]
+            keys = digit_keys(df[c])
+            for name in key_types(cfg):
+                df[f"dk_{c}_{name}"] = keys[name]
+        feats_num += [f"dk_{c}_{name}" for name in key_types(cfg)]
 
     by_col = cfg["fe_quant_divisors_by_col"] or {}
     for c in cfg["fe_quant_cols"]:
@@ -397,7 +418,7 @@ def apply_supervised(cfg, Xtr, ytr, Xva, Xte, seed, support=None):
                                   support=support)
             print(f"  te_pseudo pass1: mean soft label {pseudo.mean():.6f}", flush=True)
     if cfg["fe_digit_keys"]:
-        keys = [f"dk_{c}_{k}" for c in cfg["fe_digit_keys"] for k in DIGIT_KEYS]
+        keys = [f"dk_{c}_{k}" for c in cfg["fe_digit_keys"] for k in key_types(cfg)]
         apply_target_encoding(Xtr, ytr, Xva, Xte, keys, cfg, seed, support=support)
         for X in (Xtr, Xva, Xte):
             X.drop(columns=keys, inplace=True)
