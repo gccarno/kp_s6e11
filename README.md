@@ -652,3 +652,26 @@ The user asked: why not run both candidate bases briefly and let the public lead
   - **TFR:** compact replica on the 20k original rows, 30 epochs (megayak: 60), label at a random position, loss on all value tokens. Saves every 5 epochs. Projected ≤ 1.5 h.
   - Then **TF1 f0–f4** start from TFR. Epochs per fold are set from TF0t so that 5 folds fit in this week's plus next week's quota.
   - **PREDICT:** fold AUC 0.948–0.951. Gate 2 vs {DK1, Z1}: ADD > +0.0005.
+- **Track A so far** (all strict twins of DK1; Gate 2 vs {DK1, Z1}):
+
+  | Run | OOF | Δ vs DK1 | Gate 1 | Gate 2 ADD (sd) | vs PREDICT |
+  |---|---|---|---|---|---|
+  | GB1 GLM-offset | 0.950344 | −0.00014 | fail | +0.000377 (6.7) PASS | ✗ (pred. +0.0003–0.0008) |
+  | DK5 key counts | 0.950201 | −0.00028 | fail | +0.000255 (5.2) PASS | ✗ (pred. +0.0001–0.0004) |
+  | DK6 lead keys | 0.950548 | +0.00007 | fail | +0.000334 (7.6) PASS | ✓ (+0.0000–0.0003) |
+  | DK7 pair keys | 0.950483 | +0.000001 | fail | +0.000312 (6.8) PASS | ✗ (pred. +0.0002–0.0008) |
+
+  - **None moves the base.** All four pass Gate 2: each is a slightly different view of the same keys. Their combined value is a stacking question, measured against the LM below.
+  - **The public ideas that worked inside a GLM-centred stack** (GLM-offset, counts, pairs) **don't transfer to a 3-leaf lgb that already has the keys.** Our base already holds the additive part.
+- **TF0t / TF0t2 timing (T4 ×2):**
+  - **Batch 32:** 139 rows/s train, 977 seq/s score, peak 3.0 GB.
+  - **Batch 128:** 305 rows/s train, 1,106 seq/s score, peak 5.8 GB.
+  - So the public recipe's 8 epochs would cost ~10.5 h per fold. We use **3 epochs**.
+- **TF1, pre-registered:** 5 fold kernels (`TF1f0`–`f4`), compact text_first from **TFR** (`init_from: s6e11-tfr`), 3 epochs, batch 128, lr 1e-4 (√4 scaling of 5e-5), 10 val orders and 4 test orders.
+  - **Projected:** ~2.8 h per fold, 14 h in total. **GPU this week:** ~11 h used plus 14 h ≈ 25 of ~30 h.
+  - **PREDICT:** fold AUC 0.946–0.950 (3 epochs vs the public 8 epochs and 0.9504). Merged-LT Gate 2 ADD vs {DK1, Z1} > +0.0005.
+  - **GATE:** Gate 2 on the merged 5 folds. Folds 0–1 are an early read only.
+- **DK8 (2 leaves):** OOF 0.950164 (−0.00032), Gate 1 fail, Gate 2 PASS (ADD +0.000224).
+- **The ours-only ceiling moves for the first time.** Rank mean DK1 DK6 GB1 DK7 DK2 Z1 (**B7rm**) = **0.950766**, against the 0.950546 ceiling (+0.00022). Its stack twin B7st = 0.950714 (GB1 0.42, Z1 0.16, DK7 0.16, DK6 0.15). Single Phase 5 views don't pass Gate 1, but together they add. Final A candidate.
+- **Final B (public LM):** FB3rm (DK1 + LM 50/50 rank) 0.951516 · FB1st (B7st legs + LM stack) 0.951471 · FB2st (DK1 Z1 LM) 0.951428.
+- **Nov 9 23:15Z queue (VM, behind tonight's 10):** B7rm, B7st, FB3rm, FB1st, FB2st, DK6, GB1, DK7, DK5, DK8.
