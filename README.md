@@ -545,3 +545,19 @@ The user asked: why not run both candidate bases briefly and let the public lead
 - **B4st:** nested logit stack DK1 DG4 Z1 X2 K2 M1 TA1, OOF 0.950532 (+0.00005 over DK1 alone, 0.4 sd). Weights: DK1 0.78, Z1 0.23, the rest ≈ 0. The old pool members (all on the DG4 base) are now largely redundant. They'll need retraining on DK1 features to matter.
 - **Tonight's queue (VM):** DK1, B4st, B3st, TA1, Z1, X2, K2.
 - **LT1f2 / f3:** AUC 0.94710 / 0.94338 vs DG4 0.95410 / 0.94930 on the same folds, a steady −0.006 to −0.007 gap across four folds. **LT1f4** launched 20:56Z.
+
+### 2026-11-08: public confirms DK1
+- **Nov 7 23:15Z, 7 slots:**
+
+  | Run | OOF | Public | vs DG4 public (0.94895) |
+  |---|---|---|---|
+  | **DK1** | 0.950482 | **0.95071** | **+0.00176** (OOF +0.00132) |
+  | B4st (stack DK1 + old pool) | 0.950532 | 0.95064 | +0.00169 |
+  | TA1 | 0.949189 | 0.94947 | +0.00052 (OOF +0.00003) |
+  | B3st | 0.949459 | 0.94942 | +0.00047 |
+  | Z1 / X2 / K2 | 0.94809 / 0.94777 / 0.94749 | 0.94805 / 0.94801 / 0.94806 | — |
+
+- **DK1 is confirmed.** Public +0.00176 against OOF +0.00132. That's 2.2× the public split's paired SD (0.00079), and 3.5 residual sigmas in the refit (60 runs: slope 0.873, σ 0.00050, Spearman 0.955). This is the largest public step so far, and it is now our best public.
+- **B4st < DK1 on public** (−0.00007, within noise). It agrees with OOF (+0.00005, 0.4 sd): the DG4-based pool adds nothing to DK1. **Rebuilding the pool on DK1 features is the next lever.**
+- **TA1 public +0.0005 with no OOF movement** is a public-only effect. By the standing rule it's provisional, its size is halved, and it doesn't become a rule. It's moot anyway, since TA1 has ≈0 weight next to DK1.
+- **Leaderboard (Nov 8, 1115 teams):** top 0.95328, rank 100 0.95275, rank 250 0.95188. **DK1 at 0.95071 is rank ~452.** The field moved up about 0.0004 overnight, so the gap to rank 100 is 0.0020.
