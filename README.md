@@ -675,3 +675,11 @@ The user asked: why not run both candidate bases briefly and let the public lead
 - **The ours-only ceiling moves for the first time.** Rank mean DK1 DK6 GB1 DK7 DK2 Z1 (**B7rm**) = **0.950766**, against the 0.950546 ceiling (+0.00022). Its stack twin B7st = 0.950714 (GB1 0.42, Z1 0.16, DK7 0.16, DK6 0.15). Single Phase 5 views don't pass Gate 1, but together they add. Final A candidate.
 - **Final B (public LM):** FB3rm (DK1 + LM 50/50 rank) 0.951516 · FB1st (B7st legs + LM stack) 0.951471 · FB2st (DK1 Z1 LM) 0.951428.
 - **Nov 9 23:15Z queue (VM, behind tonight's 10):** B7rm, B7st, FB3rm, FB1st, FB2st, DK6, GB1, DK7, DK5, DK8.
+
+### 2026-11-09: Nov 8's 10 scored; TFR done; TF1 f0, f1 launched
+- **Public (Nov 8 scheduler, 10 of 10 sent):** M2 **0.95087** · DK2 0.95085 · B5st 0.95080 · B6st 0.95077 · DK1s1 0.95067 · DK3 0.95060 · DK4 0.95055 · K3 0.94999 · X3 0.94984 · GL1 0.94651 (DK1 0.95071). OOF→LB refit: slope 0.880, σ 0.00053 (gate 0.00061 OOF).
+- **Read each one against its own public noise.** The SD of dAUC vs DK1 on a public-sized (60k) subset of OOF rows grows as rank correlation drops: DK2 (corr 0.999) 0.00017, X3 (0.983) 0.00056, K3 (0.966) 0.00065, M2 (0.967) 0.00073, GL1 (0.939) 0.00091. Residual vs its own OOF gap: **M2 +2.4 SD**, K3 +1.4, DK2 +1.2, X3 +0.9, GL1 −0.6.
+- **M2 (MLP) is our best public score but a public-only effect.** It is 0.0016 below DK1 on 600k OOF rows and +0.00016 above on 60k public rows. One 2.4 SD draw among ten looks is what chance gives; the MLP's tilt and the TE-all tilt (TA1, DK2) share a sign, which is worth noting but not acting on. **Rule kept:** M2 stays at its OOF stack weight (0.16 in B5st); no public up-weighting. B5st/B6st land where OOF said (+0.00006–9).
+- **Seed and smoothing behave:** DK1s1 −0.00004 (seed noise), DK3/DK4 −0.0001/−0.0002 (te_smooth stays closed).
+- **TFR (compact replica) done:** 37,500 steps = 30 ep in 2.15 h on T4 (78 rows/s, batch smaller than TF1's). Loss 1.83 at 10 ep → 1.79 at 30, flattening. Weights saved to the kernel's `replica/`. The local poller was reaped for laptop memory just after COMPLETE; collected with `--adopt`.
+- **TF1f0, TF1f1 launched** (`--launch-only`, so no laptop poller; collect with `--adopt`). Code dataset re-pushed at 7598ecf (src unchanged since 9288eeb).

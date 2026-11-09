@@ -75,18 +75,18 @@ B3st,4,blend,B1st,blend,SCORED,"Stack DG4 Z1 X2 K2 M1 TA1: OOF 0.949459, public 
 DK1,2r,te,DG4,probe,CHAMPION,"Adopted base Nov 8: DG4 + TE'd digit keys. OOF 0.950482 (+0.00132), public 0.95071 (+0.00176); every fold up."
 B4st,4,blend,B3st,blend,SCORED,"Stack DK1 DG4 Z1 X2 K2 M1 TA1: OOF 0.950532, public 0.95064 (DK1 solo 0.95071). Old pool adds nothing on public."
 LT1f4,3g,llm,,leg-part,DONE,"text_last GPT-2 from R0, fold 4: AUC 0.93689 (DG4 same fold 0.94462)."
-X3,3,family,DK1,leg,GATE2-PASS,"XGB on DK1: OOF 0.949103 (X2 0.94777). Gate 2 vs {DK1,Z1}: ADD +0.000156 (2.3 sd), SWAP +0.00002. Stack weight ~0."
-K3,3,family,DK1,leg,GATE2-FAIL,"CatBoost on DK1: OOF 0.948878 (K2 0.94749). Gate 2: ADD +0.000129 (1.8 sd), SWAP +0.00002."
-M2,3,family,DK1,leg,GATE2-PASS,"MLP on DK1: OOF 0.948883 (M1 0.94683). Gate 2: ADD +0.000212 (2.8 sd), SWAP +0.000125. Stack weight 0.16."
-DK2,2r,te,DK1,probe,GATE1-FAIL/GATE2-PASS,"DK1 + TE all 18: OOF 0.950420 (-0.00006 vs DK1). Gate 2 vs {DK1,Z1}: ADD +0.000282 (6 sd), SWAP +0.00024; stack ceiling unchanged (0.95056)."
-DK3,2r,te,DK1,probe,GATE1-FAIL,te_smooth 5: OOF 0.950440 (DK1 0.950482). Smoothing is flat around 20.
-DK4,2r,te,DK1,probe,GATE1-FAIL,te_smooth 80: OOF 0.950435. Flat; te_smooth closed.
-DK1s1,2r,seed-noise,DK1,calibration,CALIBRATION,DK1 seed 5001: OOF 0.950472 (DK1 0.950482). Seed noise ~0.00001.
-GL1,3,family,DK1,leg,GATE2-FAIL,"GLM on DK1: OOF 0.946847. Gate 2: ADD -0.000005, SWAP -0.00029."
+X3,3,family,DK1,leg,GATE2-PASS,"XGB on DK1: OOF 0.949103 (X2 0.94777). Gate 2 vs {DK1,Z1}: ADD +0.000156 (2.3 sd), SWAP +0.00002. Stack weight ~0. Public 0.94984 (-0.00087 vs DK1 (OOF predicts -0.00121; 0.9 SD))."
+K3,3,family,DK1,leg,GATE2-FAIL,"CatBoost on DK1: OOF 0.948878 (K2 0.94749). Gate 2: ADD +0.000129 (1.8 sd), SWAP +0.00002. Public 0.94999 (-0.00072 vs DK1 (OOF predicts -0.00141; 1.4 SD))."
+M2,3,family,DK1,leg,GATE2-PASS,"MLP on DK1: OOF 0.948883 (M1 0.94683). Gate 2: ADD +0.000212 (2.8 sd), SWAP +0.000125. Stack weight 0.16. Public 0.95087 (BEST PUBLIC, +0.00016 vs DK1 against OOF -0.00160: +2.4 public-SD (SD 0.00073 at rank corr 0.967); public-only, provisional, not up-weighted)."
+DK2,2r,te,DK1,probe,GATE1-FAIL/GATE2-PASS,"DK1 + TE all 18: OOF 0.950420 (-0.00006 vs DK1). Gate 2 vs {DK1,Z1}: ADD +0.000282 (6 sd), SWAP +0.00024; stack ceiling unchanged (0.95056). Public 0.95085 (+0.00014 vs DK1 against OOF -0.00006: 1.2 public-SD, same sign as TA1; provisional)."
+DK3,2r,te,DK1,probe,GATE1-FAIL,te_smooth 5: OOF 0.950440 (DK1 0.950482). Smoothing is flat around 20. Public 0.95060 (-0.00011 vs DK1).
+DK4,2r,te,DK1,probe,GATE1-FAIL,te_smooth 80: OOF 0.950435. Flat; te_smooth closed. Public 0.95055 (-0.00016 vs DK1).
+DK1s1,2r,seed-noise,DK1,calibration,CALIBRATION,DK1 seed 5001: OOF 0.950472 (DK1 0.950482). Seed noise ~0.00001. Public 0.95067 (-0.00004 vs DK1: public seed noise).
+GL1,3,family,DK1,leg,GATE2-FAIL,"GLM on DK1: OOF 0.946847. Gate 2: ADD -0.000005, SWAP -0.00029. Public 0.94651 (-0.00420 vs DK1 (OOF predicts -0.0032))."
 GL2,3,family,GL1,leg,GATE2-FAIL,"GLM + TE all 18: OOF 0.946887 (+0.00004 vs GL1; predicted > +0.002). Gate 2: ADD +0.00002, SWAP -0.00027."
-B5st,4,blend,,blend,QUEUED,Stack DK1 Z1 X3 M2: OOF 0.950538 (DK1+Z1 alone 0.950546). Weights DK1 .65 Z1 .23 M2 .16.
+B5st,4,blend,,blend,SCORED,"Stack DK1 Z1 X3 M2: OOF 0.950538 (DK1+Z1 alone 0.950546). Weights DK1 .65 Z1 .23 M2 .16. Public 0.95080 (+0.00009 vs DK1, as OOF predicted)."
 LT1,3g,llm,,leg,GATE2-FAIL,"text_last GPT-2 from R0, 5 folds merged: OOF 0.94112. Gate 2 vs {DK1, Z1}: ADD -0.00127, SWAP -0.00208; stack weight -0.04 (+0.000004). text_last closed."
-B6st,4,blend,B5st,blend,QUEUED,Control: stack of all 10 DK1-base legs: OOF 0.950562 (+0.00002 vs B5st).
+B6st,4,blend,B5st,blend,SCORED,Control: stack of all 10 DK1-base legs: OOF 0.950562 (+0.00002 vs B5st). Public 0.95077 (+0.00006 vs DK1; stacking still adds ~nothing on public).
 DK5,5,representation,DK1,probe,GATE1-FAIL/GATE2-PASS,"DK1 + TE key counts: OOF 0.950201 (-0.00028). Gate 2 ADD +0.000255 (5 sd), SWAP +0.00021."
 DK6,5,representation,DK1,probe,GATE1-FAIL/GATE2-PASS,"DK1 + lead1/lead2 keys: OOF 0.950548 (+0.00007, best lgb so far). Gate 2 ADD +0.000334 (7.6 sd), SWAP +0.00031."
 DK7,5,representation,DK1,probe,GATE1-FAIL/GATE2-PASS,"DK1 + 3 binned pair keys (smooth 1500): OOF 0.950483 (+0.000001). Gate 2 ADD +0.000312 (6.8 sd), SWAP +0.00029."
@@ -94,10 +94,10 @@ DK8,5,capacity,DK1,probe,GATE1-FAIL/GATE2-PASS,"DK1 with 2-leaf trees: OOF 0.950
 GB1,5,representation,DK1,probe,GATE1-FAIL/GATE2-PASS,"GLM-offset lgb on DK1: OOF 0.950344 (-0.00014). Gate 2 vs {DK1,Z1}: ADD +0.000377 (6.7 sd), SWAP +0.00045."
 P_megayak_megayak_lm,5,public,,member,INFO,"Public target-first compact GPT-2 (megayak, our folds): OOF 0.950428, rank corr 0.962 with DK1. Gate 2 ADD +0.0010 (12 sd); stack weight 0.60 -> 0.95143. Final B only."
 TF0t,5,llm,,timing,DONE,"Compact LM timing, T4 x2, batch 32: train 139 rows/s (plain 35), score 977 seq/s (plain 105), peak 3.0 GB. 8 ep = 9.0 h train + 2.5 h score per fold."
-TFR,5,llm,,replica,RUNNING,"Compact replica: GPT-2 on the 20k original rows, 30 epochs, label at a random position. Init for the TF folds."
+TFR,5,llm,,replica,DONE,"Compact replica: GPT-2 on the 20k original rows, 30 ep (37,500 steps, 2.15 h on T4, 78 rows/s). Loss 1.83 at 10 ep -> 1.79 at 30, flattening. Weights in kernel output replica/; init for TF1."
 TF0t2,5,llm,,timing,DONE,"Compact LM timing, batch 128: train 305 rows/s (2.2x), score 1,106 seq/s, peak 5.8 GB. 3 ep + 10/4 orders = ~2.8 h per fold."
-TF1f0,5,llm,,leg-part,QUEUED,"Compact target-first GPT-2 from TFR, fold 0: 3 ep, batch 128, lr 1e-4, 10 val / 4 test orders."
-TF1f1,5,llm,,leg-part,QUEUED,"Compact target-first GPT-2 from TFR, fold 1: 3 ep, batch 128, lr 1e-4, 10 val / 4 test orders."
+TF1f0,5,llm,,leg-part,RUNNING,"Compact target-first GPT-2 from TFR, fold 0: 3 ep, batch 128, lr 1e-4, 10 val / 4 test orders."
+TF1f1,5,llm,,leg-part,RUNNING,"Compact target-first GPT-2 from TFR, fold 1: 3 ep, batch 128, lr 1e-4, 10 val / 4 test orders."
 TF1f2,5,llm,,leg-part,QUEUED,"Compact target-first GPT-2 from TFR, fold 2: 3 ep, batch 128, lr 1e-4, 10 val / 4 test orders."
 TF1f3,5,llm,,leg-part,QUEUED,"Compact target-first GPT-2 from TFR, fold 3: 3 ep, batch 128, lr 1e-4, 10 val / 4 test orders."
 TF1f4,5,llm,,leg-part,QUEUED,"Compact target-first GPT-2 from TFR, fold 4: 3 ep, batch 128, lr 1e-4, 10 val / 4 test orders."
