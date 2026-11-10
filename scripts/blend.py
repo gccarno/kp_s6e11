@@ -16,6 +16,7 @@ test the same way.
     python scripts/blend.py curve T15 T14 T8 T27 T26 T16      # AUC vs pool size, in order
     python scripts/blend.py stack T8 T14 T15                  # nested-CV logit control
     python scripts/blend.py stack T8 T14 T15 --write B1st --description "..."   # ...archived
+    python scripts/blend.py stack P_a P_b ... --rank-logit --C 0.01     # scale-free inputs (public pools)
     python scripts/blend.py disagree --ref T15 --all          # strength vs disagreement
     python scripts/blend.py write T8 T14 T15 --tag B1 --description "..." --notes "..."
     python scripts/blend.py climb T8 T14 T15 P_x ... [--write F1 --description "..."]  # nested Caruana
@@ -213,22 +214,35 @@ def logit(p):
     return np.log(np.clip(p, 1e-7, 1 - 1e-7) / np.clip(1 - p, 1e-7, 1))
 
 
-def cmd_stack(keys, write=None, C=1.0):
+def rank_logit(p):
+    """A leg as the logit of its rank within its own array (OOF or test). The stack then only
+    needs a leg's ORDER to mean the same thing on both sides, not its scale: a public member
+    may ship a test file that is a rank or a fold average while its OOF is a probability
+    (megayak's LM, Nov 10: test median 0.50, OOF median 0.0015)."""
+    r = (rankdata(p) - 0.5) / len(p)
+    return np.log(r / (1 - r))
+
+
+def cmd_stack(keys, write=None, C=1.0, ranked=False):
     """Control: a logistic stack on leg logits, fit on 4 folds and scored on the 5th, so
     its OOF is honest. Compared against the unfitted rank_mean on the same rows.
     With write=(tag, description, notes) the nested OOF is archived as a run; its test
-    prediction is the full-data fit applied to each leg's test logits."""
+    prediction is the full-data fit applied to each leg's test logits.
+    ranked=True feeds rank_logit() of each leg instead of logit(p), and solves to convergence
+    (newton-cholesky); use it for any pool with public members."""
     from sklearn.linear_model import LogisticRegression
     check_aligned(keys)
     _, y = truth()
     fold = leg(keys[0])[3]
-    X = np.column_stack([logit(leg(k)[2]) for k in keys])
+    tf = rank_logit if ranked else logit
+    LR = (lambda: LogisticRegression(C=C, tol=1e-8, max_iter=200, solver="newton-cholesky"))         if ranked else (lambda: LogisticRegression(C=C, max_iter=1000))
+    X = np.column_stack([tf(leg(k)[2]) for k in keys])
     out = np.zeros(len(y))
     for f in np.unique(fold):
         tr, va = fold != f, fold == f
-        m = LogisticRegression(C=C, max_iter=1000).fit(X[tr], y[tr])
+        m = LR().fit(X[tr], y[tr])
         out[va] = m.decision_function(X[va])
-    full = LogisticRegression(C=C, max_iter=1000).fit(X, y)
+    full = LR().fit(X, y)
     w = full.coef_[0]
     rm = blend_oof(keys)
     d, sd = paired_delta(rm, out)
@@ -236,10 +250,10 @@ def cmd_stack(keys, write=None, C=1.0):
     print(f"nested logit    {auc(out):.6f}   delta {d:+.6f}  (paired sd {sd:.6f})")
     print("full-data weights: " + "  ".join(f"{leg(k)[0]} {v:+.3f}" for k, v in zip(keys, w)))
     if write:
-        test = full.decision_function(np.column_stack([logit(leg(k)[5]) for k in keys]))
+        test = full.decision_function(np.column_stack([tf(leg(k)[5]) for k in keys]))
         # Squash to (0, 1) for the submission file; AUC only sees the order.
         archive(keys, *write, oof=1 / (1 + np.exp(-out)), test=1 / (1 + np.exp(-test)),
-                method="nested_logit_stack",
+                method="nested_rank_logit_stack" if ranked else "nested_logit_stack",
                 extra={"full_data_weights": {leg(k)[0]: round(float(v), 6)
                                              for k, v in zip(keys, w)},
                        "intercept": round(float(full.intercept_[0]), 6), "C": C})
@@ -406,6 +420,8 @@ def main():
     p.add_argument("--description", default="")
     p.add_argument("--notes", default="")
     p.add_argument("--C", type=float, default=1.0)
+    p.add_argument("--rank-logit", action="store_true",
+                   help="inputs are logit(rank within OOF / within test), not logit(p)")
     p = sub.add_parser("climb"); p.add_argument("legs", nargs="+")
     p.add_argument("--max-steps", type=int, default=60)
     p.add_argument("--write", metavar="TAG")
@@ -433,7 +449,8 @@ def main():
     elif a.cmd == "curve":
         cmd_curve(a.legs)
     elif a.cmd == "stack":
-        cmd_stack(a.legs, (a.write, a.description, a.notes) if a.write else None, a.C)
+        cmd_stack(a.legs, (a.write, a.description, a.notes) if a.write else None, a.C,
+                  a.rank_logit)
     elif a.cmd == "adopt":
         cmd_adopt(a.tag, a.result, a.description, a.notes)
     elif a.cmd == "climb":

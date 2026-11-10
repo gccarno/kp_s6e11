@@ -733,3 +733,44 @@ The user asked: why not run both candidate bases briefly and let the public lead
   - **GATE:** Gate 1 = +0.0007 over DK1 (≥ 0.951182) to become the new base; Gate 2 against the re-based pool (B7rm legs) for a leg. If the ladder passes Gate 1, wave 2 adds lead keys and pair keys (DK9's two keys) on the endpoint.
   - **Final A status:** ours-only. It is our own code on our own features; the idea comes from public notebooks, as digit keys and target-first did.
 - **Slate amendment (before any ladder result):** if a ladder run clears Gate 1 by 22:00Z, its solo and **B10rm** (B8rm with GB1 swapped for it) replace rows 3 (B8wr) and 10 (B8stM).
+
+### 2026-11-10 (c): the scale hypothesis confirmed (GLM +0.0033); ladder at 0.95075; Final B v1 and GL5–GL7 pre-registered; slate amended
+- **GB ladder, results against the pre-registered predictions** (Kaggle CPU; GB5 still running):
+
+  | Run | One change | OOF | Δ vs twin | PREDICT | Gate 2 vs B7rm legs (ADD / SWAP) |
+  |---|---|---|---|---|---|
+  | GL3 | TE rates enter the GLM as logits | **0.950215** | **+0.003328** vs GL2 | 0.9490–0.9505 ✓ | +0.000062 (3.1 sd) / +0.000075 PASS |
+  | GL4 | + train+test key counts | **0.950424** | +0.000209 | +0.0001–0.0004 ✓ | +0.000104 (5.0 sd) / +0.000125 PASS |
+  | GB2 | GB1 with the logit-scale GLM | **0.950720** | +0.000376 vs GB1 | 0.9505–0.9510 ✓ | +0.000074 (4.9 sd) / +0.000092 PASS |
+  | GB3 | + TE on all 18 columns | 0.950647 | −0.000073 | +0.0000–0.0004 ✗ (0.5 seed-SD low) | not run |
+  | GB4 | + key counts | 0.950700 | +0.000053 | +0.0001–0.0003 ✗ (just under) | +0.000117 (6.2 sd) / +0.000142 PASS |
+  | GB6 | + patience 300 + megayak tree params | **0.950745** | (GB5 pending) | endpoint 0.9508–0.9513 ✗ (0.00006 under) | +0.000114 (6.0 sd) / +0.000139 PASS |
+
+- **What it means.**
+  - **The scale mechanism is confirmed, at 25 seed-SD.** One line (rates → logits) takes a logistic regression from 0.9469 to 0.9502; with key counts it is at 0.950424, **0.00006 below DK1**, in 6 minutes of CPU. The Nov 8 reading of GL2's null ("the GLM holds no information DK1 lacks") was wrong: the information was there, on a scale a linear model can't use. Lesson for FINDINGS: a null needs its own mechanism check before it closes an axis.
+  - **The data really is close to additive in the logit.** Trees on top of the GLM add only +0.0003 (GL4 0.950424 → GB6 0.950745), and stop after 22–585 rounds at lr 0.05 once the GLM holds all 18 columns and the counts.
+  - **Gate 1 is not passed** (needs 0.951182): GB6 is +0.00026 over DK1, the best single model so far, not a new base. megayak's 0.95137 is still 0.0006 above. Reading its notebook cell by cell, what it has that GB6 lacks is **key coverage, each worth ~0.0001 by its own measurements**: GPT-2 token keys (first / second / last token, token count), a one-decimal key, 8 joint keys in the GLM, token rates pooled across fields, and it starts its boosters from the GLM *without* counts (its note: from the counts GLM the booster loses 0.00007, which is our GB3 → GB4 flat step).
+  - **The re-based Gate 2 discriminates again:** DK9 +0.000014 fail, GL2 −0.000032 fail, the four new rungs pass at 3–6 sd. Ours-only rank means, before TF1: B7rm 0.950766 → DK1 DK6 GB2 DK7 DK2 Z1 GL4 GB4 **0.950943**.
+- **GL5–GL7 pre-registered (GLM key coverage; ~6 min each, strict twins):** the GLM is now the fast instrument for keys, since it can't find them itself and a run costs 6 minutes instead of 25.
+
+  | Run | Twin | One change | PREDICT (OOF) |
+  |---|---|---|---|
+  | GL5 | GL4 | `fe_digit_key_extra` lead1, lead2 | +0.0000–0.0003 over 0.950424 |
+  | GL6 | GL5 | `te_pair_cols`: category × risk, foreign × IP, category × amount (DK7's three) | +0.0001–0.0004 |
+  | GL7 | GL6 | `glm_params` C 0.1 | ±0.0001 (null expected: 560k rows) |
+
+  - **GATE:** Gate 2 vs the re-based pool; the best GL rung becomes the GLM under a GB rung (GB7 = GB6 + lead keys, GB8 = GB7 + pair keys, already in the ladder) only if it gains ≥ +0.0002 over GL4. Token keys and the one-decimal key need code, so they wait for CP5.
+- **Final B: megayak's LM test file is not on its OOF scale.** Of the 62 imported public members (≥ 0.949 OOF, `public_lib.py import --min-auc 0.949`; 61 new) plus 8 of ours, exactly one differs between OOF and test: `megayak_lm` test is a **rank** (median 0.500, uniform), its OOF a probability (median 0.0015). A stack on logit(p) fits its weight on one scale and applies it on another.
+  - Simulated on OOF rows (the member pushed through the test file's quantile function, weights from the true scale): FB1st's legs +0.00002 (so Nov 9's FB1st was unharmed, by luck of its weights), the 62-member stack **−0.00015**.
+  - **Fix: `blend.py stack --rank-logit`** feeds every leg as logit(rank within OOF) / logit(rank within test), so only a leg's order has to mean the same on both sides. Same OOF (62 public: 0.952252 logit(p) vs 0.952282 rank→logit). The default path is unchanged (FB1st reproduces: 0.951471, same weights). **Every stack with a public member uses it from now on.**
+- **Final B stack v1, pre-registered:** **FB7sr** = nested L2 logit stack on rank→logit of the 62 public members, C 0.01, newton-cholesky to convergence (goodpjw's recipe). Scratch probe: OOF 0.95228–0.95229 for C 0.01–1 (rank mean of all 62: 0.951261; of the top 6: 0.951492). PREDICT public 0.9521–0.9531 (FB1st 0.95186 + 0.88 × 0.0008, ± σ 0.0005). GATE: OOF > FB1st 0.951471 by 2 paired sd.
+  - **Our legs on top: nothing** (+B7rm legs −0.00003, +GL3 −0.00000, +all 8 −0.00004). As in S6E10, Final B is the public pool; ours matters for Final A.
+- **Nov 10 slate, amended before any score (reasons in brackets):**
+  1. B8rm · 2. B8st · 4. TF1 solo · 6. FB5rm: as pre-registered.
+  3. **FB7sr** replaces B8wr [Final B v1 is worth a day; a hand-weighted two-leg blend is not].
+  5. **FB4sr**: FB1st legs + TF1, built with `--rank-logit` [the scale finding].
+  7. **GB6** solo replaces DK9 solo [best single model; first LB read of the logit-GLM boost. DK9 fails the re-based Gate 2].
+  8. **B10rm** replaces B9rm: B7rm legs + TF1 + GL4 + GB6 (the best GLM and the best boost of the ladder, both Gate 2 PASS) [membership by rule, not by OOF search].
+  9. **FB8sr** replaces FB6st: FB7sr's 62 + B10rm's legs, rank→logit stack [does ours add on the LB what it doesn't add in OOF?].
+  10. **FB9cl** replaces B8stM: nested Caruana climb (`blend.py climb`) on the 62 public members [a second Final B shape: integer-weight rank mean vs the stack].
+  - **Fallback** if TF1 isn't merged by 22:00Z: rows 3, 7, 10 as above; rows 8 and 9 without TF1; GL4, GB2, GB4 solo; DK9 solo; B7rm legs + GL4 + GB6.

@@ -154,6 +154,7 @@ nav.tabs a:hover, nav.tabs a:focus-visible { color: var(--accent); outline: none
         <select id="fphase" aria-label="Phase"></select>
         <select id="faxis" aria-label="Axis"></select>
         <select id="fverdict" aria-label="Verdict"></select>
+        <label class="sub"><input id="fmember" type="checkbox"> public members</label>
       </div>
       <div class="tablebox"><table id="runs"></table></div>
       <div class="count" id="count"></div>
@@ -258,7 +259,8 @@ const cols = [["tag","Tag"],["date","Date"],["phase","Ph"],["learner","Learner"]
 let sortK = "ts", sortDir = -1;
 function render() {
   const q = $("#q").value.toLowerCase(), p = $("#fphase").value, a = $("#faxis").value, v = $("#fverdict").value;
-  let rs = D.rows.filter(r => (!p || r.phase === p) && (!a || r.axis === a) && (!v || r.verdict === v) &&
+  const m = $("#fmember").checked || a === "public";   // imported public OOF files: hidden unless asked for
+  let rs = D.rows.filter(r => (m || r.role !== "member") && (!p || r.phase === p) && (!a || r.axis === a) && (!v || r.verdict === v) &&
     (!q || (r.tag + " " + r.note + " " + r.axis).toLowerCase().includes(q)));
   rs.sort((x, y) => { const A = x[sortK], B = y[sortK];
     if (A == null || A === "") return 1; if (B == null || B === "") return -1;
@@ -266,13 +268,14 @@ function render() {
   $("#runs").innerHTML = `<thead><tr>${cols.map(([k, l]) => `<th data-k="${k}" tabindex="0"${["oof","delta","pub","prv"].includes(k) ? ' style="text-align:right"' : ""}>${l}${sortK === k ? (sortDir > 0 ? " ▲" : " ▼") : ""}</th>`).join("")}</tr></thead><tbody>` +
     rs.map(r => `<tr><td class="tag">${esc(r.tag)}</td><td class="mono">${esc(r.date)}</td><td>${esc(r.phase)}</td><td>${esc(r.learner)}</td><td>${esc(r.axis)}</td><td class="mono">${esc(r.twin)}</td>
       <td class="n">${f6(r.oof)}</td><td class="n ${dcls(r.delta)}">${sd(r.delta)}</td><td class="n">${f5(r.pub)}</td><td class="n">${f5(r.prv)}</td><td>${pill(r.verdict)}</td><td>${esc(r.note)}</td></tr>`).join("") + "</tbody>";
-  $("#count").textContent = `${rs.length} of ${D.rows.length} ledger rows`;
+  const nm = D.rows.filter(r => r.role === "member").length;
+  $("#count").textContent = `${rs.length} of ${D.rows.length} ledger rows` + (m || !nm ? "" : ` (${nm} public members hidden)`);
   document.querySelectorAll("#runs th[data-k]").forEach(th => {
     const go = () => { const k = th.dataset.k; sortDir = sortK === k ? -sortDir : (["oof","delta","pub","prv","ts","date"].includes(k) ? -1 : 1); sortK = k; render(); };
     th.onclick = go; th.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
   });
 }
-["#q", "#fphase", "#faxis", "#fverdict"].forEach(s => $(s).addEventListener("input", render));
+["#q", "#fphase", "#faxis", "#fverdict", "#fmember"].forEach(s => $(s).addEventListener("input", render));
 render();
 
 // ================= features tab
@@ -336,7 +339,7 @@ function drawExp() {
   const full = D.rows.filter(r => r.full && r.oof != null && r.ts).sort((a, b) => a.ts.localeCompare(b.ts));
   const step = (rs, k) => { let best = -1, out = []; rs.forEach(r => { if (r[k] != null && r[k] > best) { best = r[k]; out.push({ x: day(r.ts), y: best, tag: r.tag }); } });
     if (out.length) out.push({ x: Math.max(...full.map(r => day(r.ts))), y: best, tag: out[out.length - 1].tag }); return out; };
-  const singles = full.filter(r => r.learner !== "blend"), blends = full.filter(r => r.learner === "blend");
+  const singles = full.filter(r => r.learner !== "blend" && r.role !== "member"), blends = full.filter(r => r.learner === "blend");
   const phaseLines = { id: "phases", afterDraw(ch) { const { ctx, chartArea: a, scales: { x } } = ch; ctx.save(); ctx.font = `11px ${css("--f-mono")}`; ctx.fillStyle = muted; ctx.strokeStyle = line; ctx.setLineDash([3, 3]);
     Object.entries(D.phases).forEach(([p, ts]) => { const px = x.getPixelForValue(day(ts)); if (px < a.left || px > a.right) return; ctx.beginPath(); ctx.moveTo(px, a.top); ctx.lineTo(px, a.bottom); ctx.stroke(); ctx.fillText("P" + p, px + 3, a.top + 10); }); ctx.restore(); } };
   // Axis floor from the data: the baseline minus a margin, so degraded calibration runs don't squash the scale.

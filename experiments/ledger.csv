@@ -98,12 +98,83 @@ TFR,5,llm,,replica,DONE,"Compact replica: GPT-2 on the 20k original rows, 30 ep 
 TF0t2,5,llm,,timing,DONE,"Compact LM timing, batch 128: train 305 rows/s (2.2x), score 1,106 seq/s, peak 5.8 GB. 3 ep + 10/4 orders = ~2.8 h per fold."
 TF1f0,5,llm,,leg-part,DONE,"TF1 fold 0: AUC 0.947032 (DK1 0.94935, public LM 0.94851). 3.1 h on T4, 286 rows/s; loss 1.66 after ep 1 -> 1.63 at ep 3. Rank corr 0.969 with public LM, 0.950 with DK1."
 TF1f1,5,llm,,leg-part,DONE,"TF1 fold 1: AUC 0.949558 (DK1 0.95105, public LM 0.95068). 3.3 h on T4. Early read folds 0-1: rank mean DK1+TF1 0.95049 vs DK1+pubLM 0.95100; best weight TF1 0.3 -> 0.95066 (+0.00046 over DK1 alone)."
-TF1f2,5,llm,,leg-part,RUNNING,"Compact target-first GPT-2 from TFR, fold 2: 3 ep, batch 128, lr 1e-4, 10 val / 4 test orders."
-TF1f3,5,llm,,leg-part,RUNNING,"Compact target-first GPT-2 from TFR, fold 3: 3 ep, batch 128, lr 1e-4, 10 val / 4 test orders."
-TF1f4,5,llm,,leg-part,QUEUED,"Compact target-first GPT-2 from TFR, fold 4: 3 ep, batch 128, lr 1e-4, 10 val / 4 test orders."
+TF1f2,5,llm,,leg-part,DONE,"TF1 fold 2: AUC 0.953529 (DK1 0.955595, public LM 0.956085). 3 ep, batch 128, lr 1e-4, 10 val / 4 test orders."
+TF1f3,5,llm,,leg-part,DONE,"TF1 fold 3: AUC 0.947915 (DK1 0.951414, public LM 0.950604). Four-fold early read: TF1 gets ~36% of the public LM's blend gain and adds nothing once the public LM is in."
+TF1f4,5,llm,,leg-part,RUNNING,"Compact target-first GPT-2 from TFR, fold 4: launched Nov 10 ~12:00Z (run_id 0b3ccb04), due ~15:20Z."
 B7st,5,blend,,blend,SCORED,Ours-only stack DK1 DK6 GB1 DK7 DK2 Z1: OOF 0.950714 (GB1 .42). Final A candidate. Queued Nov 9 23:15Z. Public 0.95092 (+0.00021 vs DK1 (OOF +0.00023): best ours-only public).
 B7rm,5,blend,,blend,SCORED,Ours-only rank mean DK1 DK6 GB1 DK7 DK2 Z1: OOF 0.950766 (> the 0.950546 ceiling). Final A candidate. Queued Nov 9 23:15Z. Public 0.95088 (+0.00017 vs DK1 (OOF +0.00028)).
 FB1st,5,blend,,blend,SCORED,"Final B: B7st legs + public LM, stack: OOF 0.951471 (LM .56). Queued Nov 9 23:15Z. Public 0.95186 (+0.00115 vs DK1 (OOF +0.00099): public LM confirmed on LB)."
 FB2st,5,blend,,blend,SCORED,"Final B: DK1 Z1 + public LM, stack: OOF 0.951428. Queued Nov 9 23:15Z. Public 0.95178 (+0.00107 (OOF +0.00095))."
 FB3rm,5,blend,,blend,SCORED,Final B: DK1 + public LM rank 50/50: OOF 0.951516. Queued Nov 9 23:15Z. Public 0.95179 (+0.00108 (OOF +0.00103)).
-DK9,5,te,DK7,probe,RUNNING,"DK7 pair keys + DK6 lead-digit keys in one model. PREDICT OOF 0.95050-0.95060. GATE Gate 2 vs {DK1,Z1}; lifts B7rm?"
+DK9,5,te,DK7,probe,GATE1-FAIL/GATE2-PASS,"DK7 pair keys + DK6 lead keys: OOF 0.950589 (+0.00011 vs DK7; predicted 0.95050-0.95060). Gate 2 vs {DK1,Z1}: ADD +0.000362, SWAP +0.000350. Vs the re-based pool (B7rm legs): ADD +0.000014 = nothing."
+GL3,5,glm-boost,GL2,probe,GATE2-PASS,"GLM with TE rates as logits: OOF 0.950215 (+0.00333 vs GL2 = 25 seed-SD; predicted 0.9490-0.9505). Scale hypothesis confirmed: one line takes a logistic regression to within 0.0003 of DK1. Gate 2 vs B7rm legs: ADD +0.000062 (3.1 sd), SWAP +0.000075."
+GL4,5,glm-boost,GL3,probe,GATE2-PASS,"GL3 + train+test key counts: OOF 0.950424 (+0.00021; predicted +0.0001-0.0004). A logistic regression 0.00006 below DK1 in 6 CPU minutes. Gate 2: ADD +0.000104 (5.0 sd), SWAP +0.000125."
+GB2,5,glm-boost,GB1,probe,GATE1-FAIL/GATE2-PASS,"GB1 with the logit-scale GLM: OOF 0.950720 (+0.00038 vs GB1, +0.00024 vs DK1; predicted 0.9505-0.9510). Gate 1 as a base fails (needs 0.951182). Gate 2: ADD +0.000074 (4.9 sd), SWAP +0.000092."
+GB3,5,glm-boost,GB2,probe,BELOW-GATE,"GB2 + TE on all 18 columns: OOF 0.950647 (-0.00007 vs GB2; predicted +0.0000-0.0004). Half a seed-SD: the extra rates help the GLM, not the boosted model."
+GB4,5,glm-boost,GB3,probe,GATE1-FAIL/GATE2-PASS,"GB3 + key counts: OOF 0.950700 (+0.00005 vs GB3; predicted +0.0001-0.0003). Trees stop after 22-585 rounds: the GLM leaves little. Gate 2: ADD +0.000117 (6.2 sd), SWAP +0.000142."
+GB5,5,glm-boost,GB4,probe,RUNNING,GB4 + early stopping patience 300 (null expected: isolates patience before the tree-parameter rung). Launched Nov 10 13:05Z.
+GB6,5,glm-boost,GB5,probe,GATE1-FAIL/GATE2-PASS,"Ladder endpoint (4 leaves, lr 0.02, patience 300): OOF 0.950745, best single model (+0.00026 vs DK1); predicted 0.9508-0.9513, 0.00006 under. Gate 1 fails. Gate 2: ADD +0.000114 (6.0 sd), SWAP +0.000139. megayak's 0.95137 has token, one-decimal and joint keys on top."
+P_alexchilto_XGBoost_depth_2_boosted_from_the_joint_G,5,public,,member,INFO,"Public member 00107284da228571 = XGBoost depth 2 boosted from the joint GLM, full refit from alexchilton/s6e11-oof-predictions: OOF 0.950420; Final B only"
+P_alexchilto_LightGBM_3_leaves_Part_5_recipe,5,public,,member,INFO,"Public member 21b4d1316c55b429 = LightGBM 3 leaves, Part 5 recipe from alexchilton/s6e11-oof-predictions: OOF 0.950516; Final B only"
+P_alexchilto_Joint_GLM_full_refit,5,public,,member,INFO,"Public member 29b8383a5886512b = Joint GLM, full refit from alexchilton/s6e11-oof-predictions: OOF 0.950106; Final B only"
+P_alexchilto_LightGBM_4_leaves_digits,5,public,,member,INFO,Public member 37984c74f5880f09 = LightGBM 4 leaves digits from alexchilton/s6e11-oof-predictions: OOF 0.949510; Final B only
+P_alexchilto_LightGBM_3_leaves_Part_5_recipe_5_encode,5,public,,member,INFO,"Public member 4188470eded4cdec = LightGBM 3 leaves, Part 5 recipe, 5 encoder seeds from alexchilton/s6e11-oof-predictions: OOF 0.950656; Final B only"
+P_alexchilto_LightGBM_4_leaves_digits_no_pairs,5,public,,member,INFO,"Public member 47ec80c2946cc751 = LightGBM 4 leaves digits, no pairs from alexchilton/s6e11-oof-predictions: OOF 0.949360; Final B only"
+P_alexchilto_XGBoost_depth_2_Part_3_recipe,5,public,,member,INFO,"Public member 55b2e2d2f9b615b9 = XGBoost depth 2, Part 3 recipe from alexchilton/s6e11-oof-predictions: OOF 0.950357; Final B only"
+P_alexchilto_XGBoost_depth_2_digits_no_pairs,5,public,,member,INFO,"Public member 581c04132b5940af = XGBoost depth 2 digits, no pairs from alexchilton/s6e11-oof-predictions: OOF 0.949336; Final B only"
+P_alexchilto_XGBoost_depth_2_digits,5,public,,member,INFO,Public member 59abebeed6b8fa2d = XGBoost depth 2 digits from alexchilton/s6e11-oof-predictions: OOF 0.949510; Final B only
+P_alexchilto_XGBoost_depth_2_Part_3_recipe_5_encoder,5,public,,member,INFO,"Public member 82e9a79659bdf9d8 = XGBoost depth 2, Part 3 recipe, 5 encoder seeds, full refit from alexchilton/s6e11-oof-predictions: OOF 0.950542; Final B only"
+P_alexchilto_LightGBM_4_leaves_digits_s100,5,public,,member,INFO,Public member 9d26cfb564230caa = LightGBM 4 leaves digits s100 from alexchilton/s6e11-oof-predictions: OOF 0.949511; Final B only
+P_alexchilto_GLM_on_the_encodings,5,public,,member,INFO,Public member e0f351ee76b3a71e = GLM on the encodings from alexchilton/s6e11-oof-predictions: OOF 0.949159; Final B only
+P_alexchilto_LightGBM_4_leaves_Part_3_recipe,5,public,,member,INFO,"Public member ff71516344a5cf6a = LightGBM 4 leaves, Part 3 recipe from alexchilton/s6e11-oof-predictions: OOF 0.950394; Final B only"
+P_goodpjw200_ebm_dig,5,public,,member,INFO,Public member ebm_dig from goodpjw2008/s6e11-fraud-series-artifacts: OOF 0.949808; Final B only
+P_goodpjw200_gb_bag5,5,public,,member,INFO,Public member gb_bag5 from goodpjw2008/s6e11-fraud-series-artifacts: OOF 0.951506; Final B only
+P_goodpjw200_gb_s0,5,public,,member,INFO,Public member gb_s0 from goodpjw2008/s6e11-fraud-series-artifacts: OOF 0.951369; Final B only
+P_goodpjw200_gb_s1,5,public,,member,INFO,Public member gb_s1 from goodpjw2008/s6e11-fraud-series-artifacts: OOF 0.951390; Final B only
+P_goodpjw200_gb_s3,5,public,,member,INFO,Public member gb_s3 from goodpjw2008/s6e11-fraud-series-artifacts: OOF 0.951357; Final B only
+P_goodpjw200_gbn_bag5_w512,5,public,,member,INFO,Public member gbn_bag5_w512 from goodpjw2008/s6e11-fraud-series-artifacts: OOF 0.951223; Final B only
+P_goodpjw200_glm_dl_s50_bag,5,public,,member,INFO,Public member glm_dl_s50_bag from goodpjw2008/s6e11-fraud-series-artifacts: OOF 0.950507; Final B only
+P_goodpjw200_glm_ohk_c01,5,public,,member,INFO,Public member glm_ohk_c01 from goodpjw2008/s6e11-fraud-series-artifacts: OOF 0.949907; Final B only
+P_goodpjw200_lgb_dig_l7,5,public,,member,INFO,Public member lgb_dig_l7 from goodpjw2008/s6e11-fraud-series-artifacts: OOF 0.950155; Final B only
+P_goodpjw200_lgb_dig_s100_bag5,5,public,,member,INFO,Public member lgb_dig_s100_bag5 from goodpjw2008/s6e11-fraud-series-artifacts: OOF 0.950488; Final B only
+P_goodpjw200_ebm_all_bag,5,public,,member,INFO,Public member ebm_all_bag from goodpjw2008/s6e11-oof-bank: OOF 0.950127; Final B only
+P_goodpjw200_ebm_dig_r7,5,public,,member,INFO,Public member ebm_dig_r7 from goodpjw2008/s6e11-oof-bank: OOF 0.949962; Final B only
+P_goodpjw200_ebm_diglead_r11,5,public,,member,INFO,Public member ebm_diglead_r11 from goodpjw2008/s6e11-oof-bank: OOF 0.950088; Final B only
+P_goodpjw200_ebm_diglead_r13,5,public,,member,INFO,Public member ebm_diglead_r13 from goodpjw2008/s6e11-oof-bank: OOF 0.950047; Final B only
+P_goodpjw200_ebm_i25_bag,5,public,,member,INFO,Public member ebm_i25_bag from goodpjw2008/s6e11-oof-bank: OOF 0.950263; Final B only
+P_goodpjw200_gb_ohk,5,public,,member,INFO,Public member gb_ohk from goodpjw2008/s6e11-oof-bank: OOF 0.951186; Final B only
+P_goodpjw200_gbc_bag3,5,public,,member,INFO,Public member gbc_bag3 from goodpjw2008/s6e11-oof-bank: OOF 0.951258; Final B only
+P_goodpjw200_gbe_bag3,5,public,,member,INFO,Public member gbe_bag3 from goodpjw2008/s6e11-oof-bank: OOF 0.951149; Final B only
+P_goodpjw200_gbr_bag3,5,public,,member,INFO,Public member gbr_bag3 from goodpjw2008/s6e11-oof-bank: OOF 0.951074; Final B only
+P_goodpjw200_glm_ohk,5,public,,member,INFO,Public member glm_ohk from goodpjw2008/s6e11-oof-bank: OOF 0.949237; Final B only
+P_goodpjw200_glm_ohk2,5,public,,member,INFO,Public member glm_ohk2 from goodpjw2008/s6e11-oof-bank: OOF 0.950121; Final B only
+P_goodpjw200_lgb_dig_l4,5,public,,member,INFO,Public member lgb_dig_l4 from goodpjw2008/s6e11-oof-bank: OOF 0.950359; Final B only
+P_goodpjw200_lgb_dig_s100,5,public,,member,INFO,Public member lgb_dig_s100 from goodpjw2008/s6e11-oof-bank: OOF 0.950286; Final B only
+P_goodpjw200_lgb_dig_s100_l3,5,public,,member,INFO,Public member lgb_dig_s100_l3 from goodpjw2008/s6e11-oof-bank: OOF 0.950434; Final B only
+P_goodpjw200_lgb_dig_s100_l3_bag,5,public,,member,INFO,Public member lgb_dig_s100_l3_bag from goodpjw2008/s6e11-oof-bank: OOF 0.950497; Final B only
+P_goodpjw200_lgb_diglead_bag5,5,public,,member,INFO,Public member lgb_diglead_bag5 from goodpjw2008/s6e11-oof-bank: OOF 0.950540; Final B only
+P_goodpjw200_lgb_diglead_l2,5,public,,member,INFO,Public member lgb_diglead_l2 from goodpjw2008/s6e11-oof-bank: OOF 0.950205; Final B only
+P_goodpjw200_lgb_diglead_l3,5,public,,member,INFO,Public member lgb_diglead_l3 from goodpjw2008/s6e11-oof-bank: OOF 0.950644; Final B only
+P_goodpjw200_lgb_diglead_l4,5,public,,member,INFO,Public member lgb_diglead_l4 from goodpjw2008/s6e11-oof-bank: OOF 0.950400; Final B only
+P_goodpjw200_lgb_dk_l4,5,public,,member,INFO,Public member lgb_dk_l4 from goodpjw2008/s6e11-oof-bank: OOF 0.949011; Final B only
+P_goodpjw200_xgb_dig_d2,5,public,,member,INFO,Public member xgb_dig_d2 from goodpjw2008/s6e11-oof-bank: OOF 0.950254; Final B only
+P_masayakawa_gpt2_target_first_oof,5,public,,member,INFO,Public member gpt2-target-first-oof from masayakawamata/s6e11-gpt2-target-first-oof: OOF 0.950027; Final B only
+P_mathsoncha_boost_j,5,public,,member,INFO,Public member boost_j from mathsonchain/s6e11-fraud-oof-test-17-single-models: OOF 0.951026; Final B only
+P_mathsoncha_glm_j,5,public,,member,INFO,Public member glm_j from mathsonchain/s6e11-fraud-oof-test-17-single-models: OOF 0.950774; Final B only
+P_mathsoncha_glm_te,5,public,,member,INFO,Public member glm_te from mathsonchain/s6e11-fraud-oof-test-17-single-models: OOF 0.950276; Final B only
+P_mathsoncha_glm_te_nc,5,public,,member,INFO,Public member glm_te_nc from mathsonchain/s6e11-fraud-oof-test-17-single-models: OOF 0.950108; Final B only
+P_mathsoncha_lgb_c,5,public,,member,INFO,Public member lgb_c from mathsonchain/s6e11-fraud-oof-test-17-single-models: OOF 0.950597; Final B only
+P_mathsoncha_lgb_glmboost,5,public,,member,INFO,Public member lgb_glmboost from mathsonchain/s6e11-fraud-oof-test-17-single-models: OOF 0.950685; Final B only
+P_mathsoncha_lgb_te,5,public,,member,INFO,Public member lgb_te from mathsonchain/s6e11-fraud-oof-test-17-single-models: OOF 0.950384; Final B only
+P_mathsoncha_xgb_te,5,public,,member,INFO,Public member xgb_te from mathsonchain/s6e11-fraud-oof-test-17-single-models: OOF 0.950511; Final B only
+P_sadamtorre_v4_cat_tuned,5,public,,member,INFO,Public member v4_cat_tuned from sadamtorres/ps-s6e11-tabpfn-gbdt-oof-test-pairs: OOF 0.950071; Final B only
+P_sadamtorre_v4_lgb_h10,5,public,,member,INFO,Public member v4_lgb_h10 from sadamtorres/ps-s6e11-tabpfn-gbdt-oof-test-pairs: OOF 0.950284; Final B only
+P_sadamtorre_v4_lgb_tuned,5,public,,member,INFO,Public member v4_lgb_tuned from sadamtorres/ps-s6e11-tabpfn-gbdt-oof-test-pairs: OOF 0.950405; Final B only
+P_sadamtorre_v4_xgb_tuned,5,public,,member,INFO,Public member v4_xgb_tuned from sadamtorres/ps-s6e11-tabpfn-gbdt-oof-test-pairs: OOF 0.950322; Final B only
+P_sadamtorre_v5_glm,5,public,,member,INFO,Public member v5_glm from sadamtorres/ps-s6e11-tabpfn-gbdt-oof-test-pairs: OOF 0.949928; Final B only
+P_sadamtorre_v6_gb_lgb,5,public,,member,INFO,Public member v6_gb_lgb from sadamtorres/ps-s6e11-tabpfn-gbdt-oof-test-pairs: OOF 0.950942; Final B only
+P_sadamtorre_v6_gb_xgb,5,public,,member,INFO,Public member v6_gb_xgb from sadamtorres/ps-s6e11-tabpfn-gbdt-oof-test-pairs: OOF 0.950771; Final B only
+P_sadamtorre_v6_glm10,5,public,,member,INFO,Public member v6_glm10 from sadamtorres/ps-s6e11-tabpfn-gbdt-oof-test-pairs: OOF 0.950370; Final B only
+GL5,5,glm-boost,GL4,probe,RUNNING,"GL4 + lead-digit keys (lead1, lead2) as logit rates + counts. PREDICT +0.0000-0.0003 over 0.950424."
+GL6,5,glm-boost,GL5,probe,RUNNING,"GL5 + 3 pair keys (category x risk, foreign x IP, category x amount) as logit rates. PREDICT +0.0001-0.0004: the additive GLM cannot see a non-additive pair."
+GL7,5,glm-boost,GL6,probe,QUEUED,GL6 + stronger L2 (C 0.1). PREDICT +/-0.0001 (null expected).

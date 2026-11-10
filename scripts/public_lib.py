@@ -8,7 +8,8 @@ unchanged and the nightly scheduler never submits it on its own.
 
     python scripts/public_lib.py fetch <owner>/<s6e11-oof-dataset> ...
     python scripts/public_lib.py audit            # -> experiments/public_manifest.csv
-    python scripts/public_lib.py import           # kept members -> runs.csv + preds + ledger
+    python scripts/public_lib.py import [--min-auc 0.949] [--tags P_a P_b]
+                                                  # kept members -> runs.csv + preds + ledger
 
 Downloads are untrusted data: each dataset gets its own directory under data/public/, .npy
 files load with allow_pickle=False, and nothing in them is executed.
@@ -294,7 +295,9 @@ def tag_for(dataset, name):
     return f"P_{owner[:10]}_{re.sub(r'[^0-9A-Za-z]+', '_', name)[:40].strip('_')}"
 
 
-def cmd_import():
+def cmd_import(min_auc=0.0, tags=()):
+    """Kept members -> runs.csv + preds + ledger. `min_auc` / `tags` narrow the import: a wide
+    pool's weak tail adds ~0.0001 to a stack (Nov 10) and 100+ rows to every listing."""
     fold, ids, test_ids, _ = folds_ids()
     man = pd.read_csv(MANIFEST)
     man["label"] = man["label"].fillna("").astype(str) if "label" in man else ""
@@ -302,7 +305,7 @@ def cmd_import():
     led = pd.read_csv(LEDGER, dtype=str, keep_default_na=False)  # "NULL" is a verdict, not NaN
     new_led = []
     for r in man[man["keep"]].itertuples():
-        if r.tag in have:
+        if r.tag in have or r.oof_auc < min_auc or (tags and r.tag not in tags):
             continue
         oof = load(f"{PUB.as_posix()}/{r.oof_file}", N_TRAIN, ids)
         te = load(f"{PUB.as_posix()}/{r.test_file}", N_TEST, test_ids)
@@ -355,9 +358,12 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("fetch"); p.add_argument("datasets", nargs="+")
     sub.add_parser("audit")
-    sub.add_parser("import")
+    p = sub.add_parser("import")
+    p.add_argument("--min-auc", type=float, default=0.0, help="only members at or above this OOF AUC")
+    p.add_argument("--tags", nargs="*", default=[], help="only these manifest tags")
     a = ap.parse_args()
-    {"fetch": lambda: cmd_fetch(a.datasets), "audit": cmd_audit, "import": cmd_import}[a.cmd]()
+    {"fetch": lambda: cmd_fetch(a.datasets), "audit": cmd_audit,
+     "import": lambda: cmd_import(a.min_auc, set(a.tags))}[a.cmd]()
 
 
 if __name__ == "__main__":
