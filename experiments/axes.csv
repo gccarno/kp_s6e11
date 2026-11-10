@@ -2,12 +2,19 @@ axis,status,findings,summary
 baseline,open,,Raw LightGBM reference (A0) that every probe descends from.
 parity,closed,A0k,"Laptop, oci-free and Kaggle kernel give identical OOF (2e-16 / 0.0)."
 seed-noise,measured,batch1,"6 seeds of A0: OOF SD 0.00013 (3x S6E10), public SD 0.00035. A seed change alone moves public by up to 0.001."
-age-lookup,open,AGEC,"customer_age behaves like a key (jagged per-age fraud rates, residual chi2/df 6.5 at A0)."
-capacity,open,L7 C1,63>15>7>4 improve; 3 +0.0003; stumps -0.0008. Optimum 3-4 leaves; lr null.
+age-lookup,closed,AGEC T1 T4 T6 T6b,"Age as a categorical fails (-0.0005); age as a target-encoded key works, +0.00044 mean over 4 replications. In the base since T5/DK1."
+capacity,closed,L7 C1,63>15>7>4 leaves improve; 3 leaves +0.0003; stumps -0.0008. Optimum 3-4 leaves; lr null. The data is close to additive in the logit.
 degraded,open,,Deliberately weaker models: spread for the OOF->public fit.
-family,open,,"XGBoost, logistic regression, CatBoost on raw columns."
-lookup,open,T1 T4 T5 T6,hours TE +0.0008 (T5); age TE +0.0004-0.0005 x3; z~3 numerics null. Remaining: age decision (bagged).
+family,closed,X3 K3 M2 GL1 GL2,"Other learners on DK1's features add ~0 to the blend (XGB, CatBoost, MLP stack weight <= 0.16). GL2's null was a scale artefact, not a family result: see glm-boost."
+lookup,closed,T1 T4 T5 T6 T7-T10,hours TE +0.0008 (T5); age TE +0.0004-0.0005 x4; numerics with residual z ~3 are null. Smoothing flat around 20.
 teacher,closed,,T2 null: original has only 339 frauds.
 origin,closed,,O1 -0.0004: original rows hurt.
 fraud-fe,closed,,Flag count null; frequency null on C1.
-digits,open,DG1 DG2 DG3 DG4,"DG4 (all digits) +0.00034, best OOF 0.949164; digit residuals absorbed (z 14-16 -> ~3). Below the frozen +0.0007 gate."
+digits,closed,DG1-DG4 T5D,"All positional digits +0.00034 (DG4), replicated on a second base. Superseded by TE'd digit keys (te axis), which carry the same signal 4x stronger."
+te,closed,DK1 DK2 DK3 DK4 TA1,"TE'd digit keys (int, tens, cents, one-decimal) +0.00132, every fold up: DK1, the base since Nov 8. TE on all 18 columns and te_smooth 5/80 are flat for trees."
+representation,closed,DK5 DK6 DK7 DK9 GB1,"Key variants of DK1 (counts, lead digits, pair keys, GLM offset): none passes Gate 1; together they lift the rank mean +0.00028 (B7rm 0.950766). DK9 (two variants combined) adds +0.000014 to that pool: the views are spent."
+glm-boost,open,GL3 GL4 GB2 GB4 GB6,"TE rates as logits: GLM +0.0033 (0.946887 -> 0.950215), +counts 0.950424 in 6 CPU min. Boost on top 0.950745 (best single, +0.00026 vs DK1; Gate 1 not passed). All pass the re-based Gate 2 at 3-6 sd. Open: key coverage (GL5-GL7), token keys."
+tfm,measured,Z1,"TabPFN-3.5 full context: OOF 0.948088 (7.5 T4-h), a Final A leg. Z2 (TabPFN on TE'd key columns) is the week-4 GPU fallback."
+llm,open,L1 LT1 TF1,"Embed mode (0.9173) and text_last (0.94112) closed. Target-first GPT-2 is the one lever with a measured size: the public LM adds +0.0010 to our blend; ours (TF1, 3 epochs) is ~0.0013 per fold weaker. TF2 (Nov 14) closes the gap."
+blend,open,B7rm B7st FB1st,Ours-only: rank mean of 6 key views + TabPFN 0.950766 / public 0.95088 (B7rm). Stacking adds ~nothing over a rank mean on our own legs. Gate 2 pool re-based on B7rm's legs Nov 10.
+public,open,FB1st FB7sr,"62 public same-split members >= 0.949 OOF imported (of the 164 that passed the audit). Nested rank->logit stack 0.95228 OOF vs FB1st 0.951471. megayak LM's test file is a rank, not a probability: public stacks use rank->logit inputs. Our legs add nothing on top."
