@@ -683,3 +683,23 @@ The user asked: why not run both candidate bases briefly and let the public lead
 - **Seed and smoothing behave:** DK1s1 −0.00004 (seed noise), DK3/DK4 −0.0001/−0.0002 (te_smooth stays closed).
 - **TFR (compact replica) done:** 37,500 steps = 30 ep in 2.15 h on T4 (78 rows/s, batch smaller than TF1's). Loss 1.83 at 10 ep → 1.79 at 30, flattening. Weights saved to the kernel's `replica/`. The local poller was reaped for laptop memory just after COMPLETE; collected with `--adopt`.
 - **TF1f0, TF1f1 launched** (`--launch-only`, so no laptop poller; collect with `--adopt`). Code dataset re-pushed at 7598ecf (src unchanged since 9288eeb).
+
+### 2026-11-10: Nov 9's 10 scored; TF1 folds 0–1 in; Nov 10 slate pre-registered
+- **Public (Nov 9, 10 of 10):** FB1st **0.95186** · FB3rm 0.95179 · FB2st 0.95178 · B7st **0.95092** · B7rm 0.95088 · DK5 0.95084 · DK7 0.95073 · GB1 0.95070 · DK6 0.95069 · DK8 0.95025 (DK1 0.95071).
+- **Every blend landed where OOF said.** B7st +0.00021 on public vs +0.00023 OOF; the FB blends +0.00107–0.00115 vs +0.00095–0.00103. The public LM's gain is real on the leaderboard, and B7st is the best ours-only public. Refit: slope 0.884, σ 0.00051. DK5 (+0.00038 residual; OOF −0.00028, public +0.00013) joins TA1/DK2 as a public-only TE-family tilt; not acted on.
+- **TF1 folds 0–1:** 0.947032 and 0.949558, inside the pre-registered 0.946–0.950. Per fold that's ~0.0013 below the public LM (8 epochs vs our 3) and ~0.0022 below DK1. 3.1–3.3 h each, 286 rows/s. Loss 1.66 after epoch 1, 1.63 at epoch 3. Fold kernels don't save weights.
+- **Early blend read, folds 0–1 only (not the gate):** rank corr TF1~public LM 0.97, TF1~DK1 0.95. DK1+TF1 rank mean at weight 0.3 = 0.95066, +0.00046 over DK1 alone; DK1+public LM 0.95100 (+0.0008). **Our LM delivers about 55% of the public LM's gain.**
+- **GPU:** TF1 f2, f3 launched 01:30Z; f4 goes when one finishes. Week (from Nov 7) ≈ 11 h + TFR 2.2 + TF1 16 h ≈ 29 of 30 h, so the quota is fully used. If f4 hits the cap, it runs at the reset.
+- **DK9 pre-registered and launched (Kaggle CPU):** DK7 + DK6's lead keys (strict twin vs DK7). PREDICT OOF 0.95050–0.95060. GATE Gate 2 vs {DK1, Z1}.
+- **Nov 10 slate, pre-registered** (built once TF1 merges, ~09Z):
+  1. **B8rm**: B7rm legs + TF1, rank mean (ours only; Final A candidate). PREDICT OOF +0.0002–0.0004 over B7rm.
+  2. **B8st**: the same legs, nested stack.
+  3. **B8wr**: DK1 0.7 / TF1 0.3 weighted rank (the simplest ours-only shape).
+  4. **TF1**: solo, the first LB read of our own LM (OOF ~0.948).
+  5. **FB4st**: FB1st legs + TF1. Does our LM add anything once the public LM is in?
+  6. **FB5rm**: DK1 + public LM + TF1, rank mean.
+  7. **DK9**: solo.
+  8. **B9rm**: B8 legs + DK9 (if DK9 passes Gate 2; else B8 legs + M2).
+  9. **FB6st**: FB4 legs + DK9 + M2.
+  10. **B8stM**: B8st legs + M2 at its OOF weight.
+  - **Fallback** if TF1 isn't merged by 22:00Z: the TF1-free rows (DK9, B9rm without TF1, FB6st without TF1) plus DK1 seed twins.
