@@ -13,6 +13,9 @@ import numpy as np
 import pandas as pd
 
 
+GLM_RATE_PREFIXES = ("te_", "tep_", "teb_")   # per-value / pair / bin target encodings
+
+
 def _glm_fit(cfg, Xtr, ytr, Xva, Xte, feats_cat):
     """Standardised logistic regression on one-hot categoricals + numerics, fit on the
     training fold only. Returns (logit_tr, logit_va, logit_te, proba_va, proba_te)."""
@@ -22,6 +25,15 @@ def _glm_fit(cfg, Xtr, ytr, Xva, Xte, feats_cat):
 
     def design(X, cols=None):
         D = pd.get_dummies(X, columns=cats, drop_first=True).astype(float)
+        if cfg["glm_logit_te"]:
+            # A target-encoded column is a RATE. If the generator wrote each field given the
+            # label (README Phase 5), the row's log-odds are a SUM over fields of
+            # logit(rate of that field's value) -- so the rate must enter the linear model on
+            # the logit scale. On the probability scale the GLM has to fit a log with a line.
+            for c in D.columns:
+                if c.startswith(GLM_RATE_PREFIXES):
+                    r = D[c].clip(1e-6, 1 - 1e-6)
+                    D[c] = np.log(r / (1 - r))
         D = D.fillna(0.0)
         return D if cols is None else D.reindex(columns=cols, fill_value=0)
     A = design(Xtr)

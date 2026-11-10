@@ -703,3 +703,33 @@ The user asked: why not run both candidate bases briefly and let the public lead
   9. **FB6st**: FB4 legs + DK9 + M2.
   10. **B8stM**: B8st legs + M2 at its OOF weight.
   - **Fallback** if TF1 isn't merged by 22:00Z: the TF1-free rows (DK9, B9rm without TF1, FB6st without TF1) plus DK1 seed twins.
+
+### 2026-11-10 (b): plan of record replaced; TF1 f2/f3 + DK9 in; public pool audited; the GLM gap; GB ladder pre-registered
+- **Plan of record from today:** `~/.claude/plans/review-the-current-modeling-delightful-robin.md` (review + calendar to Nov 30, approved Nov 10). Checkpoints CP5 Nov 13, CP6 Nov 20, CP7 Nov 27. §7's calendar is superseded by it.
+- **TF1 folds 2–3:** 0.953529 and 0.947915 (f0 0.947032, f1 0.949558). f4 launched ~12:00Z (run_id 0b3ccb04), due ~15:20Z. Four-fold early read (not the gate): TF1 gets ~36% of the public LM's blend gain and adds nothing once the public LM is in.
+- **DK9 (DK7 + lead keys):** OOF **0.950589** (+0.00011 vs DK7; PREDICT 0.95050–0.95060 ✓). Gate 1 fail. Gate 2 vs the pre-registered {DK1, Z1}: ADD +0.000362, SWAP +0.000350 → PASS, so B9rm takes DK9.
+- **Gate 2 re-based (plan finding 2).** Against the B7rm legs (DK1 DK6 GB1 DK7 DK2 Z1) DK9 adds +0.000014, and M2, DK5 and DK8 fail too. {DK1, Z1} passed everything; from now on **Gate 2's pool is the current Final A legs** (+ TF1 once merged).
+- **Public pool audited (Final B track).** `public_lib.py` now reads five more layouts (`<n>_oof.npy`, CSV pairs, `.npz`, bare `oof.npy`, JSON name manifests) and checks ids. Eleven datasets, 212 members: **164 kept**, 44 near-copies (rank corr > 0.999), 2 without a test file, 2 stacks of other members. No fold or leak flag. Strongest kept member: goodpjw's `gb_bag5` (GLM-boosted LightGBM) **0.951506**.
+  - Greedy rank mean, public only: `gb_bag5` 0.951506 → + megayak LM 0.951846 → + sadamtorres `v6_gb_lgb` 0.952033 → + masayakawamata GPT-2 0.952041 → + `gb_s1` 0.952097 → + `v4_lgb_tuned` 0.952104. With our 7 legs offered, **none of ours is picked**.
+  - Nested logit stacks (C=1): FB1st reference 0.951471 · public ≥0.950 (50 members) 0.952210 · ≥0.949 (62) 0.952236 · ≥0.947 (114) 0.952290 · all 164 + our 7 = 0.952299 (≥0.949 + ours 0.952216 vs 0.952236 without). **Ours adds nothing to the public pool**, as in S6E10. Two LMs carry ~0.6 of the weight, the GLM-boosted trees most of the rest.
+- **This revises the plan's finding 1 ("the GBDT/feature side is at the wall").** A public *single CPU model* is at 0.9515: +0.0010 over DK1 and +0.0007 over our whole ours-only blend. megayak's notebook (v14, read as text) builds the same family: GLM 0.95047 (0.95083 with value counts) → 4-leaf LightGBM boosted from it 0.95137.
+  - **Our versions of the same two models are far behind:** GL2 (GLM + TE on all 18 columns + digit keys) 0.946887, GB1 (lgb from that GLM's logit) 0.950344. The GLM gap is 0.0036.
+  - **Suspected cause: scale.** megayak's GLM takes `logit(encoding)`; ours takes the rate itself. If each field is written given the label, the row's log-odds are the prior's plus a *sum over fields of log-likelihood ratios*, and each term is logit(rate of that value) − logit(prior). So a logistic regression on logit-rates is the exactly right model with coefficients near 1, while on the probability scale it has to approximate a log with a line. Trees don't care about monotone transforms (which is why DK1 is fine), but a tree boosted from a mis-scaled GLM has to spend splits undoing it. **GL2's write-up on Nov 8 ("the GLM holds no information DK1 lacks") explained a null with a story that was never tested**; this is the test.
+  - Other differences (megayak's own measurements): train+test **value counts** per key (GLM +0.00036, booster +0.00026; our DK5 counted *inside the fold*, where a training row's count comes from 16/25 of the rows and a validation row's from 4/5, and lost 0.00028); joint keys in the GLM; 4 leaves, lr 0.02, colsample 0.5, min_child_samples 100, patience 300; test predictions from a refit on all rows.
+- **Code (default off; 5% smoke md5 identical, 18 tests pass):** `glm_logit_te` (TE columns enter the GLM as logits; also the `lgb_init_glm` GLM), `fe_key_freq` (log1p train+test count of every TE key). 20% smoke, direction only: GLM 0.94378 → 0.94552 with logits.
+- **GB ladder, pre-registered (Kaggle CPU; every rung a strict twin of the one before, launched together):**
+
+  | Run | Twin | One change | PREDICT (OOF) |
+  |---|---|---|---|
+  | GL3 | GL2 | `glm_logit_te` | 0.9490–0.9505 (≥ +0.002 confirms the scale mechanism) |
+  | GL4 | GL3 | `fe_key_freq` | +0.0001–0.0004 |
+  | GB2 | GB1 | `glm_logit_te` | 0.9505–0.9510 |
+  | GB3 | GB2 | `te_cols` all 18 | +0.0000–0.0004 |
+  | GB4 | GB3 | `fe_key_freq` | +0.0001–0.0003 |
+  | GB5 | GB4 | `early_stopping_rounds` 300 | ±0.0001 |
+  | GB6 | GB5 | megayak's `lgb_params` (4 leaves, lr 0.02, colsample 0.5, min_child 100, λ 1, 20k cap) | +0.0000–0.0003 |
+
+  - **Endpoint PREDICT:** 0.9508–0.9513 (megayak's 0.95137 also has joint, token and lead keys).
+  - **GATE:** Gate 1 = +0.0007 over DK1 (≥ 0.951182) to become the new base; Gate 2 against the re-based pool (B7rm legs) for a leg. If the ladder passes Gate 1, wave 2 adds lead keys and pair keys (DK9's two keys) on the endpoint.
+  - **Final A status:** ours-only. It is our own code on our own features; the idea comes from public notebooks, as digit keys and target-first did.
+- **Slate amendment (before any ladder result):** if a ladder run clears Gate 1 by 22:00Z, its solo and **B10rm** (B8rm with GB1 swapped for it) replace rows 3 (B8wr) and 10 (B8stM).

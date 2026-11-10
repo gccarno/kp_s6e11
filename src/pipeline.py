@@ -74,6 +74,11 @@ DEFAULTS = {
     # extra key types for fe_digit_keys (digit-trie notebooks): "lead1" / "lead2" = length of
     # the integer part + its first one / two digits (1371.37 -> 41 / 413).
     "fe_digit_key_extra": [],
+    # log1p(train+test value count) of every TE key: te_cols and the digit keys. Unlike
+    # te_count_feature (counted inside the fold, so a training row's count comes from 16/25
+    # of the rows and a validation row's from 4/5), this count is the same quantity on every
+    # row. It tells the learner how far to trust the rate next to it (megayak's KCNT).
+    "fe_key_freq": False,
     "fe_quant_cols": [],             # quantisation ladder floor(v / d)
     "fe_quant_divisors": [5, 25, 100],
     "fe_quant_divisors_by_col": {},
@@ -158,6 +163,9 @@ DEFAULTS = {
     # lgb only: start boosting from a GLM's logit (fit on the training fold, same design as
     # learner "glm"), so the trees fit only what the additive model misses (megayak v5).
     "lgb_init_glm": False,
+    # glm (and the lgb_init_glm GLM): target-encoded rate columns enter as logit(rate), the
+    # scale on which per-field evidence adds up (megayak's GLM: logit of every encoding).
+    "glm_logit_te": False,
 
     # -- per-learner params
     "early_stopping_rounds": 100,
@@ -290,6 +298,17 @@ def base_features(train, test, cfg):
             for name in key_types(cfg):
                 df[f"dk_{c}_{name}"] = keys[name]
         feats_num += [f"dk_{c}_{name}" for name in key_types(cfg)]
+
+    if cfg["fe_key_freq"]:
+        keys = list(cfg["te_cols"]) + [f"dk_{c}_{k}" for c in cfg["fe_digit_keys"]
+                                       for k in key_types(cfg)]
+        for c in keys:
+            if f"freq_{c}" in tr.columns:        # already asked for through freq_cols
+                continue
+            counts = pd.concat([tr[c], te[c]]).astype(str).value_counts()
+            for df in (tr, te):
+                df[f"freq_{c}"] = np.log1p(df[c].astype(str).map(counts).astype(float).values)
+            feats_num.append(f"freq_{c}")
 
     by_col = cfg["fe_quant_divisors_by_col"] or {}
     for c in cfg["fe_quant_cols"]:
