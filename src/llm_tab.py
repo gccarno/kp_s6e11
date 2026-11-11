@@ -169,13 +169,16 @@ def _torch():
 
 
 def _weights(p):
-    """Backbone to load: the R0 replica (kernel output mounted as a kernel source) when
-    init_from names one, else the Hugging Face backbone. Fails loudly if it is missing."""
+    """Backbone to load: an earlier kernel's output (mounted as a kernel source) when
+    init_from names one -- the replica (replica/) or a fold's saved weights (weights/) --
+    else the Hugging Face backbone. Fails loudly if it is missing or ambiguous."""
     if not p.get("init_from"):
         return p["backbone"]
     import glob
     import os
-    hits = [os.path.dirname(c) for c in glob.glob("/kaggle/input/**/replica/config.json", recursive=True)
+    root = os.environ.get("KINPUT", "/kaggle/input")
+    hits = [os.path.dirname(c) for d in ("replica", "weights")
+            for c in glob.glob(f"{root}/**/{d}/config.json", recursive=True)
             if p["init_from"] in c]
     if len(hits) != 1:
         raise SystemExit(f"init_from {p['init_from']!r}: found {hits}")
@@ -566,7 +569,17 @@ def fit_predict_llm(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
         return flat
 
     mode = p["mode"]
-    n_tr = len(Xtr)
+    if p["save_weights"] and len(cfg["only_folds"]) != 1:
+        raise SystemExit("llm_params.save_weights needs only_folds with exactly one fold "
+                         "(KOUT/weights holds one model)")
+    over = int(p["pos_oversample"])
+    if over != p["pos_oversample"] or over < 1:
+        raise SystemExit(f"llm_params.pos_oversample must be an integer >= 1, got {p['pos_oversample']!r}")
+    # Training index: every row once, fraud rows `over` times. An epoch is one pass over it.
+    y_arr = np.asarray(ytr)
+    rep = (np.concatenate([np.arange(len(y_arr)), np.repeat(np.flatnonzero(y_arr == 1), over - 1)])
+           if over > 1 else None)
+    n_tr = len(Xtr) if rep is None else len(rep)
     steps = max(1, int(p["epochs"] * n_tr / p["batch"]))
     if mode == "embed":
         rate, (pv, pt), _ = run_embed(p, dev, Xtr, ytr, [Xva, Xte], cols, steps, rng, "embed")
@@ -585,8 +598,21 @@ def fit_predict_llm(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
         else:
             m.load_state_dict(_REPLICA["state"])
     fr = ft.rows(Xtr)
-    rate = train_lm(m, w, ft, fr, np.asarray(ytr), p, mode, dev, steps, rng, mode)
+    y_tr = y_arr
+    if rep is not None:
+        fr, y_tr = [fr[i] for i in rep], y_arr[rep]
+        print(f"    llm: pos_oversample x{over}: {len(rep):,} training rows per epoch "
+              f"({int(y_tr.sum()):,} fraud, {y_tr.mean():.2%}); prior stays {prior:.4%}", flush=True)
+    rate = train_lm(m, w, ft, fr, y_tr, p, mode, dev, steps, rng, mode)
     print(f"    llm {mode}: {steps} steps at {rate:,.0f} rows/s", flush=True)
+    if p["save_weights"]:
+        wdir = os.path.join(os.environ.get("KOUT", "."), "weights")
+        os.makedirs(wdir, exist_ok=True)
+        m.save_pretrained(wdir)
+        with open(os.path.join(wdir, "progress.txt"), "w") as fh:
+            fh.write(f"fold {cfg['only_folds'][0]}: {steps} steps ({p['epochs']} epochs, "
+                     f"pos_oversample {over}) from {p['init_from'] or p['backbone']}\n")
+        print(f"    llm: weights saved to {wdir}", flush=True)
     t = time.time()
     pv = score_lm(m, w, ft, ft.rows(Xva), p, mode, dev, prior, rng, p["n_orders"])
     pt = score_lm(m, w, ft, ft.rows(Xte), p, mode, dev, prior, rng, p["test_orders"] or p["n_orders"])

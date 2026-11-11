@@ -203,6 +203,12 @@ DEFAULTS = {
                    # init_from: a kernel slug whose output holds replica/ (e.g. "s6e11-r0"),
                    # mounted via kernel_sources; test_orders: orders for test scoring (0 = n_orders).
                    "init_from": "", "test_orders": 0,
+                   # pos_oversample: each fraud row appears this many times per epoch
+                   # (1 = off). text_first scores p(row | label) and takes the prior from
+                   # the fold's true rate, so this changes exposure, not calibration.
+                   # save_weights: write the fold's fine-tuned weights to KOUT/weights
+                   # (one fold per kernel); a later kernel resumes from them via init_from.
+                   "pos_oversample": 1, "save_weights": False,
                    # compact: one learned token per column + the value's GPT-2 tokens, loss
                    # only on value tokens, softmax over the ~1.4k used tokens (megayak).
                    "compact": False, "replica_mode": "anywhere",
