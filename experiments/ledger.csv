@@ -100,7 +100,7 @@ TF1f0,5,llm,,leg-part,DONE,"TF1 fold 0: AUC 0.947032 (DK1 0.94935, public LM 0.9
 TF1f1,5,llm,,leg-part,DONE,"TF1 fold 1: AUC 0.949558 (DK1 0.95105, public LM 0.95068). 3.3 h on T4. Early read folds 0-1: rank mean DK1+TF1 0.95049 vs DK1+pubLM 0.95100; best weight TF1 0.3 -> 0.95066 (+0.00046 over DK1 alone)."
 TF1f2,5,llm,,leg-part,DONE,"TF1 fold 2: AUC 0.953529 (DK1 0.955595, public LM 0.956085). 3 ep, batch 128, lr 1e-4, 10 val / 4 test orders."
 TF1f3,5,llm,,leg-part,DONE,"TF1 fold 3: AUC 0.947915 (DK1 0.951414, public LM 0.950604). Four-fold early read: TF1 gets ~36% of the public LM's blend gain and adds nothing once the public LM is in."
-TF1f4,5,llm,,leg-part,RUNNING,"Compact target-first GPT-2 from TFR, fold 4: launched Nov 10 ~12:00Z (run_id 0b3ccb04), due ~15:20Z."
+TF1f4,5,llm,,leg-part,DONE,TF1 fold 4: AUC 0.943842 (3.3 h on T4).
 B7st,5,blend,,blend,SCORED,Ours-only stack DK1 DK6 GB1 DK7 DK2 Z1: OOF 0.950714 (GB1 .42). Final A candidate. Queued Nov 9 23:15Z. Public 0.95092 (+0.00021 vs DK1 (OOF +0.00023): best ours-only public).
 B7rm,5,blend,,blend,SCORED,Ours-only rank mean DK1 DK6 GB1 DK7 DK2 Z1: OOF 0.950766 (> the 0.950546 ceiling). Final A candidate. Queued Nov 9 23:15Z. Public 0.95088 (+0.00017 vs DK1 (OOF +0.00028)).
 FB1st,5,blend,,blend,SCORED,"Final B: B7st legs + public LM, stack: OOF 0.951471 (LM .56). Queued Nov 9 23:15Z. Public 0.95186 (+0.00115 vs DK1 (OOF +0.00099): public LM confirmed on LB)."
@@ -112,7 +112,7 @@ GL4,5,glm-boost,GL3,probe,GATE2-PASS,"GL3 + train+test key counts: OOF 0.950424 
 GB2,5,glm-boost,GB1,probe,GATE1-FAIL/GATE2-PASS,"GB1 with the logit-scale GLM: OOF 0.950720 (+0.00038 vs GB1, +0.00024 vs DK1; predicted 0.9505-0.9510). Gate 1 as a base fails (needs 0.951182). Gate 2: ADD +0.000074 (4.9 sd), SWAP +0.000092."
 GB3,5,glm-boost,GB2,probe,BELOW-GATE,"GB2 + TE on all 18 columns: OOF 0.950647 (-0.00007 vs GB2; predicted +0.0000-0.0004). Half a seed-SD: the extra rates help the GLM, not the boosted model."
 GB4,5,glm-boost,GB3,probe,GATE1-FAIL/GATE2-PASS,"GB3 + key counts: OOF 0.950700 (+0.00005 vs GB3; predicted +0.0001-0.0003). Trees stop after 22-585 rounds: the GLM leaves little. Gate 2: ADD +0.000117 (6.2 sd), SWAP +0.000142."
-GB5,5,glm-boost,GB4,probe,GATE1-FAIL,GB4 + patience 300: OOF 0.950776 (+0.00008 vs GB4; null expected). Best single model so far; Gate 1 fails (needs 0.951182). Gate 2 not yet run.
+GB5,5,glm-boost,GB4,probe,QUEUED,GB4 + patience 300: OOF 0.950776 (+0.00008 vs GB4; null expected). Best single model so far; Gate 1 fails (needs 0.951182). Gate 2 not yet run.
 GB6,5,glm-boost,GB5,probe,GATE1-FAIL/GATE2-PASS,"Ladder endpoint (4 leaves, lr 0.02, patience 300): OOF 0.950745 (-0.00003 vs GB5: megayak's tree parameters are a null here). Gate 1 fails. Gate 2: ADD +0.000114 (6.0 sd), SWAP +0.000139."
 P_alexchilto_XGBoost_depth_2_boosted_from_the_joint_G,5,public,,member,INFO,"Public member 00107284da228571 = XGBoost depth 2 boosted from the joint GLM, full refit from alexchilton/s6e11-oof-predictions: OOF 0.950420; Final B only"
 P_alexchilto_LightGBM_3_leaves_Part_5_recipe,5,public,,member,INFO,"Public member 21b4d1316c55b429 = LightGBM 3 leaves, Part 5 recipe from alexchilton/s6e11-oof-predictions: OOF 0.950516; Final B only"
@@ -175,8 +175,14 @@ P_sadamtorre_v5_glm,5,public,,member,INFO,Public member v5_glm from sadamtorres/
 P_sadamtorre_v6_gb_lgb,5,public,,member,INFO,Public member v6_gb_lgb from sadamtorres/ps-s6e11-tabpfn-gbdt-oof-test-pairs: OOF 0.950942; Final B only
 P_sadamtorre_v6_gb_xgb,5,public,,member,INFO,Public member v6_gb_xgb from sadamtorres/ps-s6e11-tabpfn-gbdt-oof-test-pairs: OOF 0.950771; Final B only
 P_sadamtorre_v6_glm10,5,public,,member,INFO,Public member v6_glm10 from sadamtorres/ps-s6e11-tabpfn-gbdt-oof-test-pairs: OOF 0.950370; Final B only
-GL5,5,glm-boost,GL4,probe,BELOW-GATE,GL4 + lead-digit keys: OOF 0.950473 (+0.00005 vs GL4; predicted +0.0000-0.0003). Gate 2 not yet run.
-GL6,5,glm-boost,GL5,probe,BELOW-GATE,"GL5 + 3 pair keys: OOF 0.950571 (+0.00010 vs GL5, bottom of the predicted +0.0001-0.0004; +0.00015 vs GL4, under the +0.0002 needed to go under GB7/GB8). Gate 2 not yet run."
+GL5,5,glm-boost,GL4,probe,QUEUED,GL4 + lead-digit keys: OOF 0.950473 (+0.00005 vs GL4; predicted +0.0000-0.0003). Gate 2 not yet run.
+GL6,5,glm-boost,GL5,probe,QUEUED,"GL5 + 3 pair keys: OOF 0.950571 (+0.00010 vs GL5, bottom of the predicted +0.0001-0.0004; +0.00015 vs GL4, under the +0.0002 needed to go under GB7/GB8). Gate 2 not yet run."
 GL7,5,glm-boost,GL6,probe,QUEUED,GL6 + stronger L2 (C 0.1). PREDICT +/-0.0001 (null expected).
 FB7sr,5,public,,blend,BANKED,"Final B stack v1: nested L2 stack on rank->logit of the 62 public members, C 0.01: OOF 0.952283 (+0.00081 vs FB1st 0.951471; rank mean of the 62: 0.951261). Paired sd vs FB1st not yet computed."
 FB9cl,5,public,,blend,BANKED,"Nested Caruana climb on the 62 public members: OOF 0.952019 (in-sample 0.952104), 6 picks of 5 legs (goodpjw gb_bag5 x2, megayak LM, sadamtorre v6, masayakawa target-first, sadamtorre v4). 0.00026 under the stack."
+TF1,5,llm,,leg,GATE2-PASS,"TF1 merged 5 folds: OOF 0.948293. Gate 2 vs {DK1,Z1}: ADD +0.000197 (2.4 sd) / SWAP +0.000384 - misses the pre-registered ADD > +0.0005; vs B7rm legs ADD +0.000149 (4.3 sd) / SWAP +0.000153 PASS."
+B8rm,5,blend,,blend,QUEUED,"B7rm legs + TF1, rank mean: OOF 0.950915 (+0.00015 vs B7rm). Final A candidate."
+B8st,5,blend,,blend,QUEUED,"B7rm legs + TF1, nested logit stack: OOF 0.950864 (TF1 weight .31 in rank mean terms). Final A candidate."
+B10rm,5,blend,,blend,QUEUED,"B7rm legs + TF1 + GL4 + GB6, rank mean: OOF 0.951032 (+0.00027 vs B7rm). Final A candidate."
+FB4sr,5,public,,blend,QUEUED,"FB1st legs + TF1, rank-logit stack: OOF 0.951477 (FB1st 0.951471): TF1 adds nothing once the public LM is in."
+FB5rm,5,public,,blend,QUEUED,"DK1 + public LM + TF1, rank mean: OOF 0.951224."
