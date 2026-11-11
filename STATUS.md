@@ -1,31 +1,31 @@
 # STATUS — S6E11 (credit-card fraud, ROC AUC)
 
-**Updated 2026-11-10 01:45Z · Phase 5: representation + target-first LM · deadline 2026-11-30 23:59 UTC (20 days)**
+**Updated 2026-11-11 · Phase 5 close (CP5 on Nov 13) · deadline 2026-11-30 23:59 UTC (19 days)**
 
 | | |
 |---|---|
-| Best public | **FB1st 0.95186** (Final B, with the public LM; ~rank 255). Ours only: **B7st 0.95092** (DK1 0.95071) |
-| Leaderboard | top 0.95328 · rank 100 0.95275 · rank 250 0.95188 → Final B 0.0009 short of rank 100 |
-| Base | **DK1** (adopted Nov 8) |
-| Best OOF, ours only (Final A) | **B7rm** rank mean DK1 DK6 GB1 DK7 DK2 Z1: **0.95077** (old ceiling 0.95055) |
-| Best OOF, Final B | **FB3rm** DK1 + public target-first LM: **0.95152** |
-| CPU now | **DK9** (DK7 + lead keys) on Kaggle CPU |
-| GPU now | **TF1 f2, f3** running (~3.2 h each), f4 next. f0 0.94703, f1 0.94956 |
-| GPU this week (Nov 7–13) | ~11 h + TFR 2.2 h + TF1 ~16 h ≈ **29 of 30 h** |
+| Best public | **FB7sr 0.95273** (Final B v1: stack of 62 public members; ~rank 105). Ours only: B7st 0.95092 |
+| Leaderboard | top 0.95328 · rank 100 0.95275 → Final B 0.00002 short of rank 100, 0.0006 short of the top |
+| Base | **DK1** (OOF 0.950482) |
+| Best OOF, ours only (Final A) | **B10rm** = B7rm legs + TF1 + GL4 + GB6: **0.951032** (B7rm 0.950766) |
+| Best OOF, Final B | **FB7sr 0.952283** |
+| Best single model | **GB5** 0.950776 (logit-scale GLM + boosting) |
+| GPU | idle; weekly quota resets Nov 14 |
 
-## What's new (Nov 10)
-- **Nov 9's 10 all landed where OOF said.** The public LM's +0.001 is real on the leaderboard (FB1st 0.95186). B7st 0.95092 is our best ours-only public score.
-- **Our own LM (TF1), folds 0–1:** 0.94703 and 0.94956, inside the prediction. It's ~0.0013 per fold below the public LM (3 epochs vs their 8). Early blend read: **it gets ~55% of the public LM's gain** (+0.00046 over DK1 vs +0.0008).
-- Nov 8: M2 (MLP) 0.95087 public was a 2.4 SD public-only draw; kept at its OOF weight.
+## What's new (Nov 11)
+- **Final B v1 works**: FB7sr 0.95273 public, on the OOF line. Rank→logit inputs matter because one public member (megayak LM) ships its test file as a rank.
+- **GLM scale fix confirmed** (+0.0033 OOF) and the ladder is closed at 0.95078. Gate 1 never passed; the ladder's value is as ensemble legs.
+- **The logit-GLM family reads ~0.0005 low on public** (4 runs, one shared GLM). Provisional; nothing changed.
+- **TF1 (our LM) merged, 0.948293.** Lifts ours-only blends (+0.00027 in B10rm), adds nothing once the public LM is in.
 
-## Submissions
-- **Nov 9 (scored):** FB1st .95186 · FB3rm .95179 · FB2st .95178 · B7st .95092 · B7rm .95088 · DK5 .95084 · DK7 .95073 · GB1 .95070 · DK6 .95069 · DK8 .95025
-- **Tonight (Nov 10), pre-registered:** B8rm · B8st · B8wr (ours + TF1) · TF1 solo · FB4st · FB5rm (public LM + TF1) · DK9 · B9rm · FB6st · B8stM. Built once TF1 merges (~09Z).
+## Tonight (Nov 11), banked
+TF1 · B8rm · B8st · B10rm · FB4sr · FB5rm · GB5 · GL6 · GL5 · auto-fill.
 
 ## Next
-1. f2/f3 done (~04:45Z) → launch f4 → merge TF1 (~09Z) → Gate 2 → build and queue the 10.
-2. **Next GPU week (Nov 14, ~30 h): TF2**, closing the gap to the public LM. More epochs (5 ep ≈ 5.3 h/fold) and save fold weights this time.
-3. DK9 → Gate 2 → into B9rm.
+1. GL7 (running) → collect.
+2. **CP5 (Nov 13):** Final A with TF1 and the ladder legs; choose the Nov 14 GPU week — TF2 (oversample / more epochs; pre-registered) or Z2 (TabPFN on key columns). TF2 code is ready and committed.
+3. Phase 6 does not start without your approval.
 
 ## Open items
+- FB8sr (public 62 + ours) not built: laptop memory; Kaggle CPU kernel if wanted.
 - Dashboard: https://claude.ai/artifact/AK3ntv2PnY1a4YkYEEWMfV

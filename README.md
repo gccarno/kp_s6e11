@@ -774,3 +774,31 @@ The user asked: why not run both candidate bases briefly and let the public lead
   9. **FB8sr** replaces FB6st: FB7sr's 62 + B10rm's legs, rank→logit stack [does ours add on the LB what it doesn't add in OOF?].
   10. **FB9cl** replaces B8stM: nested Caruana climb (`blend.py climb`) on the 62 public members [a second Final B shape: integer-weight rank mean vs the stack].
   - **Fallback** if TF1 isn't merged by 22:00Z: rows 3, 7, 10 as above; rows 8 and 9 without TF1; GL4, GB2, GB4 solo; DK9 solo; B7rm legs + GL4 + GB6.
+
+### 2026-11-11: Nov 10's ten scored; TF1 merged; ladder closed at 0.95078; Nov 11 slate banked; TF2 pre-registered
+- **Nov 10 submissions (public vs the OOF line fitted without them; slope 0.884, σ 0.0005):**
+
+  | Run | OOF | Public | Residual |
+  |---|---|---|---|
+  | FB7sr (62 public, rank→logit stack) | 0.952283 | **0.95273** | +0.00052 (+1.0 σ) |
+  | FB9cl (Caruana climb, same 62) | 0.952019 | 0.95227 | +0.00030 (+0.6 σ) |
+  | DK9 | 0.950589 | 0.95062 | −0.00009 |
+  | GB6 / GB2 / GB4 | 0.950745 / 0.950720 / 0.950700 | 0.95047 / 0.95037 / 0.95023 | −0.00038 / −0.00046 / −0.00058 |
+  | GL4 | 0.950424 | 0.94984 | −0.00073 (−1.5 σ) |
+  | GL2 / M1 / O1 | 0.946887 / 0.946825 / 0.946179 | 0.94676 / 0.94786 / 0.94688 | −0.00068 / +0.00048 / +0.00007 |
+
+  - **Final B v1 works on the leaderboard**: FB7sr 0.95273 is +0.00087 over FB1st, as OOF predicted (+0.00081), and about rank 105 (rank 100 is 0.95275). The rank→logit stack beats the Caruana climb by 0.00046 public, as it did in OOF.
+  - **The logit-GLM family reads low on public**: GL4, GB2, GB4, GB6 all land 0.0004–0.0007 under the line (−0.8 to −1.5 σ). They share one GLM, so this is one draw seen four times, not four independent ones. **Public-only, no OOF mechanism: provisional.** Rule applied: trust the sign, halve the size, change nothing. They keep their B10rm seats because the Gate 2 evidence is OOF-side.
+- **TF1 merged: OOF 0.948293** (folds 0.947032 0.949558 0.953529 0.947915 0.943842). Gate 2:
+  - vs {DK1, Z1}: ADD +0.000197 (2.4 sd) / SWAP +0.000384. **Misses the pre-registered ADD > +0.0005.**
+  - vs the B7rm legs: ADD +0.000149 (4.3 sd) / SWAP +0.000153 PASS.
+  - **Our LM adds nothing once the public LM is in**: FB4sr (FB1st legs + TF1, rank→logit) 0.951477 vs FB1st 0.951471.
+  - It does lift ours-only: B8rm 0.950915 (+0.00015 over B7rm), **B10rm 0.951032** (+0.00027; + GL4 + GB6), B8st 0.950864, FB5rm 0.951224.
+- **Ladder closed.** GB5 (patience 300) 0.950776, GL5 (lead keys) 0.950473 (+0.00005), GL6 (+3 pair keys) 0.950571 (+0.00010 over GL5, +0.00015 over GL4). All pass Gate 2 vs the B7rm legs (GB5 +0.000123, GL5 +0.000118, GL6 +0.000137; 5.6–6.8 sd). **GL6 is under the +0.0002 needed, so GB7/GB8 are not run.** GB6's tree parameters are a null (−0.00003 vs GB5). With TF1 in the pool: GL4 +0.000071, GB6 +0.000085, GB5 +0.000093 ADD (all pass). Best single model: GB5. GL7 (C 0.1) is running; null expected.
+- **Not built: FB8sr** (62 public + ours). The laptop ran out of memory on the batch; FB4sr already shows our legs add nothing to a public-LM stack, so it goes to a Kaggle CPU kernel only if a slot is free.
+- **Nov 11 slate (banked, 23:15Z cron):** TF1 · B8rm · B8st · B10rm · FB4sr · FB5rm · GB5 · GL6 · GL5 · (auto-fill).
+- **TF2 pre-registered (launch only after CP5 approval; code in `e57cf33`, default off):** strict twins of TF1f0 (0.947032; public LM 0.94851), fold 0, T4.
+  - **TF2a:** `pos_oversample` 3, 3 epochs, `save_weights` (~3.4 h). PREDICT ≥ 0.9480.
+  - **TF2b:** 6 epochs, `save_weights` (~4.9 h). PREDICT 0.9478–0.9485.
+  - **Rule:** TF2a wins if within 0.0003 of TF2b (cheaper); the winner runs folds 1–4. Neither beats TF1f0 by +0.0005 → stop and re-plan.
+  - **Reassessment for CP5:** TF1 adds +0.00015 to Final A and 0 to Final B. Closing the whole gap to the public LM is worth at most ~+0.0004 on Final A. The alternative GPU use is Z2 (TabPFN on the TE'd key columns); the user decides at CP5.
