@@ -22,7 +22,7 @@
 TF1 · B8rm · B8st · B10rm · FB4sr · FB5rm · GB5 · GL6 · GL5 · auto-fill.
 
 ## Next
-1. GL7 (running) → collect.
+1. GL7 collected (0.950590, null); ladder done. Backfill Nov 11 scores tomorrow (`submit_run.py --fill-missing`).
 2. **Nov 14:** launch Z2f0 (pre-registered; gate fold-0 AUC >= 0.9475 vs Z1's 0.946105, then folds 1-4). **CP5 (Nov 13)** write-up before that: Final A with TF1 and the ladder legs. TF2 (code ready) is next week.
 3. Phase 6 does not start without your approval.
 
