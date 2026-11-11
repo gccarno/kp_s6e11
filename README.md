@@ -802,3 +802,17 @@ The user asked: why not run both candidate bases briefly and let the public lead
   - **TF2b:** 6 epochs, `save_weights` (~4.9 h). PREDICT 0.9478–0.9485.
   - **Rule:** TF2a wins if within 0.0003 of TF2b (cheaper); the winner runs folds 1–4. Neither beats TF1f0 by +0.0005 → stop and re-plan.
   - **Reassessment for CP5:** TF1 adds +0.00015 to Final A and 0 to Final B. Closing the whole gap to the public LM is worth at most ~+0.0004 on Final A. The alternative GPU use is Z2 (TabPFN on the TE'd key columns); the user decides at CP5.
+
+### 2026-11-11 (b): GPU week Nov 14 = Z2 first (user decision); TF2 next week
+The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and arms (README 2026-11-11) stay as registered.
+
+- **Z2 = TabPFN-3.5 on raw + target-encoded digit keys.** Z1 reads 24 raw columns as magnitudes, the representation the ladder showed is the wrong one for this data: the signal is in per-value rates (the GLM gained +0.0033 once rates were on the right scale; the digit keys gained +0.0013 for trees). TabPFN has no way to learn a rate table over 560k rows' worth of exact decimals inside its context, so we hand it the rates.
+- **Z2f0, pre-registered.** `learner: tabpfn`, Z1's config plus `fe_digit_keys` for the six decimal columns (24 TE'd key columns, per-fold with the inner-fold encoder, raw keys dropped), `only_folds: [0]`. 48 features against Z1's 24; no positional digit columns, no hours/age TE, no seed bag, so it is a single-key probe against Z1's fold 0 (the only_folds restriction does not change the model).
+  - **Twin reading:** Z1 fold 0 = **0.946105** (DK1 fold 0 = 0.94935; public LM 0.94851).
+  - **HYPOTHESIS:** TabPFN with rates in its columns closes most of its 0.0032 fold-0 gap to DK1.
+  - **MECHANISM:** same as the GLM and the trees: a key's fraud rate is a one-column summary of what 560k rows say about that exact value; in-context learning cannot reconstruct it from the raw magnitude.
+  - **PREDICT fold 0:** 0.9480–0.9500 (+0.002–0.004 over Z1). A null (< +0.0005) means TabPFN already recovers the keys itself and Z2 is closed.
+  - **COST:** Z1 took 7.5 h for 5 folds (1.5 h/fold) at 24 columns; at 48 columns I project 2.3–3.3 h/fold, **3.3 h used as the budget** (`--projected-hours 3.3`). Folds 1–4 are ~9–13 h more, so ≤ 17 h total of the 30 h week, leaving room for the extra arm below.
+  - **GATE:** fold-0 AUC ≥ 0.9475 (Z1 + 0.0014) to run folds 1–4. Final Gate 2 on the merged 5 folds against the pool with TF1 and the ladder legs (B10rm legs): ADD > 2 sd and SWAP > 0.
+  - **Next arms (only if the gate passes; one change each, fold 0):** Z2b adds `te_cols` hours/age (DK1's other lever); Z2c adds GLM-style logit rates for all 18 columns (`te_cols` all 18). Budgeted after folds 1–4 of the winner.
+- Launch on Nov 14 after the quota reset; `push_code.py` is current (`4587b94`, which includes the TF2 code; the tabpfn path is unchanged).

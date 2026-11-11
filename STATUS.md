@@ -10,7 +10,7 @@
 | Best OOF, ours only (Final A) | **B10rm** = B7rm legs + TF1 + GL4 + GB6: **0.951032** (B7rm 0.950766) |
 | Best OOF, Final B | **FB7sr 0.952283** |
 | Best single model | **GB5** 0.950776 (logit-scale GLM + boosting) |
-| GPU | idle; weekly quota resets Nov 14 |
+| GPU | idle; quota resets Nov 14. **Z2 first** (your call): TabPFN on raw + TE'd digit keys, fold 0; TF2 the week after |
 
 ## What's new (Nov 11)
 - **Final B v1 works**: FB7sr 0.95273 public, on the OOF line. Rank→logit inputs matter because one public member (megayak LM) ships its test file as a rank.
@@ -23,7 +23,7 @@ TF1 · B8rm · B8st · B10rm · FB4sr · FB5rm · GB5 · GL6 · GL5 · auto-fill
 
 ## Next
 1. GL7 (running) → collect.
-2. **CP5 (Nov 13):** Final A with TF1 and the ladder legs; choose the Nov 14 GPU week — TF2 (oversample / more epochs; pre-registered) or Z2 (TabPFN on key columns). TF2 code is ready and committed.
+2. **Nov 14:** launch Z2f0 (pre-registered; gate fold-0 AUC >= 0.9475 vs Z1's 0.946105, then folds 1-4). **CP5 (Nov 13)** write-up before that: Final A with TF1 and the ladder legs. TF2 (code ready) is next week.
 3. Phase 6 does not start without your approval.
 
 ## Open items

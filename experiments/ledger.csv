@@ -186,3 +186,4 @@ B8st,5,blend,,blend,QUEUED,"B7rm legs + TF1, nested logit stack: OOF 0.950864 (T
 B10rm,5,blend,,blend,QUEUED,"B7rm legs + TF1 + GL4 + GB6, rank mean: OOF 0.951032 (+0.00027 vs B7rm). Final A candidate."
 FB4sr,5,public,,blend,QUEUED,"FB1st legs + TF1, rank-logit stack: OOF 0.951477 (FB1st 0.951471): TF1 adds nothing once the public LM is in."
 FB5rm,5,public,,blend,QUEUED,"DK1 + public LM + TF1, rank mean: OOF 0.951224."
+Z2f0,6,tfm,Z1,probe,QUEUED,"TabPFN-3.5 on raw + 24 TE'd digit-key columns, fold 0 (twin of Z1 fold 0 = 0.946105). PREDICT 0.9480-0.9500; gate >= 0.9475 to run folds 1-4. Launch Nov 14 (T4, projected 3.3 h)."
