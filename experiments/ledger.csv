@@ -177,7 +177,7 @@ P_sadamtorre_v6_gb_xgb,5,public,,member,INFO,Public member v6_gb_xgb from sadamt
 P_sadamtorre_v6_glm10,5,public,,member,INFO,Public member v6_glm10 from sadamtorres/ps-s6e11-tabpfn-gbdt-oof-test-pairs: OOF 0.950370; Final B only
 GL5,5,glm-boost,GL4,probe,GATE2-PASS,GL4 + lead-digit keys: OOF 0.950473 (+0.00005). Gate 2 ADD +0.000118 (5.6 sd) / SWAP +0.000140.
 GL6,5,glm-boost,GL5,probe,GATE2-PASS,"GL5 + 3 pair keys: OOF 0.950571 (+0.00010; +0.00015 vs GL4, under the +0.0002 needed for GB7/GB8). Gate 2 ADD +0.000137 (6.5 sd) / SWAP +0.000162."
-GL7,5,glm-boost,GL6,probe,RUNNING,GL6 + C 0.1; null expected. Launched Nov 11.
+GL7,5,glm-boost,GL6,probe,GATE2-PASS,"GL6 + C 0.1: OOF 0.950590 (+0.00002 vs GL6; null as predicted, inside seed noise). Gate 2 vs B7rm legs ADD +0.000138 / SWAP +0.000162. glm C closed."
 FB7sr,5,public,,blend,SCORED,"Final B v1: nested L2 stack on rank->logit of the 62 public members, C 0.01: OOF 0.952283, public 0.95273 (+0.00087 vs FB1st; OOF predicted +0.00081). About rank 105."
 FB9cl,5,public,,blend,SCORED,"Nested Caruana climb on the 62 public members: OOF 0.952019, public 0.95227 (+0.00030 vs the line). 0.00046 under FB7sr on public."
 TF1,5,llm,,leg,GATE2-PASS,"TF1 merged 5 folds: OOF 0.948293. Gate 2 vs {DK1,Z1}: ADD +0.000197 (2.4 sd) / SWAP +0.000384 - misses the pre-registered ADD > +0.0005; vs B7rm legs ADD +0.000149 (4.3 sd) / SWAP +0.000153 PASS."
