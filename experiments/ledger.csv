@@ -21,7 +21,7 @@ K1,1,family,A0,calibration,CALIBRATION,CatBoost: OOF 0.94585 (+0.0013) on a Kagg
 L7s1,1,seed-noise,L7,calibration,CALIBRATION,"Seed twin of L7 (L7 seeds: 0.946601, 0.946555, 0.946723)."
 L7s2,1,seed-noise,L7,calibration,CALIBRATION,"Seed twin of L7 (L7 seeds: 0.946601, 0.946555, 0.946723)."
 T1,2,lookup,L7,probe,NEAR-GATE,+0.00049 vs L7 (gate +0.0005): age TE works where AGEC failed.
-T2,2,teacher,L7,probe,,-0.00004: teacher null; 339 original frauds too few.
+T2,2,teacher,L7,probe,SCORED,Auto-fill slot; public 0.94699.
 O1,2,origin,L7,probe,SCORED,-0.00042: original rows hurt.
 F1,2,fraud-fe,L7,probe,,+0.00008: flag count null.
 F2,2,fraud-fe,L7,probe,GATE2-CANDIDATE,+0.00022: below gate.
@@ -112,7 +112,7 @@ GL4,5,glm-boost,GL3,probe,GATE2-PASS,"GL3 + key counts: OOF 0.950424, public 0.9
 GB2,5,glm-boost,GB1,probe,SCORED,"GB1 with the logit-scale GLM: OOF 0.950720 (+0.00038 vs GB1, +0.00024 vs DK1; predicted 0.9505-0.9510). Gate 1 as a base fails (needs 0.951182). Gate 2: ADD +0.000074 (4.9 sd), SWAP +0.000092."
 GB3,5,glm-boost,GB2,probe,BELOW-GATE,"GB2 + TE on all 18 columns: OOF 0.950647 (-0.00007 vs GB2; predicted +0.0000-0.0004). Half a seed-SD: the extra rates help the GLM, not the boosted model."
 GB4,5,glm-boost,GB3,probe,SCORED,"GB3 + key counts: OOF 0.950700 (+0.00005 vs GB3; predicted +0.0001-0.0003). Trees stop after 22-585 rounds: the GLM leaves little. Gate 2: ADD +0.000117 (6.2 sd), SWAP +0.000142."
-GB5,5,glm-boost,GB4,probe,GATE2-PASS,"GB4 + patience 300: OOF 0.950776, best single model; Gate 1 fails. Gate 2 vs B7rm legs ADD +0.000123 (6.8 sd) / SWAP +0.000150; with TF1 +0.000093."
+GB5,5,glm-boost,GB4,probe,SCORED,"Best single model: OOF 0.950776, public 0.95048 (-0.00030 vs line; GLM family reads low)."
 GB6,5,glm-boost,GB5,probe,SCORED,"Ladder endpoint: OOF 0.950745, public 0.95047 (-0.00038 vs line). Gate 2 vs B7rm legs ADD +0.000114; with TF1 in the pool +0.000085."
 P_alexchilto_XGBoost_depth_2_boosted_from_the_joint_G,5,public,,member,INFO,"Public member 00107284da228571 = XGBoost depth 2 boosted from the joint GLM, full refit from alexchilton/s6e11-oof-predictions: OOF 0.950420; Final B only"
 P_alexchilto_LightGBM_3_leaves_Part_5_recipe,5,public,,member,INFO,"Public member 21b4d1316c55b429 = LightGBM 3 leaves, Part 5 recipe from alexchilton/s6e11-oof-predictions: OOF 0.950516; Final B only"
@@ -175,15 +175,15 @@ P_sadamtorre_v5_glm,5,public,,member,INFO,Public member v5_glm from sadamtorres/
 P_sadamtorre_v6_gb_lgb,5,public,,member,INFO,Public member v6_gb_lgb from sadamtorres/ps-s6e11-tabpfn-gbdt-oof-test-pairs: OOF 0.950942; Final B only
 P_sadamtorre_v6_gb_xgb,5,public,,member,INFO,Public member v6_gb_xgb from sadamtorres/ps-s6e11-tabpfn-gbdt-oof-test-pairs: OOF 0.950771; Final B only
 P_sadamtorre_v6_glm10,5,public,,member,INFO,Public member v6_glm10 from sadamtorres/ps-s6e11-tabpfn-gbdt-oof-test-pairs: OOF 0.950370; Final B only
-GL5,5,glm-boost,GL4,probe,GATE2-PASS,GL4 + lead-digit keys: OOF 0.950473 (+0.00005). Gate 2 ADD +0.000118 (5.6 sd) / SWAP +0.000140.
-GL6,5,glm-boost,GL5,probe,GATE2-PASS,"GL5 + 3 pair keys: OOF 0.950571 (+0.00010; +0.00015 vs GL4, under the +0.0002 needed for GB7/GB8). Gate 2 ADD +0.000137 (6.5 sd) / SWAP +0.000162."
+GL5,5,glm-boost,GL4,probe,SCORED,"GL4 + lead-digit keys: OOF 0.950473, public 0.94969 (-0.00078 vs line)."
+GL6,5,glm-boost,GL5,probe,SCORED,"GL5 + 3 pair keys: OOF 0.950571, public 0.94963 (-0.00094 vs line; worst of the family)."
 GL7,5,glm-boost,GL6,probe,GATE2-PASS,"GL6 + C 0.1: OOF 0.950590 (+0.00002 vs GL6; null as predicted, inside seed noise). Gate 2 vs B7rm legs ADD +0.000138 / SWAP +0.000162. glm C closed."
 FB7sr,5,public,,blend,SCORED,"Final B v1: nested L2 stack on rank->logit of the 62 public members, C 0.01: OOF 0.952283, public 0.95273 (+0.00087 vs FB1st; OOF predicted +0.00081). About rank 105."
 FB9cl,5,public,,blend,SCORED,"Nested Caruana climb on the 62 public members: OOF 0.952019, public 0.95227 (+0.00030 vs the line). 0.00046 under FB7sr on public."
-TF1,5,llm,,leg,GATE2-PASS,"TF1 merged 5 folds: OOF 0.948293. Gate 2 vs {DK1,Z1}: ADD +0.000197 (2.4 sd) / SWAP +0.000384 - misses the pre-registered ADD > +0.0005; vs B7rm legs ADD +0.000149 (4.3 sd) / SWAP +0.000153 PASS."
-B8rm,5,blend,,blend,QUEUED,"B7rm legs + TF1, rank mean: OOF 0.950915 (+0.00015 vs B7rm). Final A candidate."
-B8st,5,blend,,blend,QUEUED,"B7rm legs + TF1, nested logit stack: OOF 0.950864 (TF1 weight .31 in rank mean terms). Final A candidate."
-B10rm,5,blend,,blend,QUEUED,"B7rm legs + TF1 + GL4 + GB6, rank mean: OOF 0.951032 (+0.00027 vs B7rm). Final A candidate."
-FB4sr,5,public,,blend,QUEUED,"FB1st legs + TF1, rank-logit stack: OOF 0.951477 (FB1st 0.951471): TF1 adds nothing once the public LM is in."
-FB5rm,5,public,,blend,QUEUED,"DK1 + public LM + TF1, rank mean: OOF 0.951224."
+TF1,5,llm,,leg,SCORED,"Our target-first LM, 3 epochs: OOF 0.948293, public 0.94785. Adds +0.00027 to ours-only blends, nothing once the public LM is in."
+B8rm,5,blend,,blend,SCORED,"B7rm legs + TF1, rank mean: OOF 0.950915, public 0.95090 (+0.00002 vs B7rm; OOF predicted +0.00013, inside noise)."
+B8st,5,blend,,blend,SCORED,"B7rm legs + TF1, stack: OOF 0.950864, public 0.95083."
+B10rm,5,blend,,blend,SCORED,"B7rm legs + TF1 + GL4 + GB6, rank mean: OOF 0.951032, public 0.95090 (same as B8rm; the two GLM legs add +0.00012 OOF, 0 public)."
+FB4sr,5,public,,blend,SCORED,"FB1st legs + TF1, rank-logit stack: OOF 0.951477, public 0.95185 (on the line)."
+FB5rm,5,public,,blend,SCORED,"DK1 + public LM + TF1, rank mean: OOF 0.951224, public 0.95118."
 Z2f0,6,tfm,Z1,probe,QUEUED,"TabPFN-3.5 on raw + 24 TE'd digit-key columns, fold 0 (twin of Z1 fold 0 = 0.946105). PREDICT 0.9480-0.9500; gate >= 0.9475 to run folds 1-4. Launch Nov 14 (T4, projected 3.3 h)."

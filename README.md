@@ -816,3 +816,23 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
   - **GATE:** fold-0 AUC ≥ 0.9475 (Z1 + 0.0014) to run folds 1–4. Final Gate 2 on the merged 5 folds against the pool with TF1 and the ladder legs (B10rm legs): ADD > 2 sd and SWAP > 0.
   - **Next arms (only if the gate passes; one change each, fold 0):** Z2b adds `te_cols` hours/age (DK1's other lever); Z2c adds GLM-style logit rates for all 18 columns (`te_cols` all 18). Budgeted after folds 1–4 of the winner.
 - Launch on Nov 14 after the quota reset; `push_code.py` is current (`4587b94`, which includes the TF2 code; the tabpfn path is unchanged).
+
+### 2026-11-12: Nov 11's ten scored; Nov 12 slate
+- **Nov 11 submissions (line refit over 100 runs: slope 0.879, σ 0.000505):**
+
+| Run | OOF | Public | vs line |
+|---|---|---|---|
+| TF1 | 0.948293 | 0.94785 | on the line |
+| B8rm | 0.950915 | 0.95090 | -0.00015 |
+| B8st | 0.950864 | 0.95083 | -0.00003 |
+| B10rm | 0.951032 | 0.95090 | -0.00013 |
+| FB4sr | 0.951477 | 0.95185 | +0.00037 offset |
+| FB5rm | 0.951224 | 0.95118 | -0.00004 |
+| GB5 | 0.950776 | 0.95048 | -0.00030 |
+| GL5 | 0.950473 | 0.94969 | -0.00078 |
+| GL6 | 0.950571 | 0.94963 | -0.00094 |
+| T2 | | 0.94699 | auto-fill |
+
+- **Final A on public:** B8rm and B10rm tie at 0.95090 (B7rm 0.95088). OOF said +0.00015 and +0.00027; public sees +0.00002. That is inside σ 0.0005, so nothing is overturned, but TF1 and the GLM legs are not buying anything visible.
+- **The logit-GLM family now has 7 solo reads, all below the line** (-0.00028 to -0.00094; GL5 and GL6, the ones with the most key columns, are lowest). Each read is noisy but the family's offset is consistently ~0.0007 under the line mean, which sampling noise alone makes unlikely. The legs share one GLM, so it is one effect seen many times. No OOF mechanism yet: still provisional, sign trusted, size halved, memberships unchanged. GB3, GL7 and GL3 are banked for tonight to add three more family reads.
+- **Tomorrow's open question (not a probe):** is the shortfall a feature of the model or of the split? A laptop check compares the GLM's test-prediction distribution against its OOF distribution relative to DK1's (analysis only).
