@@ -850,3 +850,11 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
   9. **B12rm**: B11rm − GL4. A public read of the GLM shortfall in blend context. It sits under public resolution (paired sd 0.0008), so it is a read, not a decision.
   10. **FB14sr**: FB10sr − the public GLM-family members. The same read on the Final B side.
 - **Fallback:** if the audit admits no new members, FB10–FB14 collapse and the slots go to GB5s5/GB5s6 and DK1 seed twins.
+- **Results (all 10 built and banked; queue = slate order; dry run sends 10, 0 unfilled):**
+  - **Audit:** 176 of 228 kept. Admitted at >= 0.949: only the two LM seeds, `P_goodpjw200_gpt2_s2026` (0.950140; **its test file is from the fold-0 model only**) and `P_goodpjw200_lm7` (0.949448). `public_lib.py` learned their `<n>_oof_5fold.npy` layout.
+  - **The amanatar "members" are blends:** OOF 0.9512–0.9526, above FB7sr itself. The README calls them a 12-stream logistic meta-stack, an LLM log-odds fusion and a hand-weighted de-dilution tuned on the full OOF. The weights are not nested, so the OOF is optimistic, and the inputs are already pool members. Added to `META_NAMES` by name (the name regex missed them).
+  - **FB10sr 0.952296** (+0.000013 vs FB7sr): **null.** The new GPT-2 seed takes weight from masaya's (rank correlation 0.989); the stack already had the LM signal. FB7sr stays Final B.
+  - FB12sr 0.952262 (+4 weaker diverse members: -0.000034). FB11cl 0.952001 (null vs FB9cl). FB13sr 0.952291 (ours add nothing, as predicted). **FB14sr 0.952185** (-0.000111 without the 11 pure GLMs; the stack uses them as negative-weight contrasts).
+  - **GB5 seed twins:** s2 0.950752, s3 0.950753, s4 0.950739 (all within 0.00004 of GB5). **GB5bag (12 seeds) = 0.950776, identical to GB5**: GB5's in-fold 3-seed bag had already taken the seed variance out.
+  - **Correction:** B10rm has no GB5 leg, so B11rm *adds* GB5bag as one leg (no replacement). **B11rm 0.951060**, the best ours-only OOF (Gate 2 ADD +0.000028, 2.8 sd). B12rm (-GL4) 0.951049.
+  - **What tonight's public reads can say:** the three GB5 seed reads measure public seed noise directly. FB14sr vs FB10sr and B12rm vs B11rm are GLM-shortfall reads, below public resolution.

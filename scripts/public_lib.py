@@ -58,7 +58,14 @@ DUP_RHO = 0.999
 META = re.compile(r"stack|blend|ens(emble)?\b|anchor|twin|submission|meta|hill", re.I)
 # Known blend outputs re-hosted under member-like names: {(dataset, member_name), ...}.
 # (S6E10 example: a library's "nj_01" was another author's blend.)
-META_NAMES = set()
+META_NAMES = {
+    # Nov 13: the dataset README calls these a "12-Stream Logistic Meta-Stack", an LLM log-odds
+    # fusion of megayak + masaya, and a hand-weighted de-dilution tuned on the full OOF. The
+    # weights are not nested, so the OOF is optimistic, and the inputs are already pool members.
+    ("amanatar/s6e11-sovereign-oof-test-and-orthogonal-vault", n)
+    for n in ("sovereign_dediluted_0952572", "newton_cholesky_12stream",
+              "trigen_native_logodds_hybrid", "s24_chimera_bpe_synergy")
+}
 REF_TAG = "A0"         # any archived full base run: gives the frozen folds and id orders
 
 
@@ -140,6 +147,9 @@ def members():
             elif st.endswith("_oof"):
                 name = st[:-4]
                 tests = [f"{name}_{x}" for x in TEST_SUFFIX]
+            elif st.endswith("_oof_5fold"):     # goodpjw2008 LM seeds (Nov 12)
+                name = st[:-10]
+                tests = [f"{name}_test_5fold", f"{name}_test_f0"]   # f0 = fold-0 model only
             else:
                 continue
             t = next((o.with_name(x + ".npy") for x in tests

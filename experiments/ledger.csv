@@ -187,13 +187,20 @@ B10rm,5,blend,,blend,SCORED,"B7rm legs + TF1 + GL4 + GB6, rank mean: OOF 0.95103
 FB4sr,5,public,,blend,SCORED,"FB1st legs + TF1, rank-logit stack: OOF 0.951477, public 0.95185 (on the line)."
 FB5rm,5,public,,blend,SCORED,"DK1 + public LM + TF1, rank mean: OOF 0.951224, public 0.95118."
 Z2f0,6,tfm,Z1,probe,QUEUED,"TabPFN-3.5 on raw + 24 TE'd digit-key columns, fold 0 (twin of Z1 fold 0 = 0.946105). PREDICT 0.9480-0.9500; gate >= 0.9475 to run folds 1-4. Launch Nov 14 (T4, projected 3.3 h)."
-FB10sr,5,public,FB7sr,blend,RUNNING,"FB7sr recipe on the refreshed public pool (Nov 13 audit). PREDICT OOF 0.95245-0.95290; Final B v2 if > FB7sr by 2 sd."
-FB12sr,5,public,FB7sr,blend,RUNNING,"FB7sr's 62 + only the new public LM seeds. Isolates the LM seed lever."
-FB11cl,5,public,FB9cl,blend,RUNNING,"Nested Caruana climb on the refreshed public pool."
-FB13sr,5,public,FB10sr,blend,RUNNING,"Refreshed public pool + B10rm legs. PREDICT null."
-GB5s2,5,seed,GB5,seed,RUNNING,"GB5 at model_seed 2001. PREDICT OOF within +/-0.0003 of 0.950776; public seed-noise read."
-GB5s3,5,seed,GB5,seed,RUNNING,"GB5 at model_seed 3001. Public seed-noise read."
-GB5s4,5,seed,GB5,seed,RUNNING,"GB5 at model_seed 4001. Public seed-noise read."
-B11rm,5,blend,B10rm,blend,RUNNING,"B10rm legs with GB5 -> 4-run seed bag. Final A candidate."
-B12rm,5,blend,B11rm,blend,RUNNING,"B11rm - GL4: public read of the GLM shortfall (under resolution)."
-FB14sr,5,public,FB10sr,blend,RUNNING,"FB10sr - public GLM-family members: public read of the GLM shortfall."
+FB10sr,5,public,FB7sr,blend,BANKED,"FB7sr 62 + 2 LM seeds (gpt2_s2026, lm7): OOF 0.952296 (+0.000013 vs FB7sr; null, misses PREDICT 0.95245). New GPT-2 seed takes weight from masaya (rho 0.989). Gate fails: FB7sr stays Final B."
+FB12sr,5,public,FB7sr,blend,BANKED,"FB10sr + 4 diverse members >= 0.946 (golem i/h/a, daoviet): OOF 0.952262 (-0.000034 vs FB10sr). Weak members cost a little."
+FB11cl,5,public,FB9cl,blend,BANKED,Nested climb on FB10sr 64: OOF 0.952001 (null vs FB9cl 0.952019).
+FB13sr,5,public,FB10sr,blend,BANKED,"FB10sr 64 + B10rm legs: OOF 0.952291 (null vs FB10sr, as predicted)."
+GB5s2,5,seed,GB5,seed,BANKED,GB5 at model_seed 2001: OOF 0.950752 (-0.000024 vs GB5; within seed noise).
+GB5s3,5,seed,GB5,seed,BANKED,GB5 at model_seed 3001: OOF 0.950753 (-0.000023 vs GB5).
+GB5s4,5,seed,GB5,seed,BANKED,GB5 at model_seed 4001: OOF 0.950739 (-0.000037 vs GB5).
+B11rm,5,blend,B10rm,blend,BANKED,B10rm legs + GB5bag: OOF 0.951060 (+0.000028 vs B10rm; best ours-only). GB5bag Gate 2 ADD +0.000028 (2.8 sd) / SWAP +0.000044.
+B12rm,5,blend,B11rm,blend,BANKED,B11rm - GL4: OOF 0.951049 (-0.000011). Public read of the GLM shortfall.
+FB14sr,5,public,FB10sr,blend,BANKED,"FB10sr - 11 pure GLMs: OOF 0.952185 (-0.000111 vs FB10sr, ~0.8 sd). Public read of the GLM shortfall."
+P_daoviet_ours,5,public,,member,INFO,Public member ours from daoviet/s6e11-gp-dvae-orthogonal-apex: OOF 0.946489; Final B only
+P_dariushafs_a,5,public,,member,INFO,Public member a from dariushafshar/s6e11-golem-oof-library: OOF 0.946457; Final B only
+P_dariushafs_h,5,public,,member,INFO,Public member h from dariushafshar/s6e11-golem-oof-library: OOF 0.946727; Final B only
+P_dariushafs_i,5,public,,member,INFO,Public member i from dariushafshar/s6e11-golem-oof-library: OOF 0.947138; Final B only
+P_goodpjw200_lm7,5,public,,member,INFO,Public member lm7 from goodpjw2008/s6e11-compact-lm-seed7: OOF 0.949448; Final B only
+P_goodpjw200_gpt2_s2026,5,public,,member,INFO,Public member gpt2_s2026 from goodpjw2008/s6e11-target-first-gpt2-seed-2026: OOF 0.950140; Final B only
+GB5bag,5,seed,GB5,leg,INFO,"Rank mean of GB5 + s2-s4 (12 seeds): OOF 0.950776, identical to GB5 (already a 3-seed bag). NOSUBMIT; leg of B11rm."
