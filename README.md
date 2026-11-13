@@ -836,3 +836,17 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
 - **Final A on public:** B8rm and B10rm tie at 0.95090 (B7rm 0.95088). OOF said +0.00015 and +0.00027; public sees +0.00002. That is inside σ 0.0005, so nothing is overturned, but TF1 and the GLM legs are not buying anything visible.
 - **The logit-GLM family now has 7 solo reads, all below the line** (-0.00028 to -0.00094; GL5 and GL6, the ones with the most key columns, are lowest). Each read is noisy but the family's offset is consistently ~0.0007 under the line mean, which sampling noise alone makes unlikely. The legs share one GLM, so it is one effect seen many times. No OOF mechanism yet: still provisional, sign trusted, size halved, memberships unchanged. GB3, GL7 and GL3 are banked for tonight to add three more family reads.
 - **Tomorrow's open question (not a probe):** is the shortfall a feature of the model or of the split? A laptop check compares the GLM's test-prediction distribution against its OOF distribution relative to DK1's (analysis only).
+
+### 2026-11-13: Nov 12 scored (6 of 10 slots); Nov 13 slate pre-registered
+- **Nov 12:** the cron found only 6 banked runs and left **4 slots unused** (nothing else was banked). GB3 0.95047, GL7 0.94968, GL3 0.94956 (the three GLM-family reads are again below the line: GL7 -0.00091, GL3 -0.00066), plus the old T1/L7s1/L7s2 singles.
+- **Public pool refresh.** Six public datasets updated Nov 11–12, including two new target-first LM seeds (`goodpjw2008/s6e11-target-first-gpt2-seed-2026`, `goodpjw2008/s6e11-compact-lm-seed7`), `alexchilton/s6e11-oof-predictions` (refreshed), `dariushafshar/s6e11-golem-oof-library`, `amanatar/s6e11-sovereign-oof-test-and-orthogonal-vault` and `daoviet/s6e11-gp-dvae-orthogonal-apex`. They go through `public_lib.py audit` with the Nov 10 rules (LEAK, META, near-copies, fold-file check) and `import --min-auc 0.949`. Final B only.
+- **Nov 13 slate (pre-registered; queue order = priority):**
+  1. **FB10sr**: FB7sr recipe (nested L2 stack on rank->logit, C 0.01) on the refreshed audited pool. Twin FB7sr (one change: pool). HYPOTHESIS new members, especially LM seeds, add diversity. PREDICT OOF 0.95245–0.95290 (+0.0002–0.0006). GATE OOF > FB7sr by 2 paired sd to become Final B v2.
+  2. **FB12sr**: FB7sr's 62 + only the new LM-seed members. Twin FB7sr. Isolates the LM seed lever. PREDICT +0.0001–0.0004.
+  3. **FB11cl**: nested Caruana climb on the refreshed pool. Twin FB9cl. PREDICT below FB10sr.
+  4. **FB13sr**: refreshed pool + B10rm legs. Twin FB10sr. PREDICT null (FB4sr showed ours add nothing once the public LM is in). A Kaggle CPU kernel if the laptop runs out of memory.
+  5–7. **GB5s2 / GB5s3 / GB5s4**: GB5 at model_seed 2001 / 3001 / 4001 (GB5's in-fold bag already covers 42/142/242; no overlap). Strict twins of GB5. HYPOTHESIS null: OOF within ±0.0003 of 0.950776. The three solo public reads measure public seed noise on a fixed model directly.
+  8. **B11rm**: B10rm legs with GB5 → its 4-run rank bag (GB5, s2–s4). Twin B10rm. Small expected gain (GB5 is already a 3-seed bag), Final A candidate.
+  9. **B12rm**: B11rm − GL4. A public read of the GLM shortfall in blend context. It sits under public resolution (paired sd 0.0008), so it is a read, not a decision.
+  10. **FB14sr**: FB10sr − the public GLM-family members. The same read on the Final B side.
+- **Fallback:** if the audit admits no new members, FB10–FB14 collapse and the slots go to GB5s5/GB5s6 and DK1 seed twins.
