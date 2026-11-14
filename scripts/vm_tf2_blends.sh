@@ -11,7 +11,7 @@ import json,csv
 rows=list(csv.DictReader(open('experiments/runs.csv',encoding='utf-8')))
 t={r['run_id']:r['run_tag'] for r in rows}
 d=[r for r in rows if r['run_tag']=='FB13sr'][-1]['preds_dir']
-print(' '.join(t[i] for i in json.load(open(d+'/manifest.json'))['legs']))")
+print(' '.join(t.get(i, i) for i in json.load(open(d+'/manifest.json'))['legs']))")
 FB19=$(for x in $FB13; do case $x in P_megayak_megayak_lm|P_masayakawa_gpt2_target_first_oof|P_goodpjw200_gpt2_s2026|P_goodpjw200_lm7) ;; *) echo -n "$x ";; esac; done)
 N="PRE-REGISTERED README 2026-11-14 (c)."
 run() { echo; echo "##### $*"; "$@" 2>&1 | grep -v 'outdated' | tail -12; }
