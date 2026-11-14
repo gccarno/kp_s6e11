@@ -186,7 +186,7 @@ B8st,5,blend,,blend,SCORED,"B7rm legs + TF1, stack: OOF 0.950864, public 0.95083
 B10rm,5,blend,,blend,SCORED,"B7rm legs + TF1 + GL4 + GB6, rank mean: OOF 0.951032, public 0.95090 (same as B8rm; the two GLM legs add +0.00012 OOF, 0 public)."
 FB4sr,5,public,,blend,SCORED,"FB1st legs + TF1, rank-logit stack: OOF 0.951477, public 0.95185 (on the line)."
 FB5rm,5,public,,blend,SCORED,"DK1 + public LM + TF1, rank mean: OOF 0.951224, public 0.95118."
-Z2f0,6,tfm,Z1,probe,QUEUED,"TabPFN-3.5 on raw + 24 TE'd digit-key columns, fold 0 (twin of Z1 fold 0 = 0.946105). PREDICT 0.9480-0.9500; gate >= 0.9475 to run folds 1-4. Launch Nov 14 (T4, projected 3.3 h)."
+Z2f0,6,tfm,Z1,probe,RUNNING,"TabPFN-3.5 on raw + 24 TE'd digit-key columns, fold 0 (twin of Z1 fold 0 = 0.946105). PREDICT 0.9480-0.9500; gate >= 0.9475 to run folds 1-4. Launch Nov 14 (T4, projected 3.3 h)."
 FB10sr,5,public,FB7sr,blend,BANKED,"FB7sr 62 + 2 LM seeds (gpt2_s2026, lm7): OOF 0.952296 (+0.000013 vs FB7sr; null, misses PREDICT 0.95245). New GPT-2 seed takes weight from masaya (rho 0.989). Gate fails: FB7sr stays Final B."
 FB12sr,5,public,FB7sr,blend,BANKED,"FB10sr + 4 diverse members >= 0.946 (golem i/h/a, daoviet): OOF 0.952262 (-0.000034 vs FB10sr). Weak members cost a little."
 FB11cl,5,public,FB9cl,blend,BANKED,Nested climb on FB10sr 64: OOF 0.952001 (null vs FB9cl 0.952019).
@@ -204,3 +204,5 @@ P_dariushafs_i,5,public,,member,INFO,Public member i from dariushafshar/s6e11-go
 P_goodpjw200_lm7,5,public,,member,INFO,Public member lm7 from goodpjw2008/s6e11-compact-lm-seed7: OOF 0.949448; Final B only
 P_goodpjw200_gpt2_s2026,5,public,,member,INFO,Public member gpt2_s2026 from goodpjw2008/s6e11-target-first-gpt2-seed-2026: OOF 0.950140; Final B only
 GB5bag,5,seed,GB5,leg,INFO,"Rank mean of GB5 + s2-s4 (12 seeds): OOF 0.950776, identical to GB5 (already a 3-seed bag). NOSUBMIT; leg of B11rm."
+TF2a,6,llm,TF1f0,probe,RUNNING,"TF1f0 + pos_oversample 3 (3 epochs, save_weights), fold 0. PREDICT >= 0.9480 (TF1f0 0.947032)."
+TF2b,6,llm,TF1f0,probe,RUNNING,"TF1f0 at 6 epochs (save_weights), fold 0. PREDICT 0.9478-0.9485."

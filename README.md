@@ -858,3 +858,50 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
   - **GB5 seed twins:** s2 0.950752, s3 0.950753, s4 0.950739 (all within 0.00004 of GB5). **GB5bag (12 seeds) = 0.950776, identical to GB5**: GB5's in-fold 3-seed bag had already taken the seed variance out.
   - **Correction:** B10rm has no GB5 leg, so B11rm *adds* GB5bag as one leg (no replacement). **B11rm 0.951060**, the best ours-only OOF (Gate 2 ADD +0.000028, 2.8 sd). B12rm (-GL4) 0.951049.
   - **What tonight's public reads can say:** the three GB5 seed reads measure public seed noise directly. FB14sr vs FB10sr and B12rm vs B11rm are GLM-shortfall reads, below public resolution.
+
+### 2026-11-14: Nov 13's ten scored
+| Run | OOF | Public | Read |
+|---|---|---|---|
+| FB13sr | 0.952291 | **0.95274** | best public; ties FB7sr (0.95273) |
+| FB12sr | 0.952262 | 0.95273 | tie |
+| FB10sr | 0.952296 | 0.95271 | tie: the LM-seed refresh is a null on public too |
+| FB14sr | 0.952185 | 0.95260 | -0.00011 vs FB10sr, **exactly the OOF drop** |
+| FB11cl | 0.952001 | 0.95234 | +0.00007 vs FB9cl |
+| B11rm | 0.951060 | 0.95089 | = B10rm |
+| B12rm | 0.951049 | 0.95095 | +0.00006 without GL4 (under resolution) |
+| GB5s2/s3/s4 | 0.95075 | 0.95040 / 0.95046 / 0.95040 | GB5 0.95048 |
+
+- **Public seed noise on a fixed model is ~0.00004** (4 reads of GB5, range 0.00008). The OOF->public residual (σ 0.0005) is therefore row-composition noise between *different* models, not fitting noise. More seed reads buy nothing.
+- **The GLM shortfall does not reach Final B:** removing the public GLMs cost on public what OOF said. Their negative-weight contrast role holds. No pruning.
+- Line refit (116 runs): slope 0.880, σ 0.000503.
+
+## Checkpoint 5 (2026-11-14): Phase 5 closed
+
+**What Phase 5 set out to do:** break the 0.95055 stack ceiling that every learner on DK1's features hit, by adding new inputs and families (the target-first LM, joint keys, GLM-boosting, public libraries for Final B).
+
+**What was done, and what it bought (OOF / public):**
+| Lever | Result | Verdict |
+|---|---|---|
+| Logit-scale GLM (TE rates as logits) | GLM 0.946887 → 0.950215 (+0.0033) | the phase's biggest single fix: a *scale* error, not a family limit |
+| GLM-boost ladder (GB1–GB6, GL3–GL7) | best single GB5 0.950776 (+0.0003 vs DK1) | Gate 1 never passed; every rung passes Gate 2 as a leg |
+| Our target-first LM (TF1, compact, 3 epochs) | 0.948293 solo; +0.00015–0.00027 to ours-only blends | real but ~0.002 weaker than the public LM; adds 0 once that is in |
+| Key views (DK5–DK9) | none pass Gate 1; together +0.00028 in the rank mean | the representation axis is spent |
+| Public same-split pool (Final B) | FB7sr 0.952283 / **0.95273**; refresh (Nov 13) null | Final B has plateaued at ~0.95273 across four builds |
+| Seed bagging | 12 seeds of GB5 = 3 seeds | closed |
+
+**The finals as of today:**
+- **Final A (ours only): B11rm** 0.951060 / 0.95089 (B10rm 0.951032 / 0.95090 is equivalent). ~0.0018 below Final B on public.
+- **Final B (public pool): FB7sr** 0.952283 / 0.95273, with FB13sr (0.95274) as the equivalent backup. ~rank 100–105.
+
+**What was learned:**
+1. **Check the scale before closing a family.** GL2's "GLM adds nothing" was a probability-vs-logit artefact worth +0.0033. Every closed family result should name the representation it was tested in.
+2. **The LM is the only lever with a measured size beyond the ceiling** (+0.001 from the public LM), and the gap between ours and theirs (~0.002 solo) is where Final A's headroom is.
+3. **Public blends with high OOF can be meta-models.** Name rules miss them; read the dataset README before importing (amanatar, Nov 13).
+4. **Public resolution is ~0.0008 between different models and ~0.00004 between seeds.** Slots spent on sub-resolution blend variants are information-free; tonight's slots are better spent on probes with OOF-level effects.
+5. **Unused resources are the real loss:** 4 slots unused Nov 12, ~13 GPU-h planned to go unused this week, and blends throttled by laptop RAM while the VM sits at 11 GB free.
+
+**Phase 6 (approved Nov 14), Nov 14–20, three tracks:**
+1. **GPU (Kaggle T4, ~25 of 30 h):** Z2f0 (TabPFN on TE'd keys) and TF2a/TF2b (LM fold-0 arms) launched together today, not sequentially. Winners complete folds 1–4.
+2. **Features (Kaggle CPU, ~5 kernels at a time):** the open glm-boost item, **GPT-2 BPE token keys** (the generator writes values token by token; our digit keys are a hand-made proxy), plus an LM-vs-GB5 disagreement analysis to find the representation the LM uses that we lack. Each finding becomes a strict-twin probe of GB5/DK1.
+3. **Blends move to oci-free** (11 GB RAM): `experiments/preds` synced; stacks built there in tmux.
+- **CP6, Nov 20:** week-4 GPU choice, Final A shape.
