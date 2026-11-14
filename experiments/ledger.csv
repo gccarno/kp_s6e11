@@ -206,3 +206,8 @@ P_goodpjw200_gpt2_s2026,5,public,,member,INFO,Public member gpt2_s2026 from good
 GB5bag,5,seed,GB5,leg,INFO,"Rank mean of GB5 + s2-s4 (12 seeds): OOF 0.950776, identical to GB5 (already a 3-seed bag). NOSUBMIT; leg of B11rm."
 TF2a,6,llm,TF1f0,probe,RUNNING,"TF1f0 + pos_oversample 3 (3 epochs, save_weights), fold 0. PREDICT >= 0.9480 (TF1f0 0.947032)."
 TF2b,6,llm,TF1f0,probe,RUNNING,"TF1f0 at 6 epochs (save_weights), fold 0. PREDICT 0.9478-0.9485."
+F1,6,capacity,GB5,probe,RUNNING,"GB5 + num_leaves 7 (capacity on top of the GLM init). PREDICT +0.0000-0.0004."
+F2,6,capacity,GB5,probe,RUNNING,"GB5 + num_leaves 15. PREDICT -0.0003-+0.0004."
+F3,6,interactions,GB5,probe,RUNNING,"GB5 + pair TE age x hours, age x amount, hours x amount (from the LM-gap analysis). PREDICT +0.0001-0.0005."
+F4,6,interactions,GB5,probe,RUNNING,"GB5 + 6 numeric pair TEs. PREDICT +0.0001-0.0006."
+GL8,6,glm-boost,GL6,probe,RUNNING,"GL6 + F3's 3 numeric pairs. PREDICT +0.0001-0.0005."

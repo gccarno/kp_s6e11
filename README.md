@@ -905,3 +905,23 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
 2. **Features (Kaggle CPU, ~5 kernels at a time):** the open glm-boost item, **GPT-2 BPE token keys** (the generator writes values token by token; our digit keys are a hand-made proxy), plus an LM-vs-GB5 disagreement analysis to find the representation the LM uses that we lack. Each finding becomes a strict-twin probe of GB5/DK1.
 3. **Blends move to oci-free** (11 GB RAM): `experiments/preds` synced; stacks built there in tmux.
 - **CP6, Nov 20:** week-4 GPU choice, Final A shape.
+
+### 2026-11-14: Phase 6 starts. GPU arms launched together; LM-gap analysis; feature wave 1 pre-registered
+- **GPU (T4), launched together:** Z2f0 (3.3 h), TF2a (3.4 h), TF2b (4.9 h), as pre-registered (README 2026-11-11 and 2026-11-11 (b)). Total ~11.6 h of this week's 30; the fold 1–4 completions of the winners take the rest.
+- **LM-gap analysis (laptop, analysis only; `megayak` LM vs GB5 OOF):**
+  - Rank 50/50 of GB5 and the public LM: **0.951624** (+0.00085 over GB5, above every ours-only blend).
+  - The LM's per-row advantage was modelled from row features with a held-out split. **On frauds it is barely predictable (corr 0.18):** mostly a different error pattern. **On GB5's top-5% non-frauds (its false positives) it is structured (corr 0.42)**, driven by customer_age, hours_since_last_txn, amount_usd, velocity_score and merchant_risk_score.
+  - String-form features (length, decimals, trailing ".0", value counts) do not appear among the drivers. **GPT-2 token keys are deprioritised** (public estimate +0.0001; train.csv is pandas-written, so the generator's exact strings are gone anyway).
+  - **Reading:** the LM demotes GB5's false positives using interactions among numeric magnitudes. GB5 is a GLM plus 3-leaf trees, nearly additive by design. The capacity axis was closed *before* GLM-boosting: plain lgb lost past 3–4 leaves because trees had to re-learn the additive part, which the GLM init now carries.
+- **Wave 1 (Kaggle CPU; strict twins, one key each). Gate 1: +0.0007 over the twin. Gate 2: vs the B11rm legs, ADD > 2 sd and SWAP > 0.**
+
+| Run | Twin | Change | PREDICT |
+|---|---|---|---|
+| F1 | GB5 | `lgb_params.num_leaves` 3 → 7 | +0.0000–0.0004 |
+| F2 | GB5 | `num_leaves` 15 | -0.0003–+0.0004 (more variance) |
+| F3 | GB5 | `te_pair_cols`: age × hours, age × amount, hours × amount | +0.0001–0.0005 |
+| F4 | GB5 | `te_pair_cols`: F3 + age × velocity, age × risk, velocity × risk | +0.0001–0.0006 |
+| GL8 | GL6 | `te_pair_cols`: GL6's 3 + F3's 3 | +0.0001–0.0005 (the GLM can only get interactions through keys) |
+
+  - **MECHANISM (all):** give the near-additive model the numeric interactions that the LM uses to demote false positives.
+  - **Null result means:** the LM's structure is not pairwise-binnable, and the remaining lever is the LM itself (TF2).
