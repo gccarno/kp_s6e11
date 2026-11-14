@@ -925,3 +925,23 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
 
   - **MECHANISM (all):** give the near-additive model the numeric interactions that the LM uses to demote false positives.
   - **Null result means:** the LM's structure is not pairwise-binnable, and the remaining lever is the LM itself (TF2).
+
+### 2026-11-14 (b): wave 1 collected, all fail; tonight's 10 banked; blends now on oci-free
+- **GPU:** Z2f0 and TF2a running. **TF2b's push was rejected: Kaggle allows two concurrent GPU sessions.** It relaunches when Z2f0 finishes.
+- **Wave 1 (Gate 2 vs B11rm legs):**
+
+| Run | OOF | vs twin | Gate 2 ADD |
+|---|---|---|---|
+| NL7 (7 leaves) | 0.950620 | -0.000156 | +0.000010 fail |
+| NL15 (15 leaves) | 0.950544 | -0.000232 | +0.000005 fail |
+| PR3 (3 numeric pairs) | 0.950702 | -0.000074 | +0.000013 fail |
+| F4 (6 numeric pairs) | 0.950652 | -0.000124 | +0.000014 fail |
+| GL8 (GL6 + 3 pairs) | 0.950590 | +0.000019 | +0.000026 (= GL6) null |
+
+  - **Capacity is closed again,** monotone 3 > 7 > 15 leaves even with the GLM init.
+  - **Interactions are closed for binned pairs.** The LM-gap analysis located *where* the LM wins (GB5's false positives, driven by age, hours, amount, velocity and risk), but binned pairwise rates don't carry it. What remains is the LM itself (TF2) and Final B.
+  - (F1–F3 were already taken; those runs are NL7, NL15 and PR3.)
+- **Blends on oci-free:** 91 preds dirs (2.6 GB) synced, including the public `p…` members that `sync_runs.py` deliberately skips. B11rm reproduces exactly on the VM.
+  - **B11cl 0.951096** (best ours-only, +0.000036); B11st 0.950918; B14cl 0.951102 (= B11cl).
+  - **FB16rm 0.951547** (B11cl + 2 public LMs: a 3-leg Final B alternative); FB15rm 0.952298 (FB7sr + FB13sr 50/50).
+- **Tonight (banked, dry run 10/0):** FB16rm · FB15rm · B11cl · B14cl · B11st · PR3 · F4 · GL8 · NL7 · NL15.
