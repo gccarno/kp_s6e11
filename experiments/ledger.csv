@@ -186,7 +186,7 @@ B8st,5,blend,,blend,SCORED,"B7rm legs + TF1, stack: OOF 0.950864, public 0.95083
 B10rm,5,blend,,blend,SCORED,"B7rm legs + TF1 + GL4 + GB6, rank mean: OOF 0.951032, public 0.95090 (same as B8rm; the two GLM legs add +0.00012 OOF, 0 public)."
 FB4sr,5,public,,blend,SCORED,"FB1st legs + TF1, rank-logit stack: OOF 0.951477, public 0.95185 (on the line)."
 FB5rm,5,public,,blend,SCORED,"DK1 + public LM + TF1, rank mean: OOF 0.951224, public 0.95118."
-Z2f0,6,tfm,Z1,probe,RUNNING,"TabPFN-3.5 on raw + 24 TE'd digit-key columns, fold 0 (twin of Z1 fold 0 = 0.946105). PREDICT 0.9480-0.9500; gate >= 0.9475 to run folds 1-4. Launch Nov 14 (T4, projected 3.3 h)."
+Z2f0,6,tfm,Z1,probe,FAIL,"TabPFN-3.5 + 24 TE'd digit-key columns, fold 0: 0.946556 (+0.00045 vs Z1 fold 0; PREDICT 0.9480-0.9500 missed; gate 0.9475 fails). Z2 stops; folds 1-4 not run."
 FB10sr,5,public,FB7sr,blend,BANKED,"FB7sr 62 + 2 LM seeds (gpt2_s2026, lm7): OOF 0.952296 (+0.000013 vs FB7sr; null, misses PREDICT 0.95245). New GPT-2 seed takes weight from masaya (rho 0.989). Gate fails: FB7sr stays Final B."
 FB12sr,5,public,FB7sr,blend,BANKED,"FB10sr + 4 diverse members >= 0.946 (golem i/h/a, daoviet): OOF 0.952262 (-0.000034 vs FB10sr). Weak members cost a little."
 FB11cl,5,public,FB9cl,blend,BANKED,Nested climb on FB10sr 64: OOF 0.952001 (null vs FB9cl 0.952019).
@@ -204,17 +204,17 @@ P_dariushafs_i,5,public,,member,INFO,Public member i from dariushafshar/s6e11-go
 P_goodpjw200_lm7,5,public,,member,INFO,Public member lm7 from goodpjw2008/s6e11-compact-lm-seed7: OOF 0.949448; Final B only
 P_goodpjw200_gpt2_s2026,5,public,,member,INFO,Public member gpt2_s2026 from goodpjw2008/s6e11-target-first-gpt2-seed-2026: OOF 0.950140; Final B only
 GB5bag,5,seed,GB5,leg,INFO,"Rank mean of GB5 + s2-s4 (12 seeds): OOF 0.950776, identical to GB5 (already a 3-seed bag). NOSUBMIT; leg of B11rm."
-TF2a,6,llm,TF1f0,probe,RUNNING,"TF1f0 + pos_oversample 3 (3 epochs, save_weights), fold 0. PREDICT >= 0.9480 (TF1f0 0.947032)."
+TF2a,6,llm,TF1f0,probe,PASS,"TF1f0 + pos_oversample 3, fold 0: 0.949226 (+0.0022 vs TF1f0; PREDICT >= 0.9480; public LM fold 0 0.94851). With GB5 on fold 0: 0.950512 vs 0.949480 with TF1. Folds 1-4 launched (rule deviation, user-approved)."
 TF2b,6,llm,TF1f0,probe,QUEUED,"TF1f0 at 6 epochs (save_weights), fold 0. PREDICT 0.9478-0.9485."
-NL7,6,capacity,GB5,probe,FAIL,"GB5 + num_leaves 7: OOF 0.950620 (-0.000156 vs GB5). Gate 2 ADD +0.000010 (1.1 sd) fail. Capacity hurts even with the GLM init."
-NL15,6,capacity,GB5,probe,FAIL,"GB5 + num_leaves 15: OOF 0.950544 (-0.000232). Gate 2 fail. Monotone: 3 > 7 > 15 leaves on top of the GLM. Capacity closed again."
-PR3,6,interactions,GB5,probe,FAIL,"GB5 + 3 numeric pair TEs: OOF 0.950702 (-0.000074 vs GB5). Gate 2 ADD +0.000013 fail."
-F4,6,interactions,GB5,probe,FAIL,"GB5 + 6 numeric pair TEs: OOF 0.950652 (-0.000124 vs GB5). Gate 2 ADD +0.000014 (1.6 sd) fail."
-GL8,6,glm-boost,GL6,probe,NULL,"GL6 + 3 numeric pairs: OOF 0.950590 (+0.000019 vs GL6; null vs PREDICT +0.0001). Gate 2 ADD +0.000026 = GL6 level. Binned numeric pairs do not give the GLM the LM's structure."
-B11st,6,blend,B11rm,blend,BANKED,"Nested logit stack over B11rm legs (built on oci-free): OOF 0.950918 (-0.00014 vs B11rm). Stacking still loses to the rank mean on our legs."
+NL7,6,capacity,GB5,probe,FAIL,GB5 + num_leaves 7: OOF 0.950620 (-0.000156 vs GB5). Gate 2 ADD +0.000010 (1.1 sd) fail. Capacity hurts even with the GLM init.
+NL15,6,capacity,GB5,probe,FAIL,GB5 + num_leaves 15: OOF 0.950544 (-0.000232). Gate 2 fail. Monotone: 3 > 7 > 15 leaves on top of the GLM. Capacity closed again.
+PR3,6,interactions,GB5,probe,FAIL,GB5 + 3 numeric pair TEs: OOF 0.950702 (-0.000074 vs GB5). Gate 2 ADD +0.000013 fail.
+F4,6,interactions,GB5,probe,FAIL,GB5 + 6 numeric pair TEs: OOF 0.950652 (-0.000124 vs GB5). Gate 2 ADD +0.000014 (1.6 sd) fail.
+GL8,6,glm-boost,GL6,probe,NULL,GL6 + 3 numeric pairs: OOF 0.950590 (+0.000019 vs GL6; null vs PREDICT +0.0001). Gate 2 ADD +0.000026 = GL6 level. Binned numeric pairs do not give the GLM the LM's structure.
+B11st,6,blend,B11rm,blend,BANKED,Nested logit stack over B11rm legs (built on oci-free): OOF 0.950918 (-0.00014 vs B11rm). Stacking still loses to the rank mean on our legs.
 B11cl,6,blend,B11rm,blend,BANKED,"Nested climb over B11rm legs (oci-free): OOF 0.951096 (+0.000036; best ours-only, marginal). 6 legs picked."
-B14cl,6,blend,B11cl,blend,BANKED,"Nested climb over B11rm legs + wave-1 legs (oci-free): OOF 0.951102 (= B11cl). Failed legs add nothing to a climb either."
-FB16rm,6,public,,blend,BANKED,"Simple Final B: rank mean of B11cl + megayak LM + masaya GPT-2 (oci-free): OOF 0.951547. 3-leg alternative to the big stacks."
+B14cl,6,blend,B11cl,blend,BANKED,Nested climb over B11rm legs + wave-1 legs (oci-free): OOF 0.951102 (= B11cl). Failed legs add nothing to a climb either.
+FB16rm,6,public,,blend,BANKED,Simple Final B: rank mean of B11cl + megayak LM + masaya GPT-2 (oci-free): OOF 0.951547. 3-leg alternative to the big stacks.
 FB15rm,6,public,,blend,BANKED,"50/50 rank mean of FB7sr + FB13sr (oci-free): OOF 0.952298 (best Final B OOF, by 0.000002)."
 TF2af1,6,llm,TF2a,leg,RUNNING,"TF2a cfg, fold 1 (part of TF2)."
 TF2af2,6,llm,TF2a,leg,RUNNING,"TF2a cfg, fold 2 (part of TF2)."
