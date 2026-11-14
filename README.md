@@ -945,3 +945,27 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
   - **B11cl 0.951096** (best ours-only, +0.000036); B11st 0.950918; B14cl 0.951102 (= B11cl).
   - **FB16rm 0.951547** (B11cl + 2 public LMs: a 3-leg Final B alternative); FB15rm 0.952298 (FB7sr + FB13sr 50/50).
 - **Tonight (banked, dry run 10/0):** FB16rm · FB15rm · B11cl · B14cl · B11st · PR3 · F4 · GL8 · NL7 · NL15.
+
+### 2026-11-14 (c): TF2a passes (+0.0022), Z2f0 fails; TF2 folds 1–4 launched; ten TF2 runs pre-registered
+- **TF2a fold 0 = 0.949226** (TF1f0 + `pos_oversample` 3). Twin 0.947032, so **+0.0022** against a +0.0005 bar and a PREDICT of ≥ 0.9480. The public LM's fold 0 is 0.94851. Runtime 3.23 T4-h.
+- **Z2f0 fold 0 = 0.946556** (TabPFN + 24 TE'd digit keys). Twin 0.946105 (+0.00045), gate 0.9475: **FAIL**. Z2 stops; `tfm` stays at Z1.
+- **Rule deviation (user-approved Nov 14):** the rule was "TF2a wins if within 0.0003 of TF2b; the winner runs folds 1–4". TF2b never launched (two-session GPU limit). TF2a's folds 1–4 run now without waiting; TF2b fold 0 runs afterwards as a probe for a possible TF3 (oversample + 6 epochs).
+- **Folds:** TF2af1…TF2af4 = TF2a's cfg with `only_folds: [k]`, two T4 kernels at a time (~3.2 h each), merged with `merge_folds.py` into **TF2**. Sanity bar per fold: above TF1's same fold (0.949558, 0.953529, 0.947915, 0.943842).
+- **MECHANISM:** fraud is 1.67% of rows, so in 3 epochs the LM sees each fraud row's token pattern only 3 times; oversampling 3× gives the positive class 9 passes at +3% compute.
+- **Ten runs, pre-registered (built once TF2 merges, ~19:30Z):**
+
+| # | Tag | What | Twin / one change | PREDICT (OOF) |
+|---|---|---|---|---|
+| 1 | TF2 | merged 5-fold LM, solo | TF1: `pos_oversample` 3 | 0.9500–0.9508 |
+| 2 | B15rm | B11rm legs, TF1 replaced by TF2 | B11rm: swap | 0.9513–0.9517 |
+| 3 | B17rm | B11rm legs + TF2 (TF1 kept) | B11rm: add | ≈ B15rm |
+| 4 | B15cl | nested climb over B15rm legs | B11cl: TF1 → TF2 | 0.9514–0.9519 |
+| 5 | B15sr | nested rank→logit stack (C 0.01), same legs | B15cl: shape | within 0.0001 of B15cl |
+| 6 | B16rm | GB5bag + TF2, 50/50 rank mean | the 0.951624 analysis with our LM | 0.9512–0.9516 |
+| 7 | B18cl | climb over B15rm legs + wave-1 legs | B14cl: TF1 → TF2 | ≈ B15cl |
+| 8 | FB17sr | FB13sr members + TF2 | FB13sr: + TF2 | +0.0000–0.0002 over 0.952291 |
+| 9 | FB18rm | B15cl + megayak LM + masaya GPT-2 | FB16rm: B11cl → B15cl | 0.9517–0.9521 |
+| 10 | FB19sr | FB13sr, public LM members replaced by TF2 | FB13sr: LM source | below FB13sr; the gap = what the public LMs still add |
+
+  - **GATE (TF2):** Gate 2 vs the B11rm legs, ADD > 2 paired sd and SWAP > 0.
+  - **Tonight if TF2 merges by 21:00Z:** FB17sr · B15cl · TF2 · B16rm · B15rm · FB18rm · FB16rm · FB15rm · B11cl · B17rm; the other ten roll to Nov 15. **Fallback:** tonight's queue stays as banked and all ten new runs go on Nov 15.

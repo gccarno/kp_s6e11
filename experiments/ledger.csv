@@ -216,3 +216,17 @@ B11cl,6,blend,B11rm,blend,BANKED,"Nested climb over B11rm legs (oci-free): OOF 0
 B14cl,6,blend,B11cl,blend,BANKED,"Nested climb over B11rm legs + wave-1 legs (oci-free): OOF 0.951102 (= B11cl). Failed legs add nothing to a climb either."
 FB16rm,6,public,,blend,BANKED,"Simple Final B: rank mean of B11cl + megayak LM + masaya GPT-2 (oci-free): OOF 0.951547. 3-leg alternative to the big stacks."
 FB15rm,6,public,,blend,BANKED,"50/50 rank mean of FB7sr + FB13sr (oci-free): OOF 0.952298 (best Final B OOF, by 0.000002)."
+TF2af1,6,llm,TF2a,leg,RUNNING,"TF2a cfg, fold 1 (part of TF2)."
+TF2af2,6,llm,TF2a,leg,RUNNING,"TF2a cfg, fold 2 (part of TF2)."
+TF2af3,6,llm,TF2a,leg,RUNNING,"TF2a cfg, fold 3 (part of TF2)."
+TF2af4,6,llm,TF2a,leg,RUNNING,"TF2a cfg, fold 4 (part of TF2)."
+TF2,6,llm,TF1,leg,QUEUED,Merged 5-fold LM with pos_oversample 3. PREDICT OOF 0.9500-0.9508 (TF1 0.948293).
+B15rm,6,blend,B11rm,blend,QUEUED,B11rm legs with TF1 replaced by TF2. PREDICT 0.9513-0.9517.
+B17rm,6,blend,B11rm,blend,QUEUED,B11rm legs + TF2 (TF1 kept). PREDICT about B15rm.
+B15cl,6,blend,B11cl,blend,QUEUED,Nested climb over B15rm legs. PREDICT 0.9514-0.9519.
+B15sr,6,blend,B15cl,blend,QUEUED,Nested rank-logit stack (C 0.01) over B15rm legs. PREDICT within 0.0001 of B15cl.
+B16rm,6,blend,,blend,QUEUED,GB5bag + TF2 50/50 rank mean. PREDICT 0.9512-0.9516 (public LM version 0.951624).
+B18cl,6,blend,B14cl,blend,QUEUED,Climb over B15rm legs + wave-1 legs. PREDICT about B15cl.
+FB17sr,6,public,FB13sr,blend,QUEUED,FB13sr members + TF2. PREDICT +0.0000-0.0002 over 0.952291.
+FB18rm,6,public,FB16rm,blend,QUEUED,B15cl + megayak LM + masaya GPT-2 rank mean. PREDICT 0.9517-0.9521.
+FB19sr,6,public,FB13sr,blend,QUEUED,FB13sr with the public LM members replaced by TF2. PREDICT below FB13sr.
