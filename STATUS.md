@@ -1,31 +1,31 @@
 # STATUS — S6E11 (credit-card fraud, ROC AUC)
 
-**Updated 2026-11-14 · Phase 6 (CP6 on Nov 20) · deadline 2026-11-30 23:59 UTC (16 days)**
+**Updated 2026-11-15 · Phase 6 (CP6 on Nov 20) · deadline 2026-11-30 23:59 UTC (15 days)**
 
 | | |
 |---|---|
-| Best public | **FB13sr 0.95274** ≈ FB7sr 0.95273 (Final B; ~rank 100). Ours only: B7st 0.95092 |
-| Leaderboard | top 0.95328 · rank 100 0.95275 |
-| Base | **DK1** (OOF 0.950482) |
-| Best OOF, ours only (Final A) | **B11cl** 0.951096 (B11rm 0.951060) |
-| Best OOF, Final B | FB15rm 0.952298 ≈ FB13sr 0.952291 ≈ FB7sr 0.952283 (plateau) |
-| Best single model | **GB5** 0.950776 |
-| GPU (week Nov 14–20) | running: Z2f0 (3.3 h), TF2a (3.4 h). TF2b (4.9 h) next: Kaggle allows two GPU sessions at a time |
+| Best public | **FB17sr 0.95280** (Final B), now ~rank 350. Ours only: **B15cl 0.95157** (+0.00065 over B11rm) |
+| Leaderboard | top 0.95862 · rank 100 **0.95388** (was 0.95275 yesterday) |
+| Best OOF, ours only (Final A) | **B15cl** 0.951608 (GB5bag + TF2 + DK6) |
+| Best OOF, Final B | FB17sr 0.952311 |
+| Best single model | GB5 0.950776; our LM **TF2** 0.950255 (public 0.95072) |
+| GPU (week Nov 14–20) | ~22.4 h used. TF3f0 running (~4.9 h) |
 
-## What's new (Nov 14)
-- **CP5 written; Phase 6 open** (README "Checkpoint 5").
-- **LM-gap analysis:** a 50/50 rank of GB5 + the public LM gives 0.951624, above every ours-only blend. The LM wins on GB5's *false positives*, driven by age, hours, amount, velocity and risk score. String/token features are not involved.
-- **Feature wave 1 all fail:** more leaves (7, 15) and binned numeric-pair rates (3, 6 pairs; also on the GLM) are flat or worse. Capacity and interactions are closed. The LM itself (TF2) is what remains.
-- **Blends now run on oci-free** (11 GB RAM; preds synced).
+## What's new (Nov 15)
+- **TF2 worked.** Oversampling frauds 3× lifted our LM by +0.0020 OOF (every fold up). Final A gained +0.0007 on public, the biggest ours-only step since Phase 4. The public LMs no longer add anything to it.
+- **6 epochs (TF2b) helps too, but less:** +0.0013 on fold 0 vs +0.0022 for oversampling. TF3f0 tests both together.
+- **Why the board jumped:** public notebooks re-blend amanatar's "Q17" file (public 0.95370). A public replay puts its out-of-fold AUC at ~0.9520, *below* our FB17sr, so it looks tuned to the public 20% of test. Not chased; it goes to CP6 as a finals question.
+- **The VM ran yesterday's whole chain unattended.**
 
-## Tonight (Nov 14 23:15Z), banked — 10/10, dry run clean
-FB16rm · FB15rm · B11cl · B14cl · B11st · PR3 · F4 · GL8 · NL7 · NL15.
+## Tonight (Nov 15 23:15Z): building on oci-free
+New axis **lm-init**: boost from TF2's out-of-fold logit, so the trees learn where the LM is wrong.
+Order: FB21sr · FB20sr · B19cl · LGI1 · B20rm · FB19sr · LGI3 · GLI1 · LGI2 · B15sr.
+If a fit is late, banked runs fill its slot (B18cl, then the wave-1 runs), so no slot goes unused.
 
 ## Next
-1. Relaunch TF2b when Z2f0 finishes. Z2f0's gate is fold 0 ≥ 0.9475. The TF2 rule: TF2a wins if within 0.0003 of TF2b, and the winner runs folds 1–4.
-2. Bank Nov 15's slate earlier in the day. Draft feature wave 2 (ideas, not pre-registered): out-of-fold LM-style row likelihoods from cheap generative models (naive Bayes per column, given the label).
-3. CP6 (Nov 20): week-4 GPU choice, Final A shape.
+1. Tomorrow: pull, score, ritual. TF3f0 verdict (gate +0.0004 over TF2a gives folds 1–4 on next week's GPU).
+2. CP6 (Nov 20): finals shape (A = B15cl family; B = FB17sr family), and the Q17 question.
 
 ## Open items
-- gpt2_s2026's public test file comes from the fold-0 model only. Re-fetch if it's updated.
 - Dashboard: https://claude.ai/artifact/AK3ntv2PnY1a4YkYEEWMfV
+- Check the VM: `ssh oci-free tail -20 /data/kp_s6e11/logs/nov15_chain.log`
