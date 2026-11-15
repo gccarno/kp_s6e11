@@ -239,3 +239,4 @@ B19cl,6,blend,B15cl,blend,QUEUED,Nested climb: B15rm legs + LGI1-3 + GLI1. PREDI
 B20rm,6,blend,B15cl,blend,QUEUED,Rank mean GB5bag + TF2 + DK6 + LGI1. PREDICT about B19cl.
 FB20sr,6,public,FB17sr,blend,QUEUED,FB17sr recipe on the refreshed public pool. PREDICT +0.0000-0.0002.
 FB21sr,6,public,FB20sr,blend,QUEUED,FB20sr + LGI1-3 + GLI1. PREDICT +0.0000-0.0002.
+P_goodpjw200_gpt2_s2026_5f,5,public,,member,INFO,Public member gpt2_s2026_5f from goodpjw2008/s6e11-target-first-gpt2-seed-2026: OOF 0.950140; Final B only

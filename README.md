@@ -1012,3 +1012,6 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
   - **GATE (lm-init):** Gate 1 solo +0.0007 over its twin; Gate 2 vs B15cl's legs (GB5bag TF2 DK6): ADD > 2 sd and SWAP > 0.
   - **Fallback:** if the lm-init runs aren't done by 22:00Z, tonight sends FB20sr, FB19sr, B15sr, B18cl and the wave-1 calibration runs (all banked).
 - **GPU (week Nov 14–20, ~22.4 h used): TF3f0** = TF2a + `epochs` 6 (fold 0, ~4.9 h). Do the two TF2 levers stack? PREDICT 0.9496–0.9502 (TF2a 0.949226). If ≥ +0.0004 over TF2a, TF3 folds 1–4 take next week's quota.
+- **Amendment (before any build, 12:40Z): the pool refresh found no new members.** Re-auditing alexchilton's re-upload and goodpjw2008's GPT-2 seed gave 176 kept of 228 with identical OOF hashes. What did change: the GPT-2 seed now ships a **5-fold test file** (our member used the fold-0 model's test file, the open item since Nov 13). It is imported as `P_goodpjw200_gpt2_s2026_5f` (pe2cbcc2).
+  - **FB20sr** is therefore FB17sr with that member's test file swapped: OOF identical by construction, public is the only read. PREDICT public +0.00000 to +0.00005.
+  - lm-init fits run on oci-free (`scripts/vm_nov15_chain.sh`, started 12:28Z); TF3f0 launched from the VM at ~12:25Z.
