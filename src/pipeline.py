@@ -34,7 +34,7 @@ from dataset import (ON_KAGGLE, RAW_CAT, RAW_NUM, dataset_features,  # noqa: E40
 from encoders import (_pseudo_label_test, apply_key_target_encoding,  # noqa: E402
                       apply_shape_target_encoding, apply_target_encoding,
                       apply_window_target_encoding)
-from learners import fit_predict  # noqa: E402
+from learners import INIT_COL, fit_predict  # noqa: E402
 
 warnings.filterwarnings("ignore")
 
@@ -163,6 +163,11 @@ DEFAULTS = {
     # lgb only: start boosting from a GLM's logit (fit on the training fold, same design as
     # learner "glm"), so the trees fit only what the additive model misses (megayak v5).
     "lgb_init_glm": False,
+    # Another archived run's out-of-fold proba (test: its test proba) enters as the logit
+    # column INIT_COL, matched by id (README 2026-11-15, axis lm-init). lgb starts boosting
+    # from it (with lgb_init_glm: the GLM gets it as a feature and the trees start from that
+    # GLM); glm uses it as a feature. Value = a run_id under experiments/preds/.
+    "init_run": "",
     # glm (and the lgb_init_glm GLM): target-encoded rate columns enter as logit(rate), the
     # scale on which per-field evidence adds up (megayak's GLM: logit of every encoding).
     "glm_logit_te": False,
@@ -488,7 +493,27 @@ def load_frame(cfg):
                 og_f[feats].reset_index(drop=True), og_y)
 
     train_f, test_f, feats_num, feats_cat = base_features(train, test, cfg)
+    if cfg["init_run"]:
+        add_init_run(train_f, test_f, feats_num, cfg["init_run"])
     return train_f, test_f, sample, y, feats_num + feats_cat, feats_cat, None, None
+
+
+def add_init_run(train_f, test_f, feats_num, run_id):
+    """Attach run_id's out-of-fold (train) and test proba as logit column INIT_COL, by id.
+    Each validation row's value comes from a model that never saw that row, so using it as a
+    starting score is the same nesting as a stack over the run's OOF."""
+    d = REPO_ROOT / "experiments" / "preds" / run_id
+    oof_f, te_f = sorted(d.glob("oof_proba_*.csv")), sorted(d.glob("test_proba_*.csv"))
+    if len(oof_f) != 1 or len(te_f) != 1:
+        raise SystemExit(f"init_run {run_id}: need one oof_proba_*.csv and one test_proba_*.csv in {d}")
+    for frame, f in ((train_f, oof_f[0]), (test_f, te_f[0])):
+        p = frame[[ID]].merge(pd.read_csv(f, usecols=[ID, "proba"]), on=ID, how="left")["proba"]
+        if p.isna().any():
+            raise SystemExit(f"init_run {run_id}: {int(p.isna().sum())} rows of {f.name} missing")
+        p = p.to_numpy().clip(1e-6, 1 - 1e-6)
+        frame[INIT_COL] = np.log(p / (1 - p))
+    feats_num.append(INIT_COL)
+    print(f"init_run {run_id}: {INIT_COL} attached (train + test)")
 
 
 def build_fold(cfg, frame, f, i, j):

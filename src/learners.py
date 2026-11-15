@@ -14,6 +14,7 @@ import pandas as pd
 
 
 GLM_RATE_PREFIXES = ("te_", "tep_", "teb_")   # per-value / pair / bin target encodings
+INIT_COL = "init_logit"                         # cfg init_run: another run's OOF logit
 
 
 def _glm_fit(cfg, Xtr, ytr, Xva, Xte, feats_cat):
@@ -51,6 +52,9 @@ def _glm_logits(cfg, Xtr, ytr, Xva, Xte, feats_cat):
 def fit_predict(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
     name = cfg["learner"]
     esr = cfg["early_stopping_rounds"]
+    has_init = INIT_COL in Xtr.columns
+    if has_init and name not in ("lgb", "glm"):
+        raise SystemExit(f"init_run is wired for lgb and glm only, not {name}")
 
     if name == "lgb":
         import lightgbm as lgb
@@ -64,9 +68,17 @@ def fit_predict(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
                                monotone_constraints=mono, interaction_constraints=inter, **p)
         # eval_set=, not eval_X=/eval_y=: the latter only exists in LightGBM 4.7+ and broke
         # on Kaggle's pinned image in S6E9 (X3).
-        if cfg["lgb_init_glm"]:
-            # Trees start from the fold GLM's logit and fit only the residual structure.
-            g_tr, g_va, g_te = _glm_logits(cfg, Xtr, ytr, Xva, Xte, feats_cat)
+        if cfg["lgb_init_glm"] or has_init:
+            if cfg["lgb_init_glm"]:
+                # Trees start from the fold GLM's logit and fit only the residual structure.
+                # With init_run the GLM also sees INIT_COL as a feature (a linear stack).
+                g_tr, g_va, g_te = _glm_logits(cfg, Xtr, ytr, Xva, Xte, feats_cat)
+            else:
+                # Trees start from the other run's OOF logit (init_run).
+                g_tr, g_va, g_te = (X[INIT_COL].to_numpy() for X in (Xtr, Xva, Xte))
+            if has_init:
+                # Copies, not in-place: seed_bag calls fit_predict again on the same frames.
+                Xtr, Xva, Xte = (X.drop(columns=[INIT_COL]) for X in (Xtr, Xva, Xte))
             m.fit(Xtr, ytr, init_score=g_tr, eval_set=[(Xva, yva)], eval_init_score=[g_va],
                   eval_metric="auc", callbacks=[lgb.early_stopping(esr, verbose=False)])
             sig = lambda z: 1.0 / (1.0 + np.exp(-z))
