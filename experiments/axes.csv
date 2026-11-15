@@ -19,3 +19,4 @@ llm,open,L1 LT1 TF1 TF2a,"Target-first GPT-2 is the main lever. Oversampling fra
 blend,open,B7rm B7st FB1st,Ours-only: rank mean of 6 key views + TabPFN 0.950766 / public 0.95088 (B7rm). Stacking adds ~nothing over a rank mean on our own legs. Gate 2 pool re-based on B7rm's legs Nov 10.
 public,open,FB1st FB7sr,"62 public same-split members >= 0.949 OOF imported (of the 164 that passed the audit). Nested rank->logit stack 0.95228 OOF vs FB1st 0.951471. megayak LM's test file is a rank, not a probability: public stacks use rank->logit inputs. Our legs add nothing on top."
 interactions,closed,PR3 F4 GL8,"Binned numeric pair TEs (3 or 6 pairs, 20 bins) hurt GB5 (-0.00007 to -0.00012) and add nothing to the GLM (+0.00002). The LM's false-positive structure is not pairwise-binnable."
+lm-init,open,,"Boost (or GLM) from TF2's out-of-fold logit so the model fits only what the LM misses. Opened Nov 15: LGI1-3, GLI1."

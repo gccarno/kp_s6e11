@@ -969,3 +969,46 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
 
   - **GATE (TF2):** Gate 2 vs the B11rm legs, ADD > 2 paired sd and SWAP > 0.
   - **Tonight if TF2 merges by 21:00Z:** FB17sr · B15cl · TF2 · B16rm · B15rm · FB18rm · FB16rm · FB15rm · B11cl · B17rm; the other ten roll to Nov 15. **Fallback:** tonight's queue stays as banked and all ten new runs go on Nov 15.
+
+### 2026-11-15: TF2 merged and scored (Final A +0.0007 public); the board jumped on a public-tuned file; Nov 15 slate pre-registered
+- **The chain ran unattended on oci-free** (`scripts/vm_tf2_chain.sh`). Every fold beat TF1's same fold. The queue was re-ordered at 22:40Z, and the 23:15Z cron sent 10 with 0 unfilled.
+- **TF2 (our LM, frauds oversampled 3×): OOF 0.950255, public 0.95072.** That is +0.00196 OOF over TF1, inside its PREDICT. Gate 2 vs the B11rm legs: ADD +0.000214 (10.7 sd), SWAP +0.000241.
+  - Public reads +0.00047 *above* its OOF (TF1 sat on the line). One run, so this is provisional.
+- **TF2b (6 epochs, fold 0): 0.948293**, +0.00126 vs TF1f0, against +0.0022 for oversampling. Both levers are real; oversampling is the bigger one.
+
+| Run | OOF | Public | Note |
+|---|---|---|---|
+| FB17sr | 0.952311 | **0.95280** | best public (+0.00006 over FB13sr) |
+| B15cl | 0.951608 | **0.95157** | best ours-only: +0.00065 over B11rm. Picks GB5bag, TF2, DK6 |
+| B16rm | 0.951562 | 0.95150 | GB5bag + TF2 50/50 |
+| FB18rm | 0.951529 | 0.95149 | public LMs add nothing to B15cl |
+| B15rm | 0.951247 | 0.95116 | |
+| B17rm | 0.951274 | 0.95113 | TF1 redundant next to TF2 |
+| TF2 | 0.950255 | 0.95072 | |
+| FB16rm / FB15rm / B11cl | | 0.95144 / 0.95274 / 0.95085 | |
+
+- **The board moved:** rank 100 went from 0.95275 to **0.95388**, so FB17sr is ~rank 350. Top is 0.95862.
+  - **Source:** public notebooks re-blending amanatar's "Rank #1 Q17" file (public 0.95370) with goodpjw2008's and Areeb Ali's stacks.
+  - goodpjw2008's own replay of that file on out-of-fold rows gives **0.9520**. That is *below* FB17sr's OOF (0.952311), yet it sits ~+0.0017 above the OOF→public line (3σ+).
+  - **Reading:** the file is tuned to the public 20% of test, or carries something with no OOF. Under §5 a public-only effect with no OOF movement is provisional. **Not chased; it goes to CP6 as a finals question.**
+- **Nov 15 slate (pre-registered).** New axis `lm-init`: start the boosting (or the GLM) from TF2's out-of-fold logit, so trees fit only what the LM misses.
+  - **MECHANISM:** the LM-gap analysis showed the LM wins on GB5's false positives in a structured way (age, hours, amount, velocity, risk). A rank blend can only average the two models; a model boosted from the LM can learn *where* to trust it.
+  - **LEAK CHECK:** each validation row's init comes from a TF2 model that never saw it. Training rows' inits come from models that saw other folds: the same second-order effect as every nested stack here. The test init is TF2's 5-model test mean.
+  - New key `init_run` (default off): the run_id whose OOF/test proba enters as logit, matched by id. lgb uses it as `init_score`; glm uses it as a feature.
+
+| # | Tag | What | Twin / one change | PREDICT (OOF) |
+|---|---|---|---|---|
+| 1 | LGI1 | GB5 + `init_run` TF2 | GB5: init | 0.9512–0.9520 |
+| 2 | LGI2 | LGI1 + `num_leaves` 7 | LGI1: leaves | ±0.0001 of LGI1 (capacity closed at 3 without init; residual of an LM may need more) |
+| 3 | LGI3 | DK6 + `init_run` TF2 | DK6: init | 0.9510–0.9518 |
+| 4 | GLI1 | GL6 + `init_run` TF2 (as a feature) | GL6: init | 0.9510–0.9516 |
+| 5 | B19cl | nested climb: B15rm legs + LGI1–3 + GLI1 | B15cl: + lm-init legs | +0.0000–0.0004 over 0.951608 |
+| 6 | B20rm | rank mean GB5bag + TF2 + DK6 + LGI1 | B15cl's picks: + LGI1 | ≈ B19cl |
+| 7 | FB20sr | FB17sr recipe on the refreshed public pool (alexchilton 15 models, goodpjw2008 GPT-2 s2026, both re-uploaded Nov 14–15) | FB17sr: pool | +0.0000–0.0002 |
+| 8 | FB21sr | FB20sr + LGI1–3 + GLI1 | FB20sr: + lm-init legs | +0.0000–0.0002 |
+| 9 | FB19sr | (built Nov 14) FB13sr minus public LMs + TF2 | FB13sr: LM source | public ≈ 0.9527 |
+| 10 | B15sr | (built Nov 14) stack shape over B15rm legs | B15cl: shape | public ≈ B15cl |
+
+  - **GATE (lm-init):** Gate 1 solo +0.0007 over its twin; Gate 2 vs B15cl's legs (GB5bag TF2 DK6): ADD > 2 sd and SWAP > 0.
+  - **Fallback:** if the lm-init runs aren't done by 22:00Z, tonight sends FB20sr, FB19sr, B15sr, B18cl and the wave-1 calibration runs (all banked).
+- **GPU (week Nov 14–20, ~22.4 h used): TF3f0** = TF2a + `epochs` 6 (fold 0, ~4.9 h). Do the two TF2 levers stack? PREDICT 0.9496–0.9502 (TF2a 0.949226). If ≥ +0.0004 over TF2a, TF3 folds 1–4 take next week's quota.
