@@ -1015,3 +1015,41 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
 - **Amendment (before any build, 12:40Z): the pool refresh found no new members.** Re-auditing alexchilton's re-upload and goodpjw2008's GPT-2 seed gave 176 kept of 228 with identical OOF hashes. What did change: the GPT-2 seed now ships a **5-fold test file** (our member used the fold-0 model's test file, the open item since Nov 13). It is imported as `P_goodpjw200_gpt2_s2026_5f` (pe2cbcc2).
   - **FB20sr** is therefore FB17sr with that member's test file swapped: OOF identical by construction, public is the only read. PREDICT public +0.00000 to +0.00005.
   - lm-init fits run on oci-free (`scripts/vm_nov15_chain.sh`, started 12:28Z); TF3f0 launched from the VM at ~12:25Z.
+
+### 2026-11-16: Nov 15 scored; lm-init fails Gate 2; TF3f0 fails; Nov 16 slate pre-registered
+- **The VM chain ran unattended**, and the 23:15Z cron sent 10 with 0 unfilled. **Bug:** FB20sr and FB21sr never built. `fb20_legs.txt` was written on Windows with CRLF, so the last leg read as `TF2\r`. The Nov 16 chain strips CR.
+- **TF3f0 (oversample 3 + 6 epochs, fold 0): 0.946608. FAIL**: −0.0026 vs TF2a and below TF1f0 (0.947032). The two levers do *not* stack; together they overfit. Each fraud row is seen 18 times (3 copies × 6 epochs) against 6 for TF2b and 9 for TF2a. TF2 stays our LM, and the `llm` axis turns to seeds for next week's GPU.
+
+| Run | OOF | Public | Twin (OOF / public) | Gate 2 vs GB5bag TF2 DK6: ADD (sd) |
+|---|---|---|---|---|
+| LGI1 (GB5 + init) | 0.951234 | 0.95132 | GB5 0.950776 / 0.95048 | −0.000005 (0.000023) fail |
+| LGI2 (LGI1, 7 leaves) | 0.951105 | 0.95116 | LGI1 | −0.000028 fail |
+| LGI3 (DK6 + init) | 0.950842 | 0.95143 | DK6 0.950548 / 0.95069 | +0.000065 (0.000036) fail (1.8 sd) |
+| GLI1 (GL6 + init) | 0.951117 | 0.95086 | GL6 0.950571 / 0.94963 | −0.000011 fail |
+| **B19cl** | 0.951618 | **0.95176** | B15cl 0.951608 / 0.95157 | picks LGI3 ×2, LGI1, DK6, GB5bag |
+| **B15sr** | 0.951537 | **0.95172** | B15cl | |
+| B20rm | 0.951623 | 0.95157 | | |
+| B18cl | 0.951589 | 0.95157 | | |
+| FB19sr | 0.952176 | 0.95278 | FB13sr | our LM in place of the 4 public LMs: −0.00002 public vs FB17sr |
+| B14cl | 0.951102 | 0.95077 | | |
+
+- **lm-init reading.** Each lm-init model gains +0.0003–0.0006 OOF over its twin, but none adds anything to a pool that already holds TF2 and GB5. A model boosted from TF2 is mostly "GB5 and TF2 blended inside the trees". The *where to trust the LM* structure we hoped for is not there beyond what a rank mean gets. **Axis verdict: FAIL on Gate 2.** LGI3 is closest (1.8 sd); LGI4 (DK7 + init) is the last lm-init fit.
+- **Public-only, provisional:** B19cl +0.00019 and B15sr +0.00015 over B15cl, with OOF flat or down. Between blends this correlated, the paired public SD is ~0.0001–0.0002, so each is ~1 SD. Not a rule. Tonight tests both shapes over the same legs, and their average.
+- **Nov 16 slate** (`scripts/vm_nov16_chain.sh`, oci-free). Mostly finals-shape evidence for CP6 (Nov 20): no CPU axis with a new mechanism is waiting.
+
+| # | Tag | What | Twin / one change | PREDICT (OOF) |
+|---|---|---|---|---|
+| 1 | FB21sr | FB20sr + LGI1–3 + GLI1 | FB20sr: + lm-init legs | as pre-registered Nov 15 |
+| 2 | FB20sr | FB17sr with the GPT-2 seed's 5-fold test file | FB17sr: pool | public +0.00000–0.00005 |
+| 3 | FB22sr | FB19sr + lm-init legs (Final B with no public LM) | FB19sr: + lm-init | +0.0000–0.0001 over 0.952176 |
+| 4 | B21sr | nested rank-logit stack over the B19cl legs | B15sr: + lm-init legs | 0.95154–0.95165 |
+| 5 | B23rm | rank mean of B15sr and B19cl | B19cl: + B15sr | 0.95158–0.95166 |
+| 6 | B22sr | B21sr + LGI4 | B21sr: + LGI4 | ±0.0001 of B21sr |
+| 7 | B22cl | B19cl + LGI4 | B19cl: + LGI4 | ±0.0001 of B19cl |
+| 8 | B21rm | rank mean GB5bag + TF2 + DK6 + LGI3 | B20rm: LGI1 → LGI3 | ±0.0001 of B20rm |
+| 9 | LGI4 | DK7 + `init_run` TF2 | DK7: init | 0.9508–0.9512 |
+| 10 | B11st | (banked Nov 13) calibration of the stack shape | | |
+
+  - Fallbacks if a build fails: PR3, F4, GL8, NL7, NL15 (banked).
+  - **GATE:** LGI4 needs Gate 2 (ADD > 2 sd, SWAP > 0) to count as a leg; B22cl/B22sr are read as noise otherwise.
+- **GPU:** ~27.3 h used of 30 this week. Nothing fits in the rest. Next week (from Nov 21), proposed for CP6: **TF2 seed 2** (5 folds, ~16 h) to bag our LM.

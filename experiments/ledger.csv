@@ -213,7 +213,7 @@ F4,6,interactions,GB5,probe,FAIL,GB5 + 6 numeric pair TEs: OOF 0.950652 (-0.0001
 GL8,6,glm-boost,GL6,probe,NULL,GL6 + 3 numeric pairs: OOF 0.950590 (+0.000019 vs GL6; null vs PREDICT +0.0001). Gate 2 ADD +0.000026 = GL6 level. Binned numeric pairs do not give the GLM the LM's structure.
 B11st,6,blend,B11rm,blend,BANKED,Nested logit stack over B11rm legs (built on oci-free): OOF 0.950918 (-0.00014 vs B11rm). Stacking still loses to the rank mean on our legs.
 B11cl,6,blend,B11rm,blend,SCORED,"Nested climb over B11rm legs: OOF 0.951096, public 0.95085 (= B11rm)."
-B14cl,6,blend,B11cl,blend,BANKED,Nested climb over B11rm legs + wave-1 legs (oci-free): OOF 0.951102 (= B11cl). Failed legs add nothing to a climb either.
+B14cl,6,blend,B11cl,blend,SCORED,"Climb B11rm + wave-1 legs: OOF 0.951102, public 0.95077."
 FB16rm,6,public,,blend,SCORED,"Rank mean of B11cl + megayak LM + masaya GPT-2: OOF 0.951547, public 0.95144."
 FB15rm,6,public,,blend,SCORED,"50/50 FB7sr + FB13sr: OOF 0.952298, public 0.95274 (= FB13sr)."
 TF2af1,6,llm,TF2a,leg,PART,Fold 1 of TF2: 0.949823 (TF1 0.949558). Collected on oci-free.
@@ -224,19 +224,26 @@ TF2,6,llm,TF1,leg,GATE2-PASS,"Our LM with frauds oversampled 3x, 5 folds: OOF 0.
 B15rm,6,blend,B11rm,blend,SCORED,"B11rm legs, TF1 -> TF2: OOF 0.951247 (PREDICT 0.9513-0.9517 just missed), public 0.95116 (+0.00027 vs B11rm)."
 B17rm,6,blend,B11rm,blend,SCORED,"B11rm legs + TF2 (TF1 kept): OOF 0.951274, public 0.95113. TF1 adds nothing once TF2 is in."
 B15cl,6,blend,B11cl,blend,SCORED,"Nested climb, B15rm legs: OOF 0.951608 (PREDICT 0.9514-0.9519), public 0.95157: best ours-only (+0.00065 public over B11rm). Picks GB5bag, TF2, DK6 once each."
-B15sr,6,blend,B15cl,blend,BANKED,Nested rank-logit stack over B15rm legs: OOF 0.951537 (-0.00007 vs B15cl; PREDICT within 0.0001 hit). TF2 weight 0.62.
+B15sr,6,blend,B15cl,blend,SCORED,"Stack over B15rm legs: OOF 0.951537, public 0.95172 (+0.00015 over B15cl with lower OOF; provisional)."
 B16rm,6,blend,,blend,SCORED,"GB5bag + TF2 50/50: OOF 0.951562, public 0.95150 (the public-LM version of this pair was 0.951624 OOF). Our LM now nearly matches the public one in this role."
-B18cl,6,blend,B14cl,blend,BANKED,"Climb over B15rm legs + wave-1 legs: OOF 0.951589, same picks as B15cl. Wave-1 legs add nothing."
+B18cl,6,blend,B14cl,blend,SCORED,"Climb B15rm + wave-1 legs: OOF 0.951589, public 0.95157 (= B15cl, same picks)."
 FB17sr,6,public,FB13sr,blend,SCORED,"FB13sr members + TF2: OOF 0.952311 (+0.00002; PREDICT +0.0000-0.0002), public 0.95280: best public (+0.00006 over FB13sr)."
 FB18rm,6,public,FB16rm,blend,SCORED,"B15cl + megayak LM + masaya GPT-2: OOF 0.951529, public 0.95149 (= B15cl). The public LMs add nothing to B15cl in a rank mean."
-FB19sr,6,public,FB13sr,blend,BANKED,"FB13sr without the 4 public LM members, + TF2: OOF 0.952176 (-0.000115 vs FB13sr). Our LM replaces about 88% of what the public LMs add to the big stack."
-TF3f0,6,llm,TF2a,probe,RUNNING,"TF2a + epochs 6, fold 0. PREDICT 0.9496-0.9502 (TF2a 0.949226). >= +0.0004 -> folds 1-4 next week."
-LGI1,6,lm-init,GB5,probe,RUNNING,GB5 boosted from TF2 OOF logit (init_run). PREDICT 0.9512-0.9520.
-LGI2,6,lm-init,LGI1,probe,RUNNING,LGI1 + num_leaves 7. PREDICT within 0.0001 of LGI1.
-LGI3,6,lm-init,DK6,probe,RUNNING,DK6 boosted from TF2 OOF logit. PREDICT 0.9510-0.9518.
-GLI1,6,lm-init,GL6,probe,RUNNING,GL6 + TF2 OOF logit as a feature. PREDICT 0.9510-0.9516.
-B19cl,6,blend,B15cl,blend,QUEUED,Nested climb: B15rm legs + LGI1-3 + GLI1. PREDICT +0.0000-0.0004 over 0.951608.
-B20rm,6,blend,B15cl,blend,QUEUED,Rank mean GB5bag + TF2 + DK6 + LGI1. PREDICT about B19cl.
-FB20sr,6,public,FB17sr,blend,QUEUED,FB17sr recipe on the refreshed public pool. PREDICT +0.0000-0.0002.
-FB21sr,6,public,FB20sr,blend,QUEUED,FB20sr + LGI1-3 + GLI1. PREDICT +0.0000-0.0002.
+FB19sr,6,public,FB13sr,blend,SCORED,"FB13sr minus public LMs + TF2: OOF 0.952176, public 0.95278 (-0.00002 vs FB17sr). Our LM nearly replaces the public LMs."
+TF3f0,6,llm,TF2a,probe,FAIL,"TF2a + epochs 6, fold 0: 0.946608 (-0.0026 vs TF2a; below TF1f0). Levers do not stack: each fraud seen 18x, overfits."
+LGI1,6,lm-init,GB5,probe,FAIL,"GB5 + TF2 init: OOF 0.951234 (+0.00046), public 0.95132 (GB5 0.95048). Gate 2 ADD -0.000005: fail."
+LGI2,6,lm-init,LGI1,probe,FAIL,"LGI1 + 7 leaves: OOF 0.951105, public 0.95116. Stops at 7-64 trees. Gate 2 fail."
+LGI3,6,lm-init,DK6,probe,FAIL,"DK6 + TF2 init: OOF 0.950842 (+0.00029), public 0.95143 (DK6 0.95069). Gate 2 ADD +0.000065 (1.8 sd): fail, closest."
+GLI1,6,lm-init,GL6,probe,FAIL,"GL6 + TF2 logit feature: OOF 0.951117, public 0.95086 (GL6 0.94963). Gate 2 fail."
+B19cl,6,blend,B15cl,blend,SCORED,"Climb B15rm legs + lm-init: OOF 0.951618 (= B15cl), public 0.95176: best ours-only (+0.00019, ~1 paired sd; provisional). Picks LGI3 x2."
+B20rm,6,blend,B15cl,blend,SCORED,"Rank mean GB5bag TF2 DK6 LGI1: OOF 0.951623, public 0.95157."
+FB20sr,6,public,FB17sr,blend,RUNNING,Not built Nov 15 (CRLF in legs file). Re-run Nov 16. FB17sr with the GPT-2 seed 5-fold test file. PREDICT public +0.00000-0.00005.
+FB21sr,6,public,FB20sr,blend,RUNNING,Not built Nov 15 (CRLF). Re-run Nov 16. FB20sr + LGI1-3 + GLI1. PREDICT +0.0000-0.0002.
 P_goodpjw200_gpt2_s2026_5f,5,public,,member,INFO,Public member gpt2_s2026_5f from goodpjw2008/s6e11-target-first-gpt2-seed-2026: OOF 0.950140; Final B only
+LGI4,6,lm-init,DK7,probe,RUNNING,DK7 + TF2 init. PREDICT 0.9508-0.9512. Last lm-init fit.
+FB22sr,6,public,FB19sr,blend,RUNNING,"FB19sr + lm-init legs (Final B, no public LM). PREDICT +0.0000-0.0001."
+B21sr,6,blend,B15sr,blend,RUNNING,Stack over B19cl legs. PREDICT 0.95154-0.95165.
+B23rm,6,blend,B19cl,blend,RUNNING,Rank mean of B15sr and B19cl. PREDICT 0.95158-0.95166.
+B22sr,6,blend,B21sr,blend,RUNNING,B21sr + LGI4. PREDICT within 0.0001 of B21sr.
+B22cl,6,blend,B19cl,blend,RUNNING,B19cl + LGI4. PREDICT within 0.0001 of B19cl.
+B21rm,6,blend,B20rm,blend,RUNNING,Rank mean GB5bag TF2 DK6 LGI3. PREDICT within 0.0001 of B20rm.
