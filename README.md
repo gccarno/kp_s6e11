@@ -1053,3 +1053,5 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
   - Fallbacks if a build fails: PR3, F4, GL8, NL7, NL15 (banked).
   - **GATE:** LGI4 needs Gate 2 (ADD > 2 sd, SWAP > 0) to count as a leg; B22cl/B22sr are read as noise otherwise.
 - **GPU:** ~27.3 h used of 30 this week. Nothing fits in the rest. Next week (from Nov 21), proposed for CP6: **TF2 seed 2** (5 folds, ~16 h) to bag our LM.
+- **Built (12:16Z), all inside their PREDICTs.** LGI4 OOF 0.950805; Gate 2 ADD +0.000057 (1.5 sd): fail, and the **lm-init axis is closed**. FB21sr 0.952343 (best OOF), FB20sr 0.952311, FB22sr 0.952193, B21rm **0.951693** (best ours-only OOF), B21sr 0.951580, B22sr 0.951587, B23rm 0.951609.
+  - B22cl made exactly B19cl's picks, so its submission is a duplicate; it was removed from the queue and PR3 takes slot 10. Dry run: 10 to send, 0 unfilled.

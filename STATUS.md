@@ -17,9 +17,10 @@
 - **FB19sr (Final B with our LM instead of the 4 public LMs) = 0.95278**, only −0.00002 off FB17sr. Final B barely needs public LMs now.
 - **Bug:** FB20sr/FB21sr never built (Windows line endings in a leg file). Fixed and re-run tonight.
 
-## Tonight (Nov 16 23:15Z): building on oci-free
+## Tonight (Nov 16 23:15Z): built and banked, dry run 10/10
 Mostly finals-shape evidence for CP6: stack vs climb over the same legs, and their average.
-Order: FB21sr · FB20sr · FB22sr · B21sr · B23rm · B22sr · B22cl · B21rm · LGI4 · B11st. Fallbacks: PR3, F4, GL8, NL7, NL15.
+Order: FB21sr (OOF 0.952343, best OOF) · FB20sr · FB22sr · B21sr · B23rm · B22sr · B21rm (0.951693, best ours-only OOF) · LGI4 · B11st · PR3.
+LGI4 fails Gate 2 (1.5 sd), so the lm-init axis is closed. B22cl was dropped: it picked exactly B19cl's models, so it would have been a duplicate submission.
 
 ## Next
 1. Tomorrow: pull, score, ritual. Close the lm-init axis after LGI4.
