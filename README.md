@@ -1084,3 +1084,4 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
 | 7–10 | F4 · GL8 · NL7 · NL15 | (banked) failed probes | | calibration points for the OOF→public refit before CP6 |
 
   - **Why calibration counts:** finals are picked on OOF, and the trust in OOF comes from the OOF→public slope and σ. Degraded and failed runs spread that fit, which is what the `degraded` axis is for.
+- **Built 01:39Z, all inside PREDICT:** FB23sr 0.952348 · FB24sr 0.952195 · B24sr 0.951616 · B25sr 0.951586 · B26sr 0.951585 · B27rm 0.951655. LGI4 adds ~nothing to either Final B stack. The stack's C and pruning barely move OOF, so tonight's public reads are about the shape's stability, not a gain. Dry run: 10 to send, 0 unfilled.

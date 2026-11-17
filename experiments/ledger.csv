@@ -247,9 +247,9 @@ B23rm,6,blend,B19cl,blend,SCORED,"Rank mean B15sr + B19cl: OOF 0.951609, public 
 B22sr,6,blend,B21sr,blend,SCORED,"B21sr + LGI4: OOF 0.951587, public 0.95183: best ours-only (stack > climb on public 3 of 3)."
 B22cl,6,blend,B19cl,blend,BANKED,"B19cl + LGI4: same picks as B19cl (LGI4 never picked), OOF 0.951618. Identical submission, so removed from the queue."
 B21rm,6,blend,B20rm,blend,SCORED,"Rank mean GB5bag TF2 DK6 LGI3: OOF 0.951693 (best ours-only OOF), public 0.95175."
-FB23sr,6,public,FB21sr,blend,RUNNING,FB21sr + LGI4. PREDICT +0.0000-0.0001.
-FB24sr,6,public,FB22sr,blend,RUNNING,FB22sr + LGI4. PREDICT +0.0000-0.0001.
-B24sr,6,blend,B22sr,blend,RUNNING,B22sr at C 0.1. PREDICT within 0.00005.
-B25sr,6,blend,B22sr,blend,RUNNING,B22sr at C 0.001. PREDICT 0.95155-0.95162.
-B26sr,6,blend,B22sr,blend,RUNNING,B22sr minus negative-weight legs. PREDICT within 0.00005.
-B27rm,6,blend,B22sr,blend,RUNNING,Rank mean B22sr + B21rm. PREDICT 0.95163-0.95172.
+FB23sr,6,public,FB21sr,blend,QUEUED,FB21sr + LGI4: OOF 0.952348 (+0.000005; PREDICT hit). Queued Nov 17.
+FB24sr,6,public,FB22sr,blend,QUEUED,FB22sr + LGI4: OOF 0.952195 (+0.000002). Queued.
+B24sr,6,blend,B22sr,blend,QUEUED,B22sr at C 0.1: OOF 0.951616 (+0.00003; PREDICT hit). Queued.
+B25sr,6,blend,B22sr,blend,QUEUED,B22sr at C 0.001: OOF 0.951586 (PREDICT hit). Queued.
+B26sr,6,blend,B22sr,blend,QUEUED,B22sr minus negative-weight legs: OOF 0.951585 (PREDICT hit). Queued.
+B27rm,6,blend,B22sr,blend,QUEUED,Rank mean B22sr + B21rm: OOF 0.951655 (PREDICT hit). Queued.
