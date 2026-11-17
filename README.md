@@ -1085,3 +1085,27 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
 
   - **Why calibration counts:** finals are picked on OOF, and the trust in OOF comes from the OOF→public slope and σ. Degraded and failed runs spread that fit, which is what the `degraded` axis is for.
 - **Built 01:39Z, all inside PREDICT:** FB23sr 0.952348 · FB24sr 0.952195 · B24sr 0.951616 · B25sr 0.951586 · B26sr 0.951585 · B27rm 0.951655. LGI4 adds ~nothing to either Final B stack. The stack's C and pruning barely move OOF, so tonight's public reads are about the shape's stability, not a gain. Dry run: 10 to send, 0 unfilled.
+
+### 2026-11-17 (b): new axis `refit` (full-data refit for the test prediction); ten runs pre-registered
+- **Why now.** After tonight nothing worth a slot is banked, and re-blending the same legs has stopped informing. One lever has never been tried here: every test prediction of ours is the mean of 5 fold models, each fit on 80% of train.
+- **HYPOTHESIS:** one fit on all rows predicts test better than the fold mean.
+- **MECHANISM:** +25% rows, so +25% frauds (9.4k → 11.7k). The digit-key target encodings gain most: test rows are encoded from all of train instead of 80%, which matters for rare keys. Against it: the fold mean is a free 5-model bag, and a 3-leaf model at 560k rows may already be saturated.
+- **It cannot show in OOF** (the OOF is bit-identical by construction), so the read is public only. Under §5 that is provisional. The design is therefore a **sign test over paired solos**, each against its own twin's public score, plus refit versions of the two finals shapes.
+- New key `full_refit` (default 0 = off): after the CV, refit on all rows with `n_estimators` = mean best iteration × the value, and write that as the test file. lgb and glm only. The fold-mean test file is kept as `foldmean_test_<learner>.csv`. `early_stopping_rounds` 0 now means fixed trees with no eval set. Tests: 24 pass.
+
+| # | Tag | What | Twin (public) | PREDICT |
+|---|---|---|---|---|
+| 1 | GB5r | GB5 + `full_refit` 1.1 | GB5 (0.95048) | OOF identical; public +0.0000–0.0002 |
+| 2 | DK6r | DK6 + refit | DK6 (0.95069) | same |
+| 3 | LGI3r | LGI3 + refit | LGI3 (0.95143) | same |
+| 4 | GL6r | GL6 + refit (GLM) | GL6 (0.94963) | same |
+| 5 | DK7r | DK7 + refit | DK7 (0.95073) | same |
+| 6 | GLI1r | GLI1 + refit | GLI1 (0.95086) | same |
+| 7 | B28sr | B26sr with refit test files (GB5r for GB5bag) | B26sr (tonight) | OOF ±0.00003 of 0.951585 |
+| 8 | B29rm | B21rm with refit legs | B21rm (0.95175) | OOF ±0.00003 of 0.951693 |
+| 9 | FB25sr | FB24sr with refit test files for 8 of our legs | FB24sr (tonight) | OOF identical |
+| 10 | B30rm | rank mean of B26sr and B28sr (both test styles) | B26sr | |
+
+  - Legs only (NOSUBMIT): LGI4r, GB6r, GB1r, DK2r.
+  - **GATE:** refit becomes the finals' test style only if ≥ 5 of the 6 solo pairs are positive *and* B28sr ≥ B26sr. Anything less: stays off.
+  - **Queue:** tonight B28sr · FB25sr · B29rm · GB5r · DK6r · LGI3r · FB23sr · FB24sr · B26sr · B27rm. Nov 18: B30rm · GL6r · DK7r · GLI1r · B24sr · B25sr · F4 · GL8 · NL7 · NL15. If the fits fail, tonight's banked ten go unchanged.

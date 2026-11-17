@@ -168,6 +168,10 @@ DEFAULTS = {
     # from it (with lgb_init_glm: the GLM gets it as a feature and the trees start from that
     # GLM); glm uses it as a feature. Value = a run_id under experiments/preds/.
     "init_run": "",
+    # > 0: after the CV, refit once on ALL training rows with n_estimators = mean best
+    # iteration x this value, and write THAT as the test prediction (lgb and glm only).
+    # The OOF is untouched; the fold-mean test file is kept as foldmean_test_<learner>.csv.
+    "full_refit": 0.0,
     # glm (and the lgb_init_glm GLM): target-encoded rate columns enter as logit(rate), the
     # scale on which per-field evidence adds up (megayak's GLM: logit of every encoding).
     "glm_logit_te": False,
@@ -587,6 +591,28 @@ def main():
         print(f"fold {f}  auc={fold_aucs[-1]:.6f}  best_iter={bi}", flush=True)
         # Release this fold's frames before the next fold builds its own (S6E9 OOM fix).
         del Xtr, Xva, Xte, pv, pt
+        gc.collect()
+
+    if cfg["full_refit"] > 0:
+        if cfg["learner"] not in ("lgb", "glm") or only:
+            raise SystemExit("full_refit is wired for full-CV lgb and glm runs only")
+        pd.DataFrame({ID: test[ID], "proba": test_proba}).to_csv(
+            OUT_DIR / f"foldmean_test_{cfg['learner']}.csv", index=False)
+        n_trees = max(1, round(float(np.mean(best_iters)) * cfg["full_refit"]))
+        every = np.arange(len(train))
+        # The validation slice is a placeholder: with early_stopping_rounds 0 nothing reads it.
+        Xtr, ytr, Xva, yva, Xte = build_fold(cfg, frame, cfg["n_folds"], every, every[:1000])
+        bag = max(1, int(cfg["seed_bag"]))
+        refit = np.zeros(len(Xte))
+        for b in range(bag):
+            c = {**cfg, "model_seed": cfg["model_seed"] + 100 * b, "early_stopping_rounds": 0,
+                 "lgb_params": {**cfg["lgb_params"], "n_estimators": n_trees}}
+            refit += fit_predict(c, Xtr, ytr, Xva, yva, Xte, feats_cat)[1] / bag
+        rho = pd.Series(refit).corr(pd.Series(test_proba), method="spearman")
+        print(f"full refit: {len(Xtr)} rows, {n_trees} trees; "
+              f"Spearman vs fold-mean test = {rho:.5f}", flush=True)
+        test_proba = refit
+        del Xtr, Xva, Xte
         gc.collect()
 
     cov = fold_id >= 0                     # all rows unless only_folds

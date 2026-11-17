@@ -253,3 +253,17 @@ B24sr,6,blend,B22sr,blend,QUEUED,B22sr at C 0.1: OOF 0.951616 (+0.00003; PREDICT
 B25sr,6,blend,B22sr,blend,QUEUED,B22sr at C 0.001: OOF 0.951586 (PREDICT hit). Queued.
 B26sr,6,blend,B22sr,blend,QUEUED,B22sr minus negative-weight legs: OOF 0.951585 (PREDICT hit). Queued.
 B27rm,6,blend,B22sr,blend,QUEUED,Rank mean B22sr + B21rm: OOF 0.951655 (PREDICT hit). Queued.
+GB5r,6,refit,GB5,probe,RUNNING,GB5 + full_refit 1.1: test from one fit on all rows. OOF identical; PREDICT public +0.0000-0.0002.
+DK6r,6,refit,DK6,probe,RUNNING,DK6 + full_refit 1.1: test from one fit on all rows. OOF identical; PREDICT public +0.0000-0.0002.
+LGI3r,6,refit,LGI3,probe,RUNNING,LGI3 + full_refit 1.1: test from one fit on all rows. OOF identical; PREDICT public +0.0000-0.0002.
+GL6r,6,refit,GL6,probe,RUNNING,GL6 + full_refit 1.1: test from one fit on all rows. OOF identical; PREDICT public +0.0000-0.0002.
+DK7r,6,refit,DK7,probe,RUNNING,DK7 + full_refit 1.1: test from one fit on all rows. OOF identical; PREDICT public +0.0000-0.0002.
+GLI1r,6,refit,GLI1,probe,RUNNING,GLI1 + full_refit 1.1: test from one fit on all rows. OOF identical; PREDICT public +0.0000-0.0002.
+LGI4r,6,refit,LGI4,leg,RUNNING,LGI4 + full_refit 1.1: test from one fit on all rows. OOF identical; PREDICT public +0.0000-0.0002. NOSUBMIT leg.
+GB6r,6,refit,GB6,leg,RUNNING,GB6 + full_refit 1.1: test from one fit on all rows. OOF identical; PREDICT public +0.0000-0.0002. NOSUBMIT leg.
+GB1r,6,refit,GB1,leg,RUNNING,GB1 + full_refit 1.1: test from one fit on all rows. OOF identical; PREDICT public +0.0000-0.0002. NOSUBMIT leg.
+DK2r,6,refit,DK2,leg,RUNNING,DK2 + full_refit 1.1: test from one fit on all rows. OOF identical; PREDICT public +0.0000-0.0002. NOSUBMIT leg.
+B28sr,6,refit,B26sr,blend,RUNNING,B26sr with refit test files. PREDICT OOF within 0.00003.
+B29rm,6,refit,B21rm,blend,RUNNING,B21rm with refit legs.
+FB25sr,6,refit,FB24sr,blend,RUNNING,FB24sr with refit test files for 8 legs. OOF identical.
+B30rm,6,refit,B26sr,blend,RUNNING,Rank mean B26sr + B28sr.

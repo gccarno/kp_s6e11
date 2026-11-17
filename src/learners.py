@@ -79,14 +79,17 @@ def fit_predict(cfg, Xtr, ytr, Xva, yva, Xte, feats_cat):
             if has_init:
                 # Copies, not in-place: seed_bag calls fit_predict again on the same frames.
                 Xtr, Xva, Xte = (X.drop(columns=[INIT_COL]) for X in (Xtr, Xva, Xte))
-            m.fit(Xtr, ytr, init_score=g_tr, eval_set=[(Xva, yva)], eval_init_score=[g_va],
-                  eval_metric="auc", callbacks=[lgb.early_stopping(esr, verbose=False)])
+            ev = dict(eval_set=[(Xva, yva)], eval_init_score=[g_va], eval_metric="auc",
+                      callbacks=[lgb.early_stopping(esr, verbose=False)]) if esr > 0 else {}
+            m.fit(Xtr, ytr, init_score=g_tr, **ev)
             sig = lambda z: 1.0 / (1.0 + np.exp(-z))
             return (sig(m.predict(Xva, raw_score=True) + g_va),
                     sig(m.predict(Xte, raw_score=True) + g_te),
                     int(m.best_iteration_ or p["n_estimators"]))
-        m.fit(Xtr, ytr, eval_set=[(Xva, yva)], eval_metric="auc",
-              callbacks=[lgb.early_stopping(esr, verbose=False)])
+        # early_stopping_rounds 0 = fixed n_estimators, no eval set (full_refit).
+        ev = dict(eval_set=[(Xva, yva)], eval_metric="auc",
+                  callbacks=[lgb.early_stopping(esr, verbose=False)]) if esr > 0 else {}
+        m.fit(Xtr, ytr, **ev)
         return (m.predict_proba(Xva)[:, 1], m.predict_proba(Xte)[:, 1],
                 int(m.best_iteration_ or p["n_estimators"]))
 
