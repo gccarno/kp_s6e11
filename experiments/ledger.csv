@@ -208,10 +208,10 @@ TF2a,6,llm,TF1f0,probe,PASS,"TF1f0 + pos_oversample 3, fold 0: 0.949226 (+0.0022
 TF2b,6,llm,TF1f0,probe,SCORED,"TF1f0 at 6 epochs, fold 0: 0.948293 (+0.00126 vs TF1f0; PREDICT 0.9478-0.9485 hit). Less than oversampling (+0.0022). 4.75 T4-h."
 NL7,6,capacity,GB5,probe,FAIL,GB5 + num_leaves 7: OOF 0.950620 (-0.000156 vs GB5). Gate 2 ADD +0.000010 (1.1 sd) fail. Capacity hurts even with the GLM init.
 NL15,6,capacity,GB5,probe,FAIL,GB5 + num_leaves 15: OOF 0.950544 (-0.000232). Gate 2 fail. Monotone: 3 > 7 > 15 leaves on top of the GLM. Capacity closed again.
-PR3,6,interactions,GB5,probe,FAIL,GB5 + 3 numeric pair TEs: OOF 0.950702 (-0.000074 vs GB5). Gate 2 ADD +0.000013 fail.
+PR3,6,interactions,GB5,probe,FAIL,GB5 + 3 pair TEs: public 0.95037 (calibration).
 F4,6,interactions,GB5,probe,FAIL,GB5 + 6 numeric pair TEs: OOF 0.950652 (-0.000124 vs GB5). Gate 2 ADD +0.000014 (1.6 sd) fail.
 GL8,6,glm-boost,GL6,probe,NULL,GL6 + 3 numeric pairs: OOF 0.950590 (+0.000019 vs GL6; null vs PREDICT +0.0001). Gate 2 ADD +0.000026 = GL6 level. Binned numeric pairs do not give the GLM the LM's structure.
-B11st,6,blend,B11rm,blend,BANKED,Nested logit stack over B11rm legs (built on oci-free): OOF 0.950918 (-0.00014 vs B11rm). Stacking still loses to the rank mean on our legs.
+B11st,6,blend,B11rm,blend,SCORED,"Logit stack over B11rm legs: OOF 0.950918, public 0.95076."
 B11cl,6,blend,B11rm,blend,SCORED,"Nested climb over B11rm legs: OOF 0.951096, public 0.95085 (= B11rm)."
 B14cl,6,blend,B11cl,blend,SCORED,"Climb B11rm + wave-1 legs: OOF 0.951102, public 0.95077."
 FB16rm,6,public,,blend,SCORED,"Rank mean of B11cl + megayak LM + masaya GPT-2: OOF 0.951547, public 0.95144."
@@ -237,13 +237,19 @@ LGI3,6,lm-init,DK6,probe,FAIL,"DK6 + TF2 init: OOF 0.950842 (+0.00029), public 0
 GLI1,6,lm-init,GL6,probe,FAIL,"GL6 + TF2 logit feature: OOF 0.951117, public 0.95086 (GL6 0.94963). Gate 2 fail."
 B19cl,6,blend,B15cl,blend,SCORED,"Climb B15rm legs + lm-init: OOF 0.951618 (= B15cl), public 0.95176: best ours-only (+0.00019, ~1 paired sd; provisional). Picks LGI3 x2."
 B20rm,6,blend,B15cl,blend,SCORED,"Rank mean GB5bag TF2 DK6 LGI1: OOF 0.951623, public 0.95157."
-FB20sr,6,public,FB17sr,blend,QUEUED,FB17sr with GPT-2 seed 5-fold test: OOF 0.952311 (identical by construction). Queued Nov 16.
-FB21sr,6,public,FB20sr,blend,QUEUED,FB20sr + lm-init legs: OOF 0.952343 (+0.00003; best OOF). LGI3 weight 0.23. Queued Nov 16.
+FB20sr,6,public,FB17sr,blend,SCORED,"FB17sr with GPT-2 5-fold test: OOF 0.952311 (identical), public 0.95276 (-0.00004)."
+FB21sr,6,public,FB20sr,blend,SCORED,"FB20sr + lm-init legs: OOF 0.952343, public 0.95282: best public (tie, +0.00002 over FB17sr)."
 P_goodpjw200_gpt2_s2026_5f,5,public,,member,INFO,Public member gpt2_s2026_5f from goodpjw2008/s6e11-target-first-gpt2-seed-2026: OOF 0.950140; Final B only
-LGI4,6,lm-init,DK7,probe,FAIL,DK7 + TF2 init: OOF 0.950805 (+0.00032 vs DK7; PREDICT hit). Gate 2 ADD +0.000057 (1.5 sd): fail. lm-init axis closed.
-FB22sr,6,public,FB19sr,blend,QUEUED,FB19sr + lm-init legs: OOF 0.952193 (+0.00002). Queued Nov 16.
-B21sr,6,blend,B15sr,blend,QUEUED,Stack over B19cl legs: OOF 0.951580 (PREDICT hit). LGI3 weight 0.40. Queued.
-B23rm,6,blend,B19cl,blend,QUEUED,Rank mean B15sr + B19cl: OOF 0.951609 (PREDICT hit). Queued.
-B22sr,6,blend,B21sr,blend,QUEUED,B21sr + LGI4: OOF 0.951587 (PREDICT hit). Queued.
+LGI4,6,lm-init,DK7,probe,FAIL,"DK7 + TF2 init: OOF 0.950805, public 0.95141 (DK7 0.95073). Gate 2 1.5 sd: fail. lm-init closed."
+FB22sr,6,public,FB19sr,blend,SCORED,"FB19sr + lm-init legs, no public LM: OOF 0.952193, public 0.95282 (ties FB21sr)."
+B21sr,6,blend,B15sr,blend,SCORED,"Stack over B19cl legs: OOF 0.951580, public 0.95181 (+0.00005 over B19cl)."
+B23rm,6,blend,B19cl,blend,SCORED,"Rank mean B15sr + B19cl: OOF 0.951609, public 0.95176."
+B22sr,6,blend,B21sr,blend,SCORED,"B21sr + LGI4: OOF 0.951587, public 0.95183: best ours-only (stack > climb on public 3 of 3)."
 B22cl,6,blend,B19cl,blend,BANKED,"B19cl + LGI4: same picks as B19cl (LGI4 never picked), OOF 0.951618. Identical submission, so removed from the queue."
-B21rm,6,blend,B20rm,blend,QUEUED,"Rank mean GB5bag TF2 DK6 LGI3: OOF 0.951693, best ours-only OOF (+0.00007 vs B20rm; PREDICT hit). Queued."
+B21rm,6,blend,B20rm,blend,SCORED,"Rank mean GB5bag TF2 DK6 LGI3: OOF 0.951693 (best ours-only OOF), public 0.95175."
+FB23sr,6,public,FB21sr,blend,RUNNING,FB21sr + LGI4. PREDICT +0.0000-0.0001.
+FB24sr,6,public,FB22sr,blend,RUNNING,FB22sr + LGI4. PREDICT +0.0000-0.0001.
+B24sr,6,blend,B22sr,blend,RUNNING,B22sr at C 0.1. PREDICT within 0.00005.
+B25sr,6,blend,B22sr,blend,RUNNING,B22sr at C 0.001. PREDICT 0.95155-0.95162.
+B26sr,6,blend,B22sr,blend,RUNNING,B22sr minus negative-weight legs. PREDICT within 0.00005.
+B27rm,6,blend,B22sr,blend,RUNNING,Rank mean B22sr + B21rm. PREDICT 0.95163-0.95172.

@@ -1055,3 +1055,32 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
 - **GPU:** ~27.3 h used of 30 this week. Nothing fits in the rest. Next week (from Nov 21), proposed for CP6: **TF2 seed 2** (5 folds, ~16 h) to bag our LM.
 - **Built (12:16Z), all inside their PREDICTs.** LGI4 OOF 0.950805; Gate 2 ADD +0.000057 (1.5 sd): fail, and the **lm-init axis is closed**. FB21sr 0.952343 (best OOF), FB20sr 0.952311, FB22sr 0.952193, B21rm **0.951693** (best ours-only OOF), B21sr 0.951580, B22sr 0.951587, B23rm 0.951609.
   - B22cl made exactly B19cl's picks, so its submission is a duplicate; it was removed from the queue and PR3 takes slot 10. Dry run: 10 to send, 0 unfilled.
+
+### 2026-11-17: Nov 16 scored; stack beats climb on public every time; Nov 17 slate pre-registered
+| Run | OOF | Public | Note |
+|---|---|---|---|
+| **FB21sr** | 0.952343 | **0.95282** | best public (tie), +0.00002 over FB17sr |
+| **FB22sr** | 0.952193 | **0.95282** | Final B with **no public LM**: ties FB21sr |
+| FB20sr | 0.952311 | 0.95276 | FB17sr with the GPT-2 seed's 5-fold test file: −0.00004 (identical OOF, so pure test-file noise) |
+| **B22sr** | 0.951587 | **0.95183** | best ours-only (+0.00007 over B19cl) |
+| B21sr | 0.951580 | 0.95181 | |
+| B23rm | 0.951609 | 0.95176 | the average of the two shapes = the climb |
+| B21rm | 0.951693 | 0.95175 | best ours-only OOF, not best public |
+| LGI4 | 0.950805 | 0.95141 | DK7 0.95073 |
+| B11st / PR3 | | 0.95076 / 0.95037 | calibration |
+
+- **Blend shape, Final A.** Over the same legs, the stack has beaten the climb on public three times out of three: B15sr +0.00015 over B15cl, B21sr +0.00005 and B22sr +0.00007 over B19cl. Meanwhile its OOF is equal or lower. Each gap is about 1 paired SD; the consistent sign is the information. **Reading:** the climb's few hard picks (here LGI3 ×2) fit OOF noise; the stack spreads weight. Provisional, for CP6.
+- **Final B no longer needs public LMs:** FB22sr = FB21sr on public. That shrinks Final B's exposure to public members whose test files we can't audit (megayak's test file is a rank).
+- **Nov 17 slate** (`scripts/vm_nov17_chain.sh`). Only 6 runs were banked, 4 of them known failures and B22cl a duplicate of B19cl, so six new blends are built:
+
+| # | Tag | What | Twin / one change | PREDICT (OOF) |
+|---|---|---|---|---|
+| 1 | FB23sr | FB21sr + LGI4 | FB21sr: + LGI4 | +0.0000–0.0001 |
+| 2 | FB24sr | FB22sr + LGI4 | FB22sr: + LGI4 | +0.0000–0.0001 |
+| 3 | B24sr | B22sr at C 0.1 | B22sr: C | ±0.00005 |
+| 4 | B25sr | B22sr at C 0.001 | B22sr: C | 0.95155–0.95162 (toward a rank mean) |
+| 5 | B26sr | B22sr without its negative-weight legs (DK1 GL4 LGI1 LGI2) | B22sr: prune | ±0.00005 |
+| 6 | B27rm | rank mean of B22sr and B21rm | B22sr: + B21rm | 0.95163–0.95172 |
+| 7–10 | F4 · GL8 · NL7 · NL15 | (banked) failed probes | | calibration points for the OOF→public refit before CP6 |
+
+  - **Why calibration counts:** finals are picked on OOF, and the trust in OOF comes from the OOF→public slope and σ. Degraded and failed runs spread that fit, which is what the `degraded` axis is for.
