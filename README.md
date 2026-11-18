@@ -1109,3 +1109,34 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
   - Legs only (NOSUBMIT): LGI4r, GB6r, GB1r, DK2r.
   - **GATE:** refit becomes the finals' test style only if ≥ 5 of the 6 solo pairs are positive *and* B28sr ≥ B26sr. Anything less: stays off.
   - **Queue:** tonight B28sr · FB25sr · B29rm · GB5r · DK6r · LGI3r · FB23sr · FB24sr · B26sr · B27rm. Nov 18: B30rm · GL6r · DK7r · GLI1r · B24sr · B25sr · F4 · GL8 · NL7 · NL15. If the fits fail, tonight's banked ten go unchanged.
+
+### 2026-11-18: refit leans positive (blends 3 of 3, solos 2 of 3); Nov 18 slate pre-registered
+- **The Nov 17 (b) chain** finished at 05:11Z: 10 refit fits, OOF bit-identical to each twin as designed. Each refit test file has Spearman 0.9965–0.9995 against its fold-mean twin. The cron sent 10 with 0 unfilled.
+
+| Pair | Public, refit | Public, fold-mean twin | Δ |
+|---|---|---|---|
+| GB5r / GB5 | 0.95065 | 0.95048 | **+0.00017** |
+| LGI3r / LGI3 | 0.95159 | 0.95143 | **+0.00016** |
+| DK6r / DK6 | 0.95026 | 0.95069 | **−0.00043** |
+| **B28sr** / B26sr | **0.95191** | 0.95180 | **+0.00011**: best ours-only |
+| B29rm / B21rm | 0.95180 | 0.95175 | +0.00005 |
+| **FB25sr** / FB24sr | **0.95285** | 0.95283 | +0.00002: best public |
+
+- Also: FB23sr 0.95282, FB24sr 0.95283, B26sr 0.95180, B27rm 0.95180.
+- **Reading.** Every blend pair is positive, and each blend mixes 8–11 refit legs, so leg-level noise partly averages out. DK6r is the outlier. DK6 refits with the most trees (1645), and its digit-key encodings change most between 80% and 100% of rows. DK7r (1668 trees, same family) is tonight's replication. Still public-only, so still provisional.
+- **Gate, amended before tonight's results.** The sign test grows to **8 solo pairs** (+ DK1r, LGI1r): refit is adopted if **≥ 6 of 8** are positive *and* B31sr ≥ B22sr. Tonight's four wave-1 calibration runs are displaced; they stay banked as fallbacks.
+
+| # | Tag | What | Twin (public) | PREDICT |
+|---|---|---|---|---|
+| 1 | B31sr | B22sr with refit test files on all 14 refittable legs | B22sr (0.95183) | OOF ±0.00003; public ≥ B22sr |
+| 2 | FB26sr | FB25sr + refit DK1 GL4 LGI1 LGI2 | FB25sr (0.95285) | OOF ±0.00001 |
+| 3 | GL6r | (built) | GL6 (0.94963) | public +0.0000–0.0002 |
+| 4 | DK7r | (built), the DK-family replication | DK7 (0.95073) | same |
+| 5 | GLI1r | (built) | GLI1 (0.95086) | same |
+| 6 | DK1r | DK1 + refit | DK1 (0.95071) | same |
+| 7 | LGI1r | LGI1 + refit | LGI1 (0.95132) | same |
+| 8 | B30rm | (built) average of both test styles | B26sr (0.95180) | |
+| 9 | B24sr | (built) B22sr at C 0.1 | B22sr | |
+| 10 | B25sr | (built) B22sr at C 0.001 | B22sr | |
+
+  - Legs only (NOSUBMIT): GL4r, LGI2r. Fallbacks: F4 · GL8 · NL7 · NL15. Script: `scripts/vm_nov18_chain.sh`.
