@@ -1140,3 +1140,38 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
 | 10 | B25sr | (built) B22sr at C 0.001 | B22sr | |
 
   - Legs only (NOSUBMIT): GL4r, LGI2r. Fallbacks: F4 · GL8 · NL7 · NL15. Script: `scripts/vm_nov18_chain.sh`.
+
+### 2026-11-19: refit sign test FAILS as registered (4 of 8); a clean family split; Nov 19 slate pre-registered
+| Pair | Δ public | Model type | Refit trees |
+|---|---|---|---|
+| GB5r | +0.00017 | GLM-init booster | 735 |
+| LGI3r | +0.00016 | LM-init booster (DK6's features) | 318 |
+| GL6r | +0.00012 | GLM | – |
+| LGI1r | +0.00010 | LM-init booster | 363 |
+| GLI1r | −0.00007 | GLM + LM logit | – |
+| DK7r | −0.00031 | from-scratch booster | 1668 |
+| DK6r | −0.00043 | from-scratch booster | 1645 |
+| DK1r | −0.00047 | from-scratch booster | 1727 |
+
+- Blends: B31sr 0.95192 (+0.00009 over B22sr) · FB26sr **0.95286** (+0.00001, best public) · B30rm 0.95187 · B24sr (C 0.1) **0.95189** (+0.00006) · B25sr (C 0.001) 0.95170 (−0.00013).
+- **Verdict as registered: FAIL.** 4 of 8 solo pairs are positive, against the ≥ 6 needed. Refit is **not** adopted as a blanket rule.
+- **But the split is clean, and it is post hoc.** Every from-scratch booster (DK1/DK6/DK7, ~1700 refit trees) lost 0.0003–0.0005. Every model anchored by an init (GLM or LM) or a plain GLM gained, or barely moved.
+  - The sharpest contrast: **LGI3 is DK6's exact features plus an LM init.** DK6r −0.00043, LGI3r +0.00016.
+  - **Candidate mechanism:** a long from-scratch booster's AUC curve is flat over hundreds of trees. "Mean best iteration × 1.1" then lands somewhere arbitrary on 25% more data, overshooting. An init-anchored model needs only ~300 trees of correction, which transfer better.
+- **Tonight tests the rule out of sample.** 6 refit models are built but never submitted, and the rule predicts each sign in advance:
+
+| # | Tag | What | PREDICT (Δ public vs twin) |
+|---|---|---|---|
+| 1 | B32sr | B31sr with DK1 DK6 DK7 DK2 back on fold-mean tests ("mixed refit") | > B31sr 0.95192 |
+| 2 | FB27sr | FB26sr, same swap | ≥ FB26sr 0.95286 |
+| 3 | B34sr | B32sr at C 0.1 | ≥ B32sr |
+| 4 | DK2r | (built) from-scratch, ~1600 trees | **negative** vs DK2 0.95085 |
+| 5 | GB6r | (built) GLM-init | **positive** vs GB6 0.95047 |
+| 6 | GB1r | (built) GLM-init | **positive** vs GB1 0.95070 |
+| 7 | LGI4r | (built) LM-init | **positive** vs LGI4 0.95141 |
+| 8 | GL4r | (built) GLM | **positive** vs GL4 0.94984 |
+| 9 | LGI2r | (built) LM-init, 33 trees | **positive** vs LGI2 0.95116 |
+| 10 | DK6r8 | DK6r at `full_refit` 0.8 (fewer trees) | > DK6r 0.95026 (the mechanism) |
+
+  - **GATE:** mixed refit becomes the finals' test style if **≥ 5 of the 6 predicted signs (rows 4–9) hold** and B32sr > B31sr. Otherwise finals use fold-mean tests throughout.
+  - Fallbacks: F4 · GL8 · NL7 · NL15. Script: `scripts/vm_nov19_chain.sh`.
