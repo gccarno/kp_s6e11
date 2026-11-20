@@ -259,21 +259,31 @@ LGI3r,6,refit,LGI3,probe,SCORED,LGI3 + full_refit: public 0.95159 vs LGI3 0.9514
 GL6r,6,refit,GL6,probe,SCORED,GL6 + refit: public 0.94975 (+0.00012).
 DK7r,6,refit,DK7,probe,SCORED,DK7 + refit: public 0.95042 (-0.00031). Replicates DK6r.
 GLI1r,6,refit,GLI1,probe,SCORED,GLI1 + refit: public 0.95079 (-0.00007).
-LGI4r,6,refit,LGI4,leg,QUEUED,LGI4 + refit. Predicts positive. Queued Nov 19.
-GB6r,6,refit,GB6,leg,QUEUED,GB6 + refit. Predicts positive. Queued Nov 19.
-GB1r,6,refit,GB1,leg,QUEUED,GB1 + refit. Predicts positive. Queued Nov 19.
-DK2r,6,refit,DK2,leg,QUEUED,DK2 + refit (built). Rule predicts negative. Queued Nov 19.
+LGI4r,6,refit,LGI4,leg,SCORED,LGI4 + refit: public 0.95165 (+0.00024). Predicted positive: hit.
+GB6r,6,refit,GB6,leg,SCORED,GB6 + refit: public 0.95073 (+0.00026). Predicted positive: hit.
+GB1r,6,refit,GB1,leg,SCORED,GB1 + refit: public 0.95055 (-0.00015). Predicted positive: miss.
+DK2r,6,refit,DK2,leg,SCORED,DK2 + refit: public 0.95036 (-0.00049). Predicted negative: hit.
 B28sr,6,refit,B26sr,blend,SCORED,"B26sr with refit tests: OOF 0.951591, public 0.95191 (+0.00011): best ours-only."
 B29rm,6,refit,B21rm,blend,SCORED,"B21rm with refit legs: OOF 0.951698, public 0.95180 (+0.00005)."
 FB25sr,6,refit,FB24sr,blend,SCORED,"FB24sr with refit tests for 8 legs: OOF 0.952195, public 0.95285 (+0.00002): best public."
 B30rm,6,refit,B26sr,blend,SCORED,Rank mean B26sr + B28sr: public 0.95187.
 LGI1r,6,refit,LGI1,probe,SCORED,LGI1 + refit: public 0.95142 (+0.00010).
 DK1r,6,refit,DK1,probe,SCORED,DK1 + refit: public 0.95024 (-0.00047).
-GL4r,6,refit,GL4,leg,QUEUED,GL4 + refit. Predicts positive. Queued Nov 19.
-LGI2r,6,refit,LGI2,leg,QUEUED,LGI2 + refit. Predicts positive. Queued Nov 19.
+GL4r,6,refit,GL4,leg,SCORED,GL4 + refit: public 0.95001 (+0.00017). Predicted positive: hit.
+LGI2r,6,refit,LGI2,leg,SCORED,LGI2 + refit: public 0.95122 (+0.00006). Predicted positive: hit.
 B31sr,6,refit,B22sr,blend,SCORED,"B22sr with refit tests: OOF 0.951594, public 0.95192 (+0.00009)."
 FB26sr,6,refit,FB25sr,blend,SCORED,FB25sr + 4 more refit legs: public 0.95286 (+0.00001): best public.
-DK6r8,6,refit,DK6r,probe,RUNNING,DK6r at full_refit 0.8: is overshooting trees the mechanism? PREDICT public > 0.95026.
-B32sr,6,refit,B31sr,blend,RUNNING,Mixed refit: DK legs on fold-mean tests. PREDICT public > 0.95192.
-FB27sr,6,refit,FB26sr,blend,RUNNING,Mixed refit for Final B. PREDICT public >= 0.95286.
-B34sr,6,refit,B32sr,blend,RUNNING,B32sr at C 0.1.
+DK6r8,6,refit,DK6r,probe,FAIL,DK6r at full_refit 0.8: public 0.95016 (-0.00010 vs DK6r). Tree-count mechanism rejected.
+B32sr,6,refit,B31sr,blend,SCORED,Mixed refit (DK legs fold-mean): public 0.95196 (+0.00004 over B31sr). Gate passes.
+FB27sr,6,refit,FB26sr,blend,SCORED,"Mixed refit for Final B: public 0.95285 (-0.00001 vs FB26sr, tie)."
+B34sr,6,refit,B32sr,blend,SCORED,"B32sr at C 0.1: OOF 0.951626, public 0.95199 (+0.00003): best ours."
+B36sr,6,refit,B34sr,blend,RUNNING,B34sr with DK legs on hybrid tests. PREDICT public >= 0.95199.
+FB28sr,6,refit,FB27sr,blend,RUNNING,FB27sr at C 0.1. PREDICT OOF >= 0.952195.
+B37sr,6,refit,B34sr,blend,RUNNING,B34sr legs at C 0.3 (C bracket).
+B35sr,6,refit,B34sr,blend,RUNNING,B34sr legs at C 0.03 (C bracket).
+FB29sr,6,refit,FB28sr,blend,RUNNING,FB28sr with DK legs on hybrid tests.
+DK6h,6,refit,DK6,probe,RUNNING,Rank mean of fold-mean and refit tests. Variance mechanism: PREDICT >= DK6 0.95069.
+DK2h,6,refit,DK2,probe,RUNNING,Hybrid test. PREDICT >= DK2 0.95085.
+DK1h,6,refit,DK1,probe,RUNNING,Hybrid test. PREDICT >= DK1 0.95071.
+DK7h,6,refit,DK7,probe,RUNNING,Hybrid test. PREDICT >= DK7 0.95073.
+GB5h,6,refit,GB5r,probe,RUNNING,Hybrid test for an init-anchored booster. PREDICT >= GB5r 0.95065.

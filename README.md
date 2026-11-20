@@ -1175,3 +1175,43 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
 
   - **GATE:** mixed refit becomes the finals' test style if **≥ 5 of the 6 predicted signs (rows 4–9) hold** and B32sr > B31sr. Otherwise finals use fold-mean tests throughout.
   - Fallbacks: F4 · GL8 · NL7 · NL15. Script: `scripts/vm_nov19_chain.sh`.
+
+### 2026-11-20: rule test PASSES (5 of 6 signs, B32sr > B31sr), so mixed refit is adopted; the tree-count mechanism fails; Nov 20 slate pre-registered
+| # | Tag | Predicted | Public | Δ vs twin | Hit |
+|---|---|---|---|---|---|
+| 1 | B32sr | > B31sr 0.95192 | 0.95196 | +0.00004 | ✓ |
+| 2 | FB27sr | ≥ FB26sr 0.95286 | 0.95285 | −0.00001 | tie |
+| 3 | B34sr (C 0.1) | ≥ B32sr | **0.95199** | +0.00003 (OOF +0.00003) | ✓ best ours |
+| 4 | DK2r | − | 0.95036 | −0.00049 | ✓ |
+| 5 | GB6r | + | 0.95073 | +0.00026 | ✓ |
+| 6 | GB1r | + | 0.95055 | −0.00015 | ✗ |
+| 7 | LGI4r | + | 0.95165 | +0.00024 | ✓ |
+| 8 | GL4r | + | 0.95001 | +0.00017 | ✓ |
+| 9 | LGI2r | + | 0.95122 | +0.00006 | ✓ |
+| 10 | DK6r8 | > DK6r 0.95026 | 0.95016 | −0.00010 | ✗ |
+
+- **GATE PASSES:** 5 of 6 predicted signs held, and B32sr beat B31sr. **Mixed refit is the finals' test style:** refit tests for init-anchored boosters and GLMs, fold-mean tests for from-scratch boosters.
+  - All 14 pairs so far: from-scratch boosters lost 4 of 4, and init-anchored boosters or GLMs gained 8 of 10. The misses are GB1 and GLI1.
+- **The tree-count mechanism fails.** DK6r8 refits with 20% fewer trees and scored *worse* than DK6r, so overshooting the tree count is not why scratch boosters lose.
+- **Replacement mechanism: variance.**
+  - A fold-mean test averages 15 fits: 5 folds × 3 seeds, each on a different 80% of the rows. That is bagging.
+  - A refit test averages 3 fits, all on the same rows.
+  - A long from-scratch booster is high-variance, so it loses more from giving up the bagging than it gains from the extra 25% of data.
+  - An init-anchored model carries most of its signal in a stable GLM or LM logit and learns only a small correction, so for it the extra data wins.
+  - **Testable consequence:** a *hybrid* test (rank mean of the fold-mean and refit tests) adds the full-data fit as one more bag member. If variance is the mechanism, a scratch booster's hybrid should score at least as well as its fold-mean test, not land at the midpoint between the two styles.
+
+| # | Tag | What | PREDICT (public) |
+|---|---|---|---|
+| 1 | B36sr | B34sr with DK1 DK6 DK7 DK2 → hybrid legs (OOF identical) | ≥ B34sr 0.95199 |
+| 2 | FB28sr | FB27sr at C 0.1 | OOF ≥ 0.952195; public ≥ 0.95285 |
+| 3 | B37sr | B34sr legs at C 0.3 | OOF within 0.00003 of 0.951626 |
+| 4 | B35sr | B34sr legs at C 0.03 | OOF within 0.00003 of 0.951626 |
+| 5 | FB29sr | FB28sr with the DK legs → hybrids | ≥ FB28sr |
+| 6–9 | DK6h · DK2h · DK1h · DK7h | rank mean of DKx and DKxr (OOF identical to DKx) | ≥ fold-mean twin (DK6 0.95069 · DK2 0.95085 · DK1 0.95071 · DK7 0.95073) |
+| 10 | GB5h | rank mean of GB5 and GB5r | ≥ GB5r 0.95065 |
+
+  - **GATE (variance mechanism):** supported if **≥ 3 of the 4 DK hybrids** score at or above their fold-mean twin. Then hybrid tests replace fold-mean tests for scratch boosters in the finals, provided B36sr ≥ B34sr.
+    - If the hybrids land near the midpoint instead (DK6h ≈ 0.95048), refit is simply worse for scratch boosters, and the finals keep B34sr's mixed style.
+    - Every read is public-only (the OOF is identical by construction), so per §5 the size is halved and only the sign is trusted.
+  - **Stack C:** the finals use the **OOF-best** of C ∈ {0.01, 0.03, 0.1, 0.3}. Public (C 0.001 −0.00013; C 0.1 +0.00003 to +0.00006) only confirms the direction.
+  - Fallbacks: F4 · GL8 · NL7 · NL15. Script: `scripts/vm_nov20_chain.sh` (blends only, no fits).
