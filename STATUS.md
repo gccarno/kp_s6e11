@@ -1,40 +1,46 @@
 # STATUS — S6E11 (credit-card fraud, ROC AUC)
 
-**Updated 2026-11-20 · Phase 6 (CP6 today) · deadline 2026-11-30 23:59 UTC (10 days)**
+**Updated 2026-11-21 · Phase 6 (CP6 write-up pending) · deadline 2026-11-30 23:59 UTC (10 days)**
 
 | | |
 |---|---|
-| Best public | **FB26sr 0.95286** (Final B); FB27sr 0.95285. Ours only: **B34sr 0.95199** |
+| Best public | **FB29sr 0.95298 / FB28sr 0.95297** (Final B, C 0.1). Ours only: **B35sr 0.95200 / B34sr 0.95199** |
 | Best OOF, ours only (Final A) | B29rm 0.951698 · B21rm 0.951693 · B34sr 0.951626 |
-| Best OOF, Final B | FB23sr 0.952348 |
-| Best single model | GB5 0.950776; our LM TF2 0.950255. Best public solo: LGI4r 0.95165 |
-| GPU | Week used ~27.3 h. Next week: TF2 seed 2 (proposed for CP6) |
+| Best OOF, Final B | FB23sr 0.952348 · FB28sr 0.952230 |
+| Best single model | GB5 0.950776 OOF. Best public solo: LGI4r 0.95165 |
 
-## What's new (Nov 20)
-- **The refit rule passed out of sample.** 5 of 6 predicted signs held, and B32sr beat B31sr. **Mixed refit is adopted** for the finals:
-  - refit tests for init-anchored boosters and GLMs;
+## What's new (Nov 21)
+- **Final B +0.00012:** moving the 75-leg stack from C 0.01 to C 0.1 helped on both OOF and public. At 0.01 the weights were shrunk too hard.
+- **The hybrid test failed (0 of 4).** Averaging the fold-mean and refit tests is worse than the fold-mean test alone for the scratch boosters.
+- **The refit axis is closed as "mixed refit":**
+  - refit tests for models that start from a GLM or LM, and for GLMs;
   - fold-mean tests for from-scratch boosters.
-  - Across all 14 pairs: scratch boosters lost 4 of 4; init-anchored boosters and GLMs gained 8 of 10.
-- **B34sr (C 0.1) = 0.95199**, our best own-model blend.
-- **The tree-count explanation is wrong.** DK6r8 refit with fewer trees and did *worse*.
-- **New hypothesis: variance.** A fold-mean test is a 15-fit bag (5 folds × 3 seeds, each on different rows). A refit is 3 fits on the same rows. Noisy scratch boosters lose more from giving up that bag than they gain from 25% more data.
+- **Final A's stack C is flat** over 0.03–0.3; we keep C 0.1.
 
-## Tonight (Nov 20 23:15Z): building on oci-free, blends only
-- **Hybrid tests** (fold-mean and refit tests averaged): DK6h · DK2h · DK1h · DK7h · GB5h.
-- **Blends:** B36sr (B34sr with hybrid DK legs) · FB29sr (the same for Final B).
-- **Stack C bracket:** B35sr (C 0.03) · B37sr (C 0.3) · FB28sr (FB27sr at C 0.1).
+## Tonight (Nov 21 23:15Z): building on oci-free, blends only
+- **Pool breadth for Final A:**
+  - B39sr stacks a wide pool of all 89 own runs with OOF ≥ 0.945;
+  - B40/B41/B45sr are the same pool at C 0.03, 0.3 and 1.0;
+  - B44sr is a quality pool of 40 runs with OOF ≥ 0.949.
+- **Final B:**
+  - C bracket: FB30sr (C 0.3), FB31sr (C 1.0), FB32sr (C 0.03);
+  - breadth: FB33/FB34sr are FB28's legs plus the wide own pool.
 
-**Gate:** variance is supported if ≥ 3 of 4 DK hybrids score at least their fold-mean twin. Then hybrids go into the finals, provided B36sr ≥ B34sr. Stack C for the finals = the OOF-best value.
+**Gates:**
+- Final A switches pools if the OOF gain is ≥ +0.00005 and public is ≥ 0.95199.
+- Final B widens if the OOF gain is ≥ +0.00002 and public is ≥ 0.95297.
+- C for each final is the OOF-best value.
 
 ## Next
-1. **CP6 write-up (today).** It needs your approval before Phase 7 (finals):
-   - finals shape: A = stack over the B22/B34 legs; B = FB26/27 family;
-   - test style: mixed refit, possibly hybrid;
-   - stack C;
+1. **CP6 write-up.** It needs your approval before Phase 7 (finals):
+   - finals shape;
+   - test style: mixed refit (settled);
+   - C;
+   - the pool (after tonight);
    - the Q17 question;
-   - TF2 seed 2 on next week's GPU.
-2. Tomorrow: score the hybrids; settle the test style and C.
+   - TF2 seed 2 on this week's GPU, which has reset.
+2. Tomorrow: score the pool-breadth runs.
 
 ## Open items
 - Dashboard: https://claude.ai/artifact/AK3ntv2PnY1a4YkYEEWMfV
-- Check the VM: `ssh oci-free tail -30 /data/kp_s6e11/logs/nov20_chain.log`
+- Check the VM: `ssh oci-free tail -30 /data/kp_s6e11/logs/nov21_chain.log`
