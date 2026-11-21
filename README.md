@@ -1215,3 +1215,45 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
     - Every read is public-only (the OOF is identical by construction), so per §5 the size is halved and only the sign is trusted.
   - **Stack C:** the finals use the **OOF-best** of C ∈ {0.01, 0.03, 0.1, 0.3}. Public (C 0.001 −0.00013; C 0.1 +0.00003 to +0.00006) only confirms the direction.
   - Fallbacks: F4 · GL8 · NL7 · NL15. Script: `scripts/vm_nov20_chain.sh` (blends only, no fits).
+
+### 2026-11-21: hybrid gate FAILS (0 of 4); refit axis closed as mixed refit; Final B gains +0.00012 at C 0.1; Nov 21 slate (pool breadth + C) pre-registered
+| Run | Predicted | Public | Δ vs twin | Midpoint of the two styles |
+|---|---|---|---|---|
+| DK6h | ≥ DK6 0.95069 | 0.95057 | −0.00012 | 0.950475 (+0.00010) |
+| DK2h | ≥ DK2 0.95085 | 0.95070 | −0.00015 | 0.950605 (+0.00010) |
+| DK1h | ≥ DK1 0.95071 | 0.95056 | −0.00015 | 0.950475 (+0.00009) |
+| DK7h | ≥ DK7 0.95073 | 0.95066 | −0.00007 | 0.950575 (+0.00009) |
+| GB5h | ≥ GB5r 0.95065 | 0.95063 | −0.00002 | 0.950565 |
+| B36sr | ≥ B34sr 0.95199 | 0.95199 | 0 | |
+| B35sr (C 0.03) · B34sr (C 0.1) · B37sr (C 0.3) | OOF-best | 0.95200 · 0.95199 · 0.95199 | OOF 0.951616 · **0.951626** · 0.951620 | |
+| FB28sr (FB27sr at C 0.1) | OOF ≥ 0.952195 | **0.95297** | **+0.00012** (OOF +0.000035) | |
+| FB29sr (hybrid DK legs) | ≥ FB28sr | 0.95298 | +0.00001 | |
+
+- **Variance gate FAILS: 0 of 4** hybrids reached their fold-mean twin. Every hybrid scored *above* the midpoint between the two test styles, by +0.0001. But averaging two correlated rankings lands above the midpoint anyway, so this is weak evidence at best.
+  - **Conclusion:** for from-scratch boosters the refit test is genuinely weaker, and adding it to the fold-mean bag dilutes it. We have no confirmed mechanism; the variance story is unproven.
+  - **Refit axis CLOSED as mixed refit:** refit tests for init-anchored boosters and GLMs, fold-mean tests for from-scratch boosters. No hybrids.
+- **Final A's C is flat** over 0.03–0.3, so we **keep C 0.1** (the OOF-best).
+- **Final B's C is not flat:** C 0.01 → 0.1 gave +0.00012 public and +0.000035 OOF, the same sign on both. With 75 correlated legs, C 0.01 shrank the weights too hard. **Final B moves to C 0.1, and the bracket continues tonight.**
+- **Tonight's question: pool breadth.** Final A stacks 15 hand-picked legs, while Final B's 75-leg stack is 0.001 ahead.
+  - Part of that gap is the public members, and part may just be breadth: a nested stack can use many weak but different legs that hand-picking leaves out.
+  - We have 121 full-OOF own runs.
+  - The **wide pool** is every own run with OOF ≥ 0.945, one test style per model under the mixed-refit rule, which comes to about 90 legs.
+  - The **quality pool** is the same rule at OOF ≥ 0.949.
+
+| # | Tag | What | PREDICT |
+|---|---|---|---|
+| 1 | B39sr | wide own pool, C 0.1 | OOF 0.95163–0.95175 (≥ B34sr 0.951626); public ≥ 0.95199 |
+| 2 | B40sr | wide, C 0.03 | OOF within 0.00005 of B39sr |
+| 3 | B41sr | wide, C 0.3 | OOF within 0.00005 of B39sr |
+| 4 | B45sr | wide, C 1.0 | OOF within 0.00005 of B39sr |
+| 5 | B44sr | quality pool (OOF ≥ 0.949), C 0.1 | OOF within 0.00003 of B39sr |
+| 6 | FB30sr | FB28sr legs, C 0.3 | OOF ≥ FB28sr 0.952230 |
+| 7 | FB31sr | FB28sr legs, C 1.0 | OOF within 0.00003 of FB30sr |
+| 8 | FB32sr | FB28sr legs, C 0.03 | OOF below FB28sr (completes the curve) |
+| 9 | FB33sr | FB28sr legs ∪ wide own pool, C 0.1 | OOF ≥ FB28sr + 0.00002 |
+| 10 | FB34sr | the same, C 0.3 | OOF within 0.00003 of FB33sr |
+
+  - **GATE (Final A pool):** Final A switches to the wide pool or the quality pool, whichever has the better OOF, if its OOF beats B34sr by **≥ 0.00005** and its public is **≥ B34sr 0.95199**. Otherwise Final A stays on the B34 legs.
+  - **C for both finals:** the OOF-best C within each pool. Public only confirms the direction.
+  - **GATE (Final B breadth):** FB33/FB34 replace the FB28 legs if their OOF is ≥ +0.00002 over FB28sr and their public is ≥ FB28sr 0.95297.
+  - Fallbacks: F4 · GL8 · NL7 · NL15. Script: `scripts/vm_nov21_chain.sh` (blends only, no fits).

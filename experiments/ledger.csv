@@ -277,13 +277,23 @@ DK6r8,6,refit,DK6r,probe,FAIL,DK6r at full_refit 0.8: public 0.95016 (-0.00010 v
 B32sr,6,refit,B31sr,blend,SCORED,Mixed refit (DK legs fold-mean): public 0.95196 (+0.00004 over B31sr). Gate passes.
 FB27sr,6,refit,FB26sr,blend,SCORED,"Mixed refit for Final B: public 0.95285 (-0.00001 vs FB26sr, tie)."
 B34sr,6,refit,B32sr,blend,SCORED,"B32sr at C 0.1: OOF 0.951626, public 0.95199 (+0.00003): best ours."
-B36sr,6,refit,B34sr,blend,RUNNING,B34sr with DK legs on hybrid tests. PREDICT public >= 0.95199.
-FB28sr,6,refit,FB27sr,blend,RUNNING,FB27sr at C 0.1. PREDICT OOF >= 0.952195.
-B37sr,6,refit,B34sr,blend,RUNNING,B34sr legs at C 0.3 (C bracket).
-B35sr,6,refit,B34sr,blend,RUNNING,B34sr legs at C 0.03 (C bracket).
-FB29sr,6,refit,FB28sr,blend,RUNNING,FB28sr with DK legs on hybrid tests.
-DK6h,6,refit,DK6,probe,RUNNING,Rank mean of fold-mean and refit tests. Variance mechanism: PREDICT >= DK6 0.95069.
-DK2h,6,refit,DK2,probe,RUNNING,Hybrid test. PREDICT >= DK2 0.95085.
-DK1h,6,refit,DK1,probe,RUNNING,Hybrid test. PREDICT >= DK1 0.95071.
-DK7h,6,refit,DK7,probe,RUNNING,Hybrid test. PREDICT >= DK7 0.95073.
-GB5h,6,refit,GB5r,probe,RUNNING,Hybrid test for an init-anchored booster. PREDICT >= GB5r 0.95065.
+B36sr,6,refit,B34sr,blend,SCORED,B34sr with hybrid DK legs: public 0.95199 (tie).
+FB28sr,6,refit,FB27sr,blend,PASS,"FB27sr at C 0.1: OOF 0.952230 (+0.000035), public 0.95297 (+0.00012): best public."
+B37sr,6,refit,B34sr,blend,SCORED,"B34sr legs at C 0.3: OOF 0.951620, public 0.95199. C flat."
+B35sr,6,refit,B34sr,blend,SCORED,"B34sr legs at C 0.03: OOF 0.951616, public 0.95200. C flat."
+FB29sr,6,refit,FB28sr,blend,SCORED,"FB28sr with hybrid DK legs: public 0.95298 (+0.00001, noise)."
+DK6h,6,refit,DK6,probe,FAIL,Hybrid test: public 0.95057 (-0.00012 vs DK6; +0.00010 over midpoint).
+DK2h,6,refit,DK2,probe,FAIL,Hybrid test: public 0.95070 (-0.00015 vs DK2).
+DK1h,6,refit,DK1,probe,FAIL,Hybrid test: public 0.95056 (-0.00015 vs DK1).
+DK7h,6,refit,DK7,probe,FAIL,Hybrid test: public 0.95066 (-0.00007 vs DK7).
+GB5h,6,refit,GB5r,probe,FAIL,"Hybrid test: public 0.95063 (-0.00002 vs GB5r, tie)."
+B39sr,6,pool-breadth,B34sr,blend,RUNNING,"Wide own pool (89 legs, OOF>=0.945, mixed refit), C 0.1. PREDICT OOF 0.95163-0.95175."
+B40sr,6,pool-breadth,B39sr,blend,RUNNING,"Wide own pool, C 0.03."
+B41sr,6,pool-breadth,B39sr,blend,RUNNING,"Wide own pool, C 0.3."
+B45sr,6,pool-breadth,B39sr,blend,RUNNING,"Wide own pool, C 1.0."
+B44sr,6,pool-breadth,B39sr,blend,RUNNING,"Quality own pool (40 legs, OOF>=0.949), C 0.1."
+FB30sr,6,pool-breadth,FB28sr,blend,RUNNING,FB28sr legs at C 0.3.
+FB31sr,6,pool-breadth,FB30sr,blend,RUNNING,FB28sr legs at C 1.0.
+FB32sr,6,pool-breadth,FB28sr,blend,RUNNING,FB28sr legs at C 0.03.
+FB33sr,6,pool-breadth,FB28sr,blend,RUNNING,"FB28sr legs + wide own pool, C 0.1. PREDICT OOF >= FB28sr + 0.00002."
+FB34sr,6,pool-breadth,FB33sr,blend,RUNNING,FB33sr at C 0.3.
