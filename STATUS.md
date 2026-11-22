@@ -1,46 +1,43 @@
 # STATUS — S6E11 (credit-card fraud, ROC AUC)
 
-**Updated 2026-11-21 · Phase 6 (CP6 write-up pending) · deadline 2026-11-30 23:59 UTC (10 days)**
+**Updated 2026-11-22 · Phase 6 (CP6 write-up pending) · deadline 2026-11-30 23:59 UTC (9 days)**
 
 | | |
 |---|---|
-| Best public | **FB29sr 0.95298 / FB28sr 0.95297** (Final B, C 0.1). Ours only: **B35sr 0.95200 / B34sr 0.95199** |
-| Best OOF, ours only (Final A) | B29rm 0.951698 · B21rm 0.951693 · B34sr 0.951626 |
+| Best public | **FB31sr 0.95298 / FB28sr 0.95297** (Final B, C 0.1). Ours only: **B44sr 0.95212** |
+| Best OOF, ours only (Final A) | **B44sr 0.951831** · B39sr 0.951779 · B29rm 0.951698 |
 | Best OOF, Final B | FB23sr 0.952348 · FB28sr 0.952230 |
 | Best single model | GB5 0.950776 OOF. Best public solo: LGI4r 0.95165 |
 
-## What's new (Nov 21)
-- **Final B +0.00012:** moving the 75-leg stack from C 0.01 to C 0.1 helped on both OOF and public. At 0.01 the weights were shrunk too hard.
-- **The hybrid test failed (0 of 4).** Averaging the fold-mean and refit tests is worse than the fold-mean test alone for the scratch boosters.
-- **The refit axis is closed as "mixed refit":**
-  - refit tests for models that start from a GLM or LM, and for GLMs;
-  - fold-mean tests for from-scratch boosters.
-- **Final A's stack C is flat** over 0.03–0.3; we keep C 0.1.
+## What's new (Nov 22)
+- **Final A has a new champion: B44sr.** It stacks a pool of our 40 models with OOF ≥ 0.949, against 15 hand-picked before. OOF +0.000205 and public +0.00013 over B34sr.
+  - Fitting the weights for 40 models at once picks up small signals that adding models one at a time rejected.
+  - The wider pool of 89 (floor 0.945) was worse: the weakest old models add noise.
+- **Stack C is settled at 0.1** for both finals; it is the OOF-best in every pool.
+- **Widening Final B with all 89 own models failed** (public −0.00014).
 
-## Tonight (Nov 21 23:15Z): building on oci-free, blends only
-- **Pool breadth for Final A:**
-  - B39sr stacks a wide pool of all 89 own runs with OOF ≥ 0.945;
-  - B40/B41/B45sr are the same pool at C 0.03, 0.3 and 1.0;
-  - B44sr is a quality pool of 40 runs with OOF ≥ 0.949.
-- **Final B:**
-  - C bracket: FB30sr (C 0.3), FB31sr (C 1.0), FB32sr (C 0.03);
-  - breadth: FB33/FB34sr are FB28's legs plus the wide own pool.
+## Tonight (Nov 22 23:15Z): building on oci-free, blends only
+- **Final A, where to set the floor:**
+  - B47sr (0.9505, 22 legs) · B46sr (0.950, 35) · B48sr (0.9485, 49) · B49sr (0.948, 59);
+  - C check on the B44 pool: B50sr (C 0.3) · B51sr (C 0.03);
+  - seed copies dropped: B52sr.
+- **Final B rebuilt on the quality pool:**
+  - FB35sr: FB28's members plus the B44 pool;
+  - FB36sr: FB28's public members plus the B44 pool;
+  - FB38rm: rank mean of FB28sr and B44sr.
 
 **Gates:**
-- Final A switches pools if the OOF gain is ≥ +0.00005 and public is ≥ 0.95199.
-- Final B widens if the OOF gain is ≥ +0.00002 and public is ≥ 0.95297.
-- C for each final is the OOF-best value.
+- Final A changes floor only if OOF gains ≥ +0.00003 and public is ≥ 0.95212.
+- Final B is rebuilt if OOF gains ≥ +0.00002 and public is ≥ 0.95297.
 
 ## Next
 1. **CP6 write-up.** It needs your approval before Phase 7 (finals):
-   - finals shape;
-   - test style: mixed refit (settled);
-   - C;
-   - the pool (after tonight);
+   - Final A ≈ B44sr family; Final B ≈ FB28 family (or FB35/36);
+   - mixed refit and C 0.1 are settled;
    - the Q17 question;
-   - TF2 seed 2 on this week's GPU, which has reset.
-2. Tomorrow: score the pool-breadth runs.
+   - TF2 seed 2 on this week's GPU.
+2. Tomorrow: score the floor bracket and the Final B rebuild.
 
 ## Open items
 - Dashboard: https://claude.ai/artifact/AK3ntv2PnY1a4YkYEEWMfV
-- Check the VM: `ssh oci-free tail -30 /data/kp_s6e11/logs/nov21_chain.log`
+- Check the VM: `ssh oci-free tail -30 /data/kp_s6e11/logs/nov22_chain.log`
