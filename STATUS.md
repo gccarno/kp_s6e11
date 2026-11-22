@@ -23,13 +23,13 @@
 - **Proposed next axis:** add davutkursun's published members to our pool (TabM, RealMLP, newer LMs).
 - Q17 recommendation: both finals CV-backed. Details are in the README log for 2026-11-22 (b).
 
-## GPU (week Nov 21–27): TF4 running
-- **What:** TF4 is our LM TF2 re-run with a different seed (5 folds × ~3.3 h on a T4, ~16.5 of 30 h).
-- **Status:** folds 0 and 1 have been running since 02:00Z. The VM chain then launches folds 2+3 and 4, merges them, and builds TF24rm (TF2 and TF4 averaged), B53sr, B54sr and FB39sr.
-- **Banking:** they join the queue behind tonight's 10.
-- **When:** about 13:00Z, the chain's ETA.
-- Check: `ssh oci-free tail -20 /data/kp_s6e11/logs/tf4_chain.log`
-- About 13 h of GPU are left this week, not yet allocated.
+## GPU (week Nov 21–27): TF4 finishing, DL1 starting
+- **TF4** (TF2 re-run with seed 7): folds 0–3 done (0.9489 / 0.9502 / 0.9557 / f3). Fold 4 is queued on Kaggle; when it's done the chain builds TF24rm, B53sr, B54sr and FB39sr.
+- **DL1, a different LM:** the same recipe on **distilgpt2** (half the depth, different pretrained weights, same tokenizer). It's the backbone the GReaT examples use. The aim is variety for the stack, not a stronger solo model.
+  - Order: DTR (its own replica on the original rows, ~1.1 h), then fold 0, then a gate (≥ 0.9470), then folds 1–4 (~1.7 h each). ETA ~03:30Z Nov 23.
+  - It's adopted if it adds ≥ +0.00003 OOF to the B44 pool (B55sr) or ≥ +0.00002 to FB36 (FB40sr).
+- Everything is banked behind tonight's 10.
+- Check: `ssh oci-free tail -20 /data/kp_s6e11/logs/dlm_chain.log` (and `tf4_chain.log`).
 
 ## Tonight (Nov 22 23:15Z): building on oci-free, blends only
 - **Final A, where to set the floor:**
@@ -50,7 +50,7 @@
    - Final A ≈ B44sr family; Final B ≈ FB28 family (or FB35/36);
    - mixed refit and C 0.1 are settled;
    - the Q17 question;
-   - TF2 seed 2 on this week's GPU.
+   - this week's LMs: TF4 (seed) and DL1 (distilgpt2).
 2. Tomorrow: score the floor bracket and the Final B rebuild.
 
 ## Open items
