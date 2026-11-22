@@ -16,6 +16,13 @@
 - **Stack C is settled at 0.1** for both finals; it is the OOF-best in every pool.
 - **Widening Final B with all 89 own models failed** (public −0.00014).
 
+## Leaderboard (Nov 22): rank 503 of 2,612
+- The crowd at 0.9550–0.9555 submits forks of public files steered by the public board: models fitted on about 195 scored files.
+  - Those files' own authors replay them on OOF and find they don't carry to private.
+- The honest ceiling is about 0.9526 nested CV. We're at 0.95229 (FB36sr), so the real gap is about 0.0003.
+- **Proposed next axis:** add davutkursun's published members to our pool (TabM, RealMLP, newer LMs).
+- Q17 recommendation: both finals CV-backed. Details are in the README log for 2026-11-22 (b).
+
 ## Tonight (Nov 22 23:15Z): building on oci-free, blends only
 - **Final A, where to set the floor:**
   - B47sr (0.9505, 22 legs) · B46sr (0.950, 35) · B48sr (0.9485, 49) · B49sr (0.948, 59);

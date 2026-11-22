@@ -1294,3 +1294,28 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
   - **GATE (Final A):** another floor replaces B44's pool only if its OOF is **≥ +0.00003** over 0.951831 *and* its public is ≥ 0.95212. Picking the best of six floors by OOF adds a little optimism, which is why the bar is 0.00003 and not 0.
   - **GATE (Final B):** FB35sr or FB36sr replaces FB28sr if its OOF is ≥ +0.00002 and its public is ≥ 0.95297.
   - Fallbacks: F4 · GL8 · NL7 · NL15. Script: `scripts/vm_nov22_chain.sh` (blends only).
+
+### 2026-11-22 (b): why we dropped to rank 503 of 2,612. The board above ~0.9535 is public-steered.
+- **The board (01:23Z):**
+  - we are at 0.95298, rank 503;
+  - 183 teams are at ≥ 0.955 and 4 at ≥ 0.957.
+  - The most common scores are exactly the public chain files: 0.95527 (15 teams), 0.95504 (15), 0.95551 (12), 0.95547 (11). The crowd submits forks of the same public files.
+- **How those files are made** (goodpjw2008 "Board Model + RealMLP" 0.95553, and the Areeb Ali, Malyshev Danil and Asterios Panoras notebooks):
+  - Each of about 195 scored public files is one linear equation about the 60k hidden public labels.
+  - A "board model" fitted on them forecasts a new file's public score, and each version steps the best file along forecast-positive directions by 1–4 points.
+  - Most of these steps have no OOF reading.
+- **Their own audit says it won't hold.** Asterios Panoras's "Will the top survive private?" replays each step on OOF rows:
+  - the 0.95504 file is −37 points on OOF despite being +62 on public;
+  - in their simulation a board-steered step reads +5.0 on public and 0.0 on private.
+  - Public is 20% of the test set and private is 80%.
+- **The honest ceiling:** nested-CV stacks stop at about **0.9526** (davutkursun "The 0.9526 Wall": 92 members 0.9526; goodpjw2008's 201-member stack 0.95257). davutkursun's CV-backed stack is about 0.9526 on public.
+  - Ours: FB36sr nested 0.952293 (public tonight), FB28sr 0.95223 / 0.95298 public, Final A B46sr 0.951866.
+  - Among CV-backed files we are near the front, and the gap to the crowd is mostly public-label fitting.
+  - We expect a large shake-up on private. That is an estimate, not a measurement.
+- **The real gap is about 0.0003 nested CV.** Members we lack that the 0.9526 stacks use: TabM, RealMLP and newer LM outputs (3 of davutkursun's first 10 forward picks are LMs; a TabM at 0.937 alone is pick 6).
+  - davutkursun publishes `members.csv` and the OOF/test arrays on the same five folds.
+  - **Next axis (proposed): ingest those members into `public_lib` and gate them by ADD/SWAP as usual.**
+- **Q17 (for CP6):**
+  - Recommendation: **both finals CV-backed**. Final A is our own models only (B44/B46 family); Final B adds public members (FB28/FB36 family).
+  - The alternative is to spend Final B on a top-of-board file. Asterios's advice is "at most one, the best-supported, not the highest": goodpjw2008's step-E file, public 0.95487, OOF replay +9 points.
+  - Sources: `kaggle kernels pull` of the five notebooks above (not committed).
