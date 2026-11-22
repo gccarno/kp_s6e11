@@ -23,6 +23,14 @@
 - **Proposed next axis:** add davutkursun's published members to our pool (TabM, RealMLP, newer LMs).
 - Q17 recommendation: both finals CV-backed. Details are in the README log for 2026-11-22 (b).
 
+## GPU (week Nov 21–27): TF4 running
+- **What:** TF4 is our LM TF2 re-run with a different seed (5 folds × ~3.3 h on a T4, ~16.5 of 30 h).
+- **Status:** folds 0 and 1 have been running since 02:00Z. The VM chain then launches folds 2+3 and 4, merges them, and builds TF24rm (TF2 and TF4 averaged), B53sr, B54sr and FB39sr.
+- **Banking:** they join the queue behind tonight's 10.
+- **When:** about 13:00Z, the chain's ETA.
+- Check: `ssh oci-free tail -20 /data/kp_s6e11/logs/tf4_chain.log`
+- About 13 h of GPU are left this week, not yet allocated.
+
 ## Tonight (Nov 22 23:15Z): building on oci-free, blends only
 - **Final A, where to set the floor:**
   - B47sr (0.9505, 22 legs) · B46sr (0.950, 35) · B48sr (0.9485, 49) · B49sr (0.948, 59);
