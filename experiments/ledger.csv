@@ -287,13 +287,23 @@ DK2h,6,refit,DK2,probe,FAIL,Hybrid test: public 0.95070 (-0.00015 vs DK2).
 DK1h,6,refit,DK1,probe,FAIL,Hybrid test: public 0.95056 (-0.00015 vs DK1).
 DK7h,6,refit,DK7,probe,FAIL,Hybrid test: public 0.95066 (-0.00007 vs DK7).
 GB5h,6,refit,GB5r,probe,FAIL,"Hybrid test: public 0.95063 (-0.00002 vs GB5r, tie)."
-B39sr,6,pool-breadth,B34sr,blend,RUNNING,"Wide own pool (89 legs, OOF>=0.945, mixed refit), C 0.1. PREDICT OOF 0.95163-0.95175."
-B40sr,6,pool-breadth,B39sr,blend,RUNNING,"Wide own pool, C 0.03."
-B41sr,6,pool-breadth,B39sr,blend,RUNNING,"Wide own pool, C 0.3."
-B45sr,6,pool-breadth,B39sr,blend,RUNNING,"Wide own pool, C 1.0."
-B44sr,6,pool-breadth,B39sr,blend,RUNNING,"Quality own pool (40 legs, OOF>=0.949), C 0.1."
-FB30sr,6,pool-breadth,FB28sr,blend,RUNNING,FB28sr legs at C 0.3.
-FB31sr,6,pool-breadth,FB30sr,blend,RUNNING,FB28sr legs at C 1.0.
-FB32sr,6,pool-breadth,FB28sr,blend,RUNNING,FB28sr legs at C 0.03.
-FB33sr,6,pool-breadth,FB28sr,blend,RUNNING,"FB28sr legs + wide own pool, C 0.1. PREDICT OOF >= FB28sr + 0.00002."
-FB34sr,6,pool-breadth,FB33sr,blend,RUNNING,FB33sr at C 0.3.
+B39sr,6,pool-breadth,B34sr,blend,SCORED,"Wide own pool (89), C 0.1: OOF 0.951779 (+0.000153), public 0.95201 (+0.00002)."
+B40sr,6,pool-breadth,B39sr,blend,SCORED,"Wide pool C 0.03: OOF 0.951773, public 0.95198."
+B41sr,6,pool-breadth,B39sr,blend,SCORED,"Wide pool C 0.3: OOF 0.951760, public 0.95203."
+B45sr,6,pool-breadth,B39sr,blend,SCORED,"Wide pool C 1.0: OOF 0.951737, public 0.95205."
+B44sr,6,pool-breadth,B39sr,blend,PASS,"Quality own pool (40, OOF>=0.949), C 0.1: OOF 0.951831 (+0.000205), public 0.95212 (+0.00013). New Final A."
+FB30sr,6,pool-breadth,FB28sr,blend,SCORED,"FB28 legs C 0.3: OOF 0.952217, public 0.95297."
+FB31sr,6,pool-breadth,FB30sr,blend,SCORED,"FB28 legs C 1.0: OOF 0.952205, public 0.95298."
+FB32sr,6,pool-breadth,FB28sr,blend,SCORED,"FB28 legs C 0.03: OOF 0.952227, public 0.95294."
+FB33sr,6,pool-breadth,FB28sr,blend,FAIL,"FB28 + wide own (149), C 0.1: OOF 0.952226 (-0.000004), public 0.95283 (-0.00014)."
+FB34sr,6,pool-breadth,FB33sr,blend,FAIL,"FB33 at C 0.3: OOF 0.952199, public 0.95280."
+B46sr,6,pool-breadth,B44sr,blend,RUNNING,Own pool floor 0.950 (35 legs).
+B47sr,6,pool-breadth,B44sr,blend,RUNNING,Own pool floor 0.9505 (22 legs).
+B48sr,6,pool-breadth,B44sr,blend,RUNNING,Own pool floor 0.9485 (49 legs).
+B49sr,6,pool-breadth,B44sr,blend,RUNNING,"Own pool floor 0.948 (59 legs, + Z1 TF1)."
+B50sr,6,pool-breadth,B44sr,blend,RUNNING,B44 pool at C 0.3.
+B51sr,6,pool-breadth,B44sr,blend,RUNNING,B44 pool at C 0.03.
+B52sr,6,pool-breadth,B44sr,blend,RUNNING,B44 pool minus 6 seed copies (34 legs).
+FB35sr,6,pool-breadth,FB28sr,blend,RUNNING,"FB28 legs + B44 pool, C 0.1."
+FB36sr,6,pool-breadth,FB28sr,blend,RUNNING,"FB28 public legs + B44 pool (own legs swapped), C 0.1."
+FB38rm,6,pool-breadth,FB28sr,blend,RUNNING,Rank mean FB28sr + B44sr.

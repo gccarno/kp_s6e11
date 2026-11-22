@@ -1257,3 +1257,40 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
   - **C for both finals:** the OOF-best C within each pool. Public only confirms the direction.
   - **GATE (Final B breadth):** FB33/FB34 replace the FB28 legs if their OOF is ≥ +0.00002 over FB28sr and their public is ≥ FB28sr 0.95297.
   - Fallbacks: F4 · GL8 · NL7 · NL15. Script: `scripts/vm_nov21_chain.sh` (blends only, no fits).
+
+### 2026-11-22: quality pool PASSES for Final A (B44sr 0.95212); widening Final B FAILS; Nov 22 slate (pool floor + Final B on the quality pool) pre-registered
+| Run | Pool | C | OOF | Public | vs twin |
+|---|---|---|---|---|---|
+| B34sr | 15 hand-picked | 0.1 | 0.951626 | 0.95199 | (twin) |
+| **B44sr** | **40 (own, OOF ≥ 0.949)** | 0.1 | **0.951831** | **0.95212** | **+0.000205 OOF / +0.00013 public** |
+| B39sr | 89 (own, OOF ≥ 0.945) | 0.1 | 0.951779 | 0.95201 | +0.000153 / +0.00002 |
+| B40sr · B41sr · B45sr | 89 | 0.03 · 0.3 · 1.0 | 0.951773 · 0.951760 · 0.951737 | 0.95198 · 0.95203 · 0.95205 | |
+| FB28sr | 75 | 0.1 | 0.952230 | 0.95297 | (twin) |
+| FB32sr · FB30sr · FB31sr | 75 | 0.03 · 0.3 · 1.0 | 0.952227 · 0.952217 · 0.952205 | 0.95294 · 0.95297 · 0.95298 | |
+| FB33sr · FB34sr | 149 (FB28 + wide own) | 0.1 · 0.3 | 0.952226 · 0.952199 | 0.95283 · 0.95280 | −0.000004 / **−0.00014** |
+
+- **Final A gate PASSES:** B44sr beats B34sr by +0.000205 OOF and +0.00013 public, the same sign on both. **Final A moves to the quality pool.** It is our largest Final A step since TF2.
+  - Why breadth helps: the 15 hand-picked legs were chosen one at a time by ADD/SWAP against a small pool. A nested stack fitting 40 legs at once can use small, partly redundant signals that one-at-a-time gating rejects.
+  - Why the 0.949 floor beat 0.945: the extra 49 legs (old wave-1 models, OOF 0.945–0.949) bring more noise in the weights than signal.
+- **C:** 0.1 is the OOF-best in both pools again (the curves are flat-topped). Public leaned the other way by ≤ 0.00004, which is noise. **C 0.1 is settled for both finals.**
+- **Final B breadth gate FAILS:** FB33sr's OOF was flat (−0.000004) and its public was −0.00014. Adding 74 weak own legs to the 75-leg public pool diluted it. This is the same floor effect as in Final A, only stronger.
+- **Tonight:**
+  - Final A: where should the floor sit, and do seed copies earn their place?
+  - Final B: rebuild it on Final A's new 40-leg own pool instead of the old 15 hand-picked.
+
+| # | Tag | What | PREDICT (OOF) |
+|---|---|---|---|
+| 1 | B46sr | own pool, floor 0.950 (35 legs), C 0.1 | within 0.00003 of B44sr 0.951831 |
+| 2 | B47sr | floor 0.9505 (22 legs) | below B44sr |
+| 3 | B48sr | floor 0.9485 (49 legs; adds the 0.9485–0.949 band) | within 0.00003 of B44sr |
+| 4 | B49sr | floor 0.948 (59 legs; adds Z1 TabPFN and TF1) | within 0.00003 of B44sr |
+| 5 | B50sr | B44 pool, C 0.3 | below B44sr |
+| 6 | B51sr | B44 pool, C 0.03 | below B44sr |
+| 7 | B52sr | B44 pool minus 6 seed copies (GB5s2-4, DK1s1, DG4s1-2): 34 legs | within 0.00002 of B44sr |
+| 8 | FB35sr | FB28sr legs ∪ B44 pool, C 0.1 | ≥ FB28sr 0.952230 + 0.00002 |
+| 9 | FB36sr | FB28's public legs + B44 pool (own legs swapped wholesale), C 0.1 | ≥ FB28sr + 0.00002 |
+| 10 | FB38rm | rank mean of FB28sr and B44sr | below FB28sr (B44sr is the weaker parent) |
+
+  - **GATE (Final A):** another floor replaces B44's pool only if its OOF is **≥ +0.00003** over 0.951831 *and* its public is ≥ 0.95212. Picking the best of six floors by OOF adds a little optimism, which is why the bar is 0.00003 and not 0.
+  - **GATE (Final B):** FB35sr or FB36sr replaces FB28sr if its OOF is ≥ +0.00002 and its public is ≥ 0.95297.
+  - Fallbacks: F4 · GL8 · NL7 · NL15. Script: `scripts/vm_nov22_chain.sh` (blends only).
