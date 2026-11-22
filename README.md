@@ -1319,3 +1319,24 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
   - Recommendation: **both finals CV-backed**. Final A is our own models only (B44/B46 family); Final B adds public members (FB28/FB36 family).
   - The alternative is to spend Final B on a top-of-board file. Asterios's advice is "at most one, the best-supported, not the highest": goodpjw2008's step-E file, public 0.95487, OOF replay +9 points.
   - Sources: `kaggle kernels pull` of the five notebooks above (not committed).
+
+### 2026-11-22 (c): GPU week Nov 21–27 = TF4, a second seed of our LM (user request: "train and bank some language models")
+- **Why a seed and not a new LM variant:**
+  - TF2 is our only proven LM recipe. TF3 (oversample + 6 epochs) and TF2b (6 epochs) both failed.
+  - LM fold scores are noisy (TF2's folds span 0.9492–0.9543), so averaging two seeds should give a cleaner LM leg.
+  - In the stack, B44's GBM seed copies added nothing (B52sr without them scored +0.00002 OOF). So TF4 is mainly tested as **an averaged leg (TF24rm = rank mean of TF2 and TF4)**, with separate legs as the control.
+- **Cost:** 5 folds × ~3.3 h on a T4 = ~16.5 of the week's 30 h. Two kernels run at a time: folds 0+1, then 2+3, then 4, so the wall-clock time is about 10 h.
+  - Everything runs from oci-free (`scripts/vm_tf4_chain.sh`): launch, poll, adopt, merge, blends, bank. Nothing waits on the laptop.
+  - About 13 h remain for a decision after TF4.
+
+| Tag | What | Twin | PREDICT |
+|---|---|---|---|
+| TF4f0–f4 | TF2's fold cfgs with `model_seed` 7 | TF2a / TF2af1–4 | each fold within ±0.001 of TF2's same fold. NOSUBMIT |
+| TF4 | 5 folds merged | TF2 (seed) | OOF 0.9498–0.9506 (TF2 0.950255) |
+| TF24rm | rank mean TF2 + TF4 | TF2 | OOF +0.0002–0.0006 over TF2 |
+| B53sr | B44 pool with TF2 → TF24rm, C 0.1 | B44sr | OOF ≥ 0.951831 + 0.00003 |
+| B54sr | B44 pool + TF4 as its own leg, C 0.1 | B53sr | OOF within 0.00002 of B53sr |
+| FB39sr | FB36sr legs with TF2 → TF24rm, C 0.1 | FB36sr | OOF ≥ 0.952293 + 0.00002 |
+
+  - **GATE:** TF24rm replaces TF2 in both finals' pools if B53sr and FB39sr each gain ≥ +0.00002 OOF and neither loses on public.
+  - **Banking:** TF4, TF24rm, B53sr, B54sr and FB39sr are appended to the scheduler queue *behind* tonight's 10, so they go out on Nov 23 unless that night's plan reorders them.
