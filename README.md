@@ -1340,3 +1340,25 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
 
   - **GATE:** TF24rm replaces TF2 in both finals' pools if B53sr and FB39sr each gain ≥ +0.00002 OOF and neither loses on public.
   - **Banking:** TF4, TF24rm, B53sr, B54sr and FB39sr are appended to the scheduler queue *behind* tonight's 10, so they go out on Nov 23 unless that night's plan reorders them.
+
+### 2026-11-22 (d): the remaining GPU this week = DL1, a different LM (distilgpt2) (user request: "run something different for the LLM. Variety is good")
+- **TF4 so far:** folds 0–3 = 0.948900 / 0.950181 / 0.955662 / f3 done; fold 4 is queued on Kaggle. The chain merges and banks it as planned.
+- **What changes:** the backbone, `gpt2` (12 layers, 124M) → **`distilgpt2`** (6 layers, 82M; same tokenizer, same GPT-2 architecture, so no code change). Everything else is TF2's recipe: compact text-first, 3 epochs, frauds oversampled 3×, lr 1e-4, batch 128, 10 val / 4 test orders.
+- **Why this variant:**
+  - **Diversity, not strength.** A second seed of the same network (TF4) mostly re-draws noise. A different network pretrained on different text, distilled to half the depth, makes different mistakes, and errors that disagree are what a stack can use.
+  - **The generator.** Step 0 showed the rows were sampled through the GPT-2 tokenizer (GReaT). The GReaT examples fine-tune `distilgpt2`, so this is the backbone the generator most plausibly was. We can't verify that; it's a reason to try, not a prediction.
+  - **Cost.** Half the layers ≈ half the time per step, so 5 folds fit the ~13 h left this week; a different tokenizer (SmolLM, Pythia) would need code changes and a fresh untested path.
+- **Its own replica.** TF2 starts from TFR (GPT-2 pre-trained on the 20k original rows). The distilled net can't load those weights, so **DTR** = TFR's cfg with the backbone swapped (30 epochs on the original rows, ~1.1 h).
+- **Order and cost:** DTR (~1.1 h) → DL1f0 → fold-0 gate → f1–f4. About 1.7 h per fold if the halving holds, ~9.6 h total. Two kernels at a time; all driven from oci-free (`scripts/vm_dlm_chain.sh`). The chain waits for tf4f4 to leave Kaggle's queue before pushing code, because a queued kernel checks the code dataset's sha when it starts.
+
+| Tag | What | Twin | PREDICT |
+|---|---|---|---|
+| DTR | TFR cfg, `backbone` distilgpt2 | TFR | replica loss within 0.1 of TFR's 1.79 at 30 ep. NOSUBMIT |
+| DL1f0–f4 | TF2's fold cfgs, `backbone` distilgpt2 from DTR | TF2a / TF2af1–4 | fold 0 0.9470–0.9495 (TF2a 0.949226). NOSUBMIT |
+| DL1 | 5 folds merged | TF2 (backbone) | OOF 0.9475–0.9500; rank corr with TF2 below TF4's |
+| B55sr | B44 pool + DL1, C 0.1 | B44sr | OOF ≥ 0.951831 + 0.00003 |
+| FB40sr | FB36sr legs + DL1, C 0.1 | FB36sr | OOF ≥ 0.952293 + 0.00002 |
+
+  - **FOLD-0 GATE:** DL1f0 ≥ 0.9470 (TF1's fold 0). Below that, the chain stops after fold 1 (already running) and the rest of the quota is saved.
+  - **GATE (adoption):** DL1 joins the Final A pool if B55sr gains ≥ +0.00003 OOF, and the Final B pool if FB40sr gains ≥ +0.00002; neither may lose on public. The solo score is not the test.
+  - **Banking:** DL1, B55sr and FB40sr are appended to the queue behind TF4's five (expected ~03:30Z Nov 23, so they go out on Nov 23 or 24).

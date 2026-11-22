@@ -317,3 +317,12 @@ TF24rm,6,llm,TF2,leg,RUNNING,Rank mean TF2 + TF4: seed-bagged LM leg. PREDICT OO
 B53sr,6,llm,B44sr,blend,RUNNING,B44 pool with TF2 -> TF24rm. PREDICT OOF >= +0.00003.
 B54sr,6,llm,B53sr,blend,RUNNING,B44 pool + TF4 as its own leg.
 FB39sr,6,llm,FB36sr,blend,RUNNING,FB36 legs with TF2 -> TF24rm. PREDICT OOF >= +0.00002.
+DTR,6,llm,TFR,replica,RUNNING,"Compact replica with distilgpt2 (TFR cfg, backbone swapped). NOSUBMIT."
+DL1f0,6,llm,TF2a,part,RUNNING,TF2 fold 0 cfg with backbone distilgpt2 (from DTR). NOSUBMIT.
+DL1f1,6,llm,TF2af1,part,RUNNING,TF2 fold 1 cfg with backbone distilgpt2 (from DTR). NOSUBMIT.
+DL1f2,6,llm,TF2af2,part,RUNNING,TF2 fold 2 cfg with backbone distilgpt2 (from DTR). NOSUBMIT.
+DL1f3,6,llm,TF2af3,part,RUNNING,TF2 fold 3 cfg with backbone distilgpt2 (from DTR). NOSUBMIT.
+DL1f4,6,llm,TF2af4,part,RUNNING,TF2 fold 4 cfg with backbone distilgpt2 (from DTR). NOSUBMIT.
+DL1,6,llm,TF2,leg,RUNNING,"Our LM on distilgpt2 (variety). PREDICT OOF 0.9475-0.9500; rank corr with TF2 below TF4's."
+B55sr,6,llm,B44sr,blend,RUNNING,B44 pool + DL1. PREDICT OOF >= +0.00003.
+FB40sr,6,llm,FB36sr,blend,RUNNING,FB36 legs + DL1. PREDICT OOF >= +0.00002.
