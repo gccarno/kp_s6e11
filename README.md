@@ -1362,3 +1362,47 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
   - **FOLD-0 GATE:** DL1f0 ≥ 0.9470 (TF1's fold 0). Below that, the chain stops after fold 1 (already running) and the rest of the quota is saved.
   - **GATE (adoption):** DL1 joins the Final A pool if B55sr gains ≥ +0.00003 OOF, and the Final B pool if FB40sr gains ≥ +0.00002; neither may lose on public. The solo score is not the test.
   - **Banking:** DL1, B55sr and FB40sr are appended to the queue behind TF4's five (expected ~03:30Z Nov 23, so they go out on Nov 23 or 24).
+
+### 2026-11-23: Nov 22 scored (Final A → B46sr; Final B stays FB28sr); TF4 merged; DL1 fold 0 = TF2's; Nov 23 slate pre-registered
+**Nov 22 results (gates from 2026-11-22):**
+
+| Run | What | OOF | Public | Verdict |
+|---|---|---|---|---|
+| B46sr | own pool, floor 0.950 (35 legs) | 0.951866 (+0.000035) | **0.95213** | **PASS: new Final A** (by a hair) |
+| B47sr | floor 0.9505 (22) | 0.951726 | 0.95205 | |
+| B48sr | floor 0.9485 (49) | 0.951788 | 0.95204 | |
+| B49sr | floor 0.948 (59) | 0.951756 | 0.95203 | |
+| B50sr | B44 pool, C 0.3 | 0.951830 | 0.95216 | public-only; C stays 0.1 |
+| B51sr | B44 pool, C 0.03 | 0.951796 | 0.95207 | |
+| B52sr | B44 pool without seed copies | 0.951850 | 0.95212 | neutral |
+| FB35sr | FB28 legs + B44 pool | 0.952273 | 0.95295 | FAIL |
+| FB36sr | FB28 public legs + B44 pool | 0.952293 | 0.95295 | FAIL (needed ≥ 0.95297) |
+| FB38rm | rank mean FB28sr + B44sr | 0.952196 | 0.95270 | FAIL |
+
+- **What the floor bracket says:** OOF and public both peak at a floor of 0.949–0.950 and fall away on either side. Too few legs loses real signal; too many adds noise the stack partly fits. B46 vs B44 is a difference of five legs and +0.00001 public, so in practice it's a tie; the pre-registered rule picks B46sr. **The pool-breadth axis closes.**
+- **Final B:** adding our pool to FB28's legs raises OOF (+0.00004–0.00006) but loses on public three times out of three (FB33, FB35, FB36). The public members already carry what our extra legs add, and the stack's extra weights cost more than they gain. Final B stays FB28sr.
+
+**TF4 (TF2 at seed 7):** folds 0.948900 / 0.950181 / 0.955662 / 0.950282 / 0.945973, **OOF 0.950149** (predicted 0.9498–0.9506, held). The two-seed rank mean **TF24rm = 0.950458** (+0.000203, the bottom of the predicted +0.0002–0.0006). In the stacks: B53sr (B44 pool, TF2 → TF24rm) 0.951870 (+0.000039), FB39sr 0.952325 (+0.000032), B54sr (TF4 as a separate leg) 0.951861. Averaging the seeds first beats giving the stack two noisy copies, as with the boosters. Public is still pending for all of them.
+
+**DL1 (distilgpt2):** DTR's replica loss is 1.838 (TFR 1.79; prediction held). **Fold 0 = 0.949159, level with TF2's 0.949226**, so the half-depth network loses nothing on its own. The gate passed and folds 1–4 are running (done ~05:30Z). Whether it brings anything *different* is the stack test below.
+
+**Nov 23 slate, pre-registered.** TF24rm and DL1 are tested on the **actual finals' legs** (B46sr for A, FB28sr for B), not on B44/FB36. Two were built at 01:31Z, before this entry was committed; their OOF is reported with the PREDICT they were run under (in `--notes`):
+
+| # | Tag | What | Twin | PREDICT (OOF) | Built |
+|---|---|---|---|---|---|
+| 1 | B53sr | B44 pool, TF2 → TF24rm | B44sr | ≥ +0.00003 | 0.951870 ✓ |
+| 2 | FB41sr | FB28sr legs, TF2 → TF24rm | FB28sr | ≥ 0.952250 | 0.952279 ✓ |
+| 3 | B56sr | B46sr legs, TF2 → TF24rm | B46sr | ≥ 0.951896 | 0.951905 ✓ |
+| 4 | B55sr | B44 pool + DL1 | B44sr | ≥ 0.951861 | |
+| 5 | FB42sr | FB28sr legs + DL1 | FB28sr | ≥ 0.952250 | |
+| 6 | B57sr | B46 legs, TF24rm + DL1 | B56sr | ≥ B56sr + 0.00002 | |
+| 7 | FB43sr | FB28 legs, TF24rm + DL1 | FB41sr | ≥ FB41sr + 0.00002 | |
+| 8 | DL1 | distilgpt2 LM solo | TF2 | 0.9475–0.9500 | |
+| 9 | FB39sr | FB36 legs, TF2 → TF24rm | FB36sr | ≥ +0.00002 | 0.952325 ✓ |
+| 10 | TF24rm | two-seed LM solo | TF2 | | 0.950458 |
+
+- **Behind them (fallbacks if DL1 doesn't merge by 22:30Z):** TF4, B54sr, FB40sr, F4, GL8, NL7, NL15.
+- **GATES:**
+  - **TF24rm** replaces TF2 in a final if that final's twin gains its OOF bar and doesn't lose on public: B56sr vs B46sr (0.95213) for A, FB41sr vs FB28sr (0.95297) for B.
+  - **DL1** joins a final under the same rule: B57sr vs B56sr, FB43sr vs FB41sr (or B55sr/FB42sr if TF24rm fails).
+- Built on oci-free by `scripts/vm_nov23_chain.sh`. It waits for the DL1 chain, then orders the queue.
