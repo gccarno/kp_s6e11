@@ -1,30 +1,43 @@
 # STATUS — S6E11 (credit-card fraud, ROC AUC)
 
-**Updated 2026-11-23 01:45Z · Phase 6 (CP6 write-up pending) · deadline 2026-11-30 23:59 UTC (8 days)**
+**Updated 2026-11-24 00:30Z · Phase 6 (CP6 write-up pending) · deadline 2026-11-30 23:59 UTC (7 days)**
 
 | | |
 |---|---|
 | Final A (ours only) | **B46sr**: OOF 0.951866, public 0.95213 (own pool, floor 0.950, C 0.1) |
 | Final B | **FB28sr**: OOF 0.952230, public 0.95297 (best public FB31sr 0.95298) |
-| Best LM | TF24rm (two seeds of TF2, averaged) 0.950458 · TF2 0.950255 · DL1 fold 0 0.949159 |
-| Best single model | GB5 0.950776 OOF; best public solo LGI4r 0.95165 |
+| Best LM | LM3rm (TF2+TF4+DL1 averaged) 0.950831 · DL1 (distilgpt2) 0.950473 · TF2 0.950255 |
+| Best OOF with DL1 | Final A family B58sr 0.952018 · Final B family FB43sr## What's new (Nov 24)
+- **DL1, our LM on distilgpt2, is the best LM we have: OOF 0.950473**, above GPT-2's TF2, and more *different* from TF2 than a second seed is.
+- **On OOF it's the biggest step in a week:** it adds +0.00012 to +0.00015 to both finals.
+- **On public, every DL1 blend lost about 0.00013, and DL1 alone lost 0.0009.**
+- **Why that doesn't settle it (new measurement):**
+  - Public is a 60k-row sample. On a sample that size, the noise on the difference between two blends is about 0.00018, bigger than the effect.
+  - The four blends share DL1's test file, so they're one draw, not four. That draw is about 1.4 sd unlucky (p ≈ 0.1).
+  - On the full 700k OOF the gain is about 2.5 sd. Private (240k rows) is closer to OOF than public is.
+- **As pre-registered, DL1 and TF24rm both fail** ("must not lose on public"). Whether DL1 goes into the finals anyway is **your CP6 decision**.
+- The "must not lose on public" rule is too strict for changes this small, but I won't rewrite a gate after seeing the result.
 
-## What's new (Nov 23)
-- **Final A moves to B46sr** (floor 0.950). It passed its gate by a hair (+0.000035 OOF, +0.00001 public), so it's effectively tied with B44sr. Floors above and below are worse, so the pool question is closed.
-- **Final B stays FB28sr.** Adding our models to it raises OOF but lost on public three times.
-- **TF4 (our LM, second seed): OOF 0.950149.** Averaged with TF2 → **TF24rm 0.950458**. It adds +0.00004–0.00005 OOF to both finals' stacks (B56sr, FB41sr); public is tested tonight.
-- **DL1, our LM on distilgpt2:** fold 0 scores 0.949159, the same as GPT-2's, at half the depth. Folds 1–4 finish ~05:30Z; then the stack tells us whether it adds anything different.
+## Tonight (Nov 24 23:15Z, banked, dry-run 10/10)
+How the LM legs should enter each final (OOF decides; public is a sanity check):
+1. B58sr (B46 + DL1, 0.952018)
+2. FB44sr (FB28 with TF1 → DL1, 0.952360)
+3. B59sr (three separate LMs)
+4. B60sr (one averaged LM leg)
+5. FB45sr
+6. FB46sr
+7. LM3rm (solo)
+8. B54sr
+9. TF4
+10. FB40sr
 
-## Tonight (Nov 23 23:15Z): building on oci-free
-1. B53sr · 2. FB41sr · 3. B56sr: TF24rm in each final
-4. B55sr · 5. FB42sr: DL1 in each final
-6. B57sr · 7. FB43sr: TF24rm and DL1 together
-8. DL1 solo · 9. FB39sr · 10. TF24rm solo
-- If DL1 doesn't merge by 22:30Z, TF4, B54sr and the old probes fill the slots.
-- **Gates:** each LM change is adopted in a final if its twin gains the OOF bar (A +0.00003, B +0.00002) and doesn't lose on public (A 0.95213, B 0.95297).
+- **Findings so far:** adding DL1 alone gets the whole gain, and TF4/TF24rm add nothing on top. Averaging the three LMs into one leg is slightly worse than letting the stack weight DL1 separately.
 
-## GPU (week Nov 21–27)
-- TF4 done (~16.5 h). DTR + DL1 ≈ 9.5 h, finishing ~05:30Z. That's close to the 30 h cap; the next reset is Nov 28.
+## GPU
+- This week's quota is about 3 h from the cap; it resets Nov 28.
+- **Option:** a second seed of DL1 (≈9 h) right after the reset would finish about Nov 28 evening, just in time for the finals.
+
+ ≈ 9.5 h, finishing ~05:30Z. That's close to the 30 h cap; the next reset is Nov 28.
 
 ## Next
 1. **CP6 write-up** (needs your approval before the finals phase): Final A = B46 family, Final B = FB28 family, plus the LM legs, the Q17 question, and the finals schedule.

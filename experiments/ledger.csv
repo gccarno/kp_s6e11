@@ -331,10 +331,10 @@ FB41sr,6,llm,FB28sr,blend,FAIL,"FB28 legs TF2 -> TF24rm: OOF +0.000049, public 0
 FB42sr,6,llm,FB28sr,blend,FAIL,"FB28 legs + DL1: OOF +0.000133 (0.952363), public 0.95282 (-0.00015; z -1.5). Fails as pre-registered; CP6 decision."
 B57sr,6,llm,B56sr,blend,FAIL,"B46 legs TF24rm + DL1: OOF 0.952024 (+0.000119 vs B56sr), public 0.95198 (-0.00013; z -1.3)."
 FB43sr,6,llm,FB41sr,blend,FAIL,"FB28 legs TF24rm + DL1: OOF 0.952383 (+0.000104 vs FB41sr), public 0.95284 (-0.00012; z -1.3)."
-LM3rm,6,llm,TF24rm,leg,RUNNING,Rank mean TF2+TF4+DL1. PREDICT OOF >= 0.9507.
-B58sr,6,llm,B46sr,blend,RUNNING,B46 legs + DL1. PREDICT OOF >= +0.0001.
-B59sr,6,llm,B57sr,blend,RUNNING,"B46 legs + TF4 + DL1, three separate LMs. PREDICT within 0.00002 of B57sr."
-B60sr,6,llm,B57sr,blend,RUNNING,"B46 legs, TF2 -> LM3rm. PREDICT below B57sr."
-FB44sr,6,llm,FB28sr,blend,RUNNING,"FB28 legs, TF1 -> DL1. PREDICT OOF >= +0.0001."
-FB45sr,6,llm,FB43sr,blend,RUNNING,FB43 legs minus TF1. PREDICT within 0.00002.
-FB46sr,6,llm,FB42sr,blend,RUNNING,FB28 legs + TF4 + DL1. PREDICT within 0.00002.
+LM3rm,6,llm,TF24rm,leg,BANKED,OOF 0.950831 (+0.000373 vs TF24rm); best LM. PREDICT >= 0.9507 held.
+B58sr,6,llm,B46sr,blend,BANKED,B46 legs + DL1: OOF 0.952018 (+0.000152). PREDICT held. Best Final A candidate on OOF.
+B59sr,6,llm,B57sr,blend,BANKED,Three separate LMs: OOF 0.952022 (B57sr 0.952024). PREDICT held; TF4 adds nothing once DL1 is in.
+B60sr,6,llm,B57sr,blend,BANKED,One averaged LM leg: OOF 0.951998 (-0.000026 vs B57sr). PREDICT held: the stack uses DL1's own errors a little beyond averaging.
+FB44sr,6,llm,FB28sr,blend,BANKED,FB28 legs TF1 -> DL1: OOF 0.952360 (+0.000130). PREDICT held.
+FB45sr,6,llm,FB43sr,blend,BANKED,FB43 minus TF1: OOF 0.952371 (FB43sr 0.952383). PREDICT held.
+FB46sr,6,llm,FB42sr,blend,BANKED,FB28 + TF4 + DL1: OOF 0.952378 (FB42sr 0.952363). PREDICT held.
