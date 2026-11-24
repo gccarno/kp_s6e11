@@ -1406,3 +1406,57 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
   - **TF24rm** replaces TF2 in a final if that final's twin gains its OOF bar and doesn't lose on public: B56sr vs B46sr (0.95213) for A, FB41sr vs FB28sr (0.95297) for B.
   - **DL1** joins a final under the same rule: B57sr vs B56sr, FB43sr vs FB41sr (or B55sr/FB42sr if TF24rm fails).
 - Built on oci-free by `scripts/vm_nov23_chain.sh`. It waits for the DL1 chain, then orders the queue.
+
+### 2026-11-24: Nov 23 scored: DL1 is the biggest OOF step in a week and loses on public; the public board can't resolve it; Nov 24 slate pre-registered
+**DL1 (distilgpt2 LM): OOF 0.950473**, above TF2 (0.950255) and above its predicted 0.9475–0.9500. Folds 0.949159 / 0.950696 / 0.955692 / 0.950418 / 0.946586; it beats TF2 on 3 of 5. Rank corr with TF2 is 0.9859 (TF4~TF2 0.9921), so it is both as strong and more different, which is what we wanted.
+
+**Nov 23 results:**
+
+| Run | What | OOF Δ vs twin | Public | Public Δ |
+|---|---|---|---|---|
+| B53sr | B44 pool, TF2 → TF24rm | +0.000039 | 0.95212 | 0 |
+| B56sr | B46 legs, TF2 → TF24rm | +0.000039 | 0.95211 | −0.00002 |
+| FB41sr | FB28 legs, TF2 → TF24rm | +0.000049 | 0.95296 | −0.00001 |
+| FB39sr | FB36 legs, TF2 → TF24rm | +0.000032 | 0.95292 | −0.00003 |
+| B55sr | B44 pool + DL1 | **+0.000142** | 0.95198 | −0.00014 |
+| B57sr | B46 legs, TF24rm + DL1 | **+0.000119** | 0.95198 | −0.00013 |
+| FB42sr | FB28 legs + DL1 | **+0.000133** | 0.95282 | −0.00015 |
+| FB43sr | FB28 legs, TF24rm + DL1 | **+0.000104** | 0.95284 | −0.00012 |
+| DL1 | solo vs TF2 | +0.000218 | 0.94983 | −0.00089 |
+| TF24rm | solo vs TF2 | +0.000203 | 0.95067 | −0.00005 |
+
+- **Pre-registered gates:** TF24rm loses on public by 0.00001–0.00002 in both finals, so it **fails as written**. DL1 loses by 0.00012–0.00015 in every blend, so it **fails as written**.
+- **Is DL1's test file broken? No.** Rank corr DL1~TF2 is 0.9859 on OOF and 0.9899 on test; mean probability is 0.01737 on both; each fold's test predictions correlate with TF2's fold the same way (0.983–0.987).
+- **How much can public resolve? (new instrument)** We drew 400 random 60k-row subsets of the OOF (the public board is 60k test rows) and measured the paired AUC difference of each twin pair:
+
+| Pair | OOF Δ | sd on a 60k subset | Public Δ | z | P(Δ ≤ observed) |
+|---|---|---|---|---|---|
+| B57sr − B56sr | +0.000118 | 0.000184 | −0.00013 | −1.3 | 0.10 |
+| B55sr − B44sr | +0.000142 | 0.000206 | −0.00014 | −1.4 | 0.10 |
+| FB42sr − FB28sr | +0.000134 | 0.000190 | −0.00015 | −1.5 | 0.09 |
+| FB43sr − FB41sr | +0.000104 | 0.000169 | −0.00012 | −1.3 | 0.11 |
+| DL1 − TF2 | +0.000218 | 0.000625 | −0.00089 | −1.8 | 0.06 |
+| B56sr − B46sr | +0.000039 | 0.000094 | −0.00002 | −0.6 | 0.24 |
+| FB41sr − FB28sr | +0.000049 | 0.000088 | −0.00001 | −0.7 | 0.24 |
+
+- **What this means:**
+  - A 60k public sample cannot see a +0.0001 change between blends. The noise on the difference is about twice the effect.
+  - The four DL1 blends share DL1's test predictions, so they are one draw, not four. That draw is about 1.4 sd unlucky (p ≈ 0.1). Every TF24rm reading is inside 0.7 sd.
+  - On the full 700k OOF, the same paired sd is about 0.00005, so DL1's +0.00012–0.00014 is about 2.5 sd. The private board (240k rows, sd ≈ 0.00009) is closer to OOF than to public.
+  - **Lesson for the gates:** "must not lose on public" is a fair veto only for changes much bigger than the 60k-subset sd. For blend changes below ~0.0002 it is a coin flip weighted by noise. Since the gates were pre-registered, both verdicts stand as FAIL here. **Whether to override them for the finals is a CP6 decision**: DL1 is the strongest OOF evidence we have, and it rests on OOF alone.
+
+**Nov 24 slate, pre-registered.** How should the three LM legs enter each final? OOF decides; public on these is a sanity check, not a gate (sd 0.00009–0.0002, as above).
+
+| # | Tag | What | Twin | PREDICT (OOF) |
+|---|---|---|---|---|
+| 1 | B58sr | B46 legs + DL1 | B46sr | ≥ +0.0001 |
+| 2 | FB44sr | FB28 legs, TF1 → DL1 | FB28sr | ≥ +0.0001 |
+| 3 | B59sr | B46 legs + TF4 + DL1 (three separate LMs) | B57sr | within 0.00002 |
+| 4 | B60sr | B46 legs, TF2 → LM3rm (one averaged LM leg) | B57sr | below B57sr |
+| 5 | FB45sr | FB28 legs, TF1 dropped, TF2 → TF24rm, + DL1 | FB43sr | within 0.00002 |
+| 6 | FB46sr | FB28 legs + TF4 + DL1 | FB42sr | within 0.00002 |
+| 7 | LM3rm | rank mean TF2 + TF4 + DL1, solo | TF24rm | ≥ 0.9507 |
+| 8–10 | B54sr, TF4, FB40sr | banked from Nov 22–23 | | |
+
+- **Mechanism being tested:** does the stack want DL1 as its own leg (B58/B59sr), or is the gain just LM averaging (B60sr)? If B60sr matches B57sr, averaging explains it; if it falls below, the stack is using DL1's different errors.
+- Built on oci-free by `scripts/vm_nov24_chain.sh`.

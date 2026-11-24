@@ -313,21 +313,28 @@ TF4f2,6,llm,TF2af2,part,PART,0.955662.
 TF4f3,6,llm,TF2af3,part,PART,0.950282.
 TF4f4,6,llm,TF2af4,part,PART,0.945973.
 TF4,6,llm,TF2,leg,BANKED,"Seed 7: OOF 0.950149 (TF2 0.950255), inside the predicted 0.9498-0.9506."
-TF24rm,6,llm,TF2,leg,BANKED,"Rank mean TF2+TF4: OOF 0.950458 (+0.000203 over TF2), bottom of the predicted +0.0002-0.0006."
-B53sr,6,llm,B44sr,blend,BANKED,"B44 pool TF2 -> TF24rm: OOF 0.951870 (+0.000039), passes the OOF half; public pending."
+TF24rm,6,llm,TF2,leg,SCORED,"Rank mean TF2+TF4: OOF 0.950458 (+0.000203), public 0.95067 (-0.00005)."
+B53sr,6,llm,B44sr,blend,SCORED,"B44 pool TF2 -> TF24rm: OOF +0.000039, public 0.95212 (=)."
 B54sr,6,llm,B53sr,blend,BANKED,B44 pool + TF4 separate: OOF 0.951861 (-0.000009 vs B53sr; prediction held).
-FB39sr,6,llm,FB36sr,blend,BANKED,FB36 legs TF2 -> TF24rm: OOF 0.952325 (+0.000032); its base FB36sr failed public.
+FB39sr,6,llm,FB36sr,blend,SCORED,"FB36 legs TF2 -> TF24rm: OOF +0.000032, public 0.95292 (-0.00003)."
 DTR,6,llm,TFR,replica,DONE,"distilgpt2 replica, 30 ep: loss 1.838 (TFR 1.79; within 0.1, prediction held)."
-DL1f0,6,llm,TF2a,part,PART,0.949159 (TF2a 0.949226): fold-0 gate 0.9470 passes; folds 1-4 running.
-DL1f1,6,llm,TF2af1,part,RUNNING,TF2 fold 1 cfg with backbone distilgpt2 (from DTR). NOSUBMIT.
-DL1f2,6,llm,TF2af2,part,RUNNING,TF2 fold 2 cfg with backbone distilgpt2 (from DTR). NOSUBMIT.
-DL1f3,6,llm,TF2af3,part,RUNNING,TF2 fold 3 cfg with backbone distilgpt2 (from DTR). NOSUBMIT.
-DL1f4,6,llm,TF2af4,part,RUNNING,TF2 fold 4 cfg with backbone distilgpt2 (from DTR). NOSUBMIT.
-DL1,6,llm,TF2,leg,RUNNING,Our LM on distilgpt2 (variety). PREDICT OOF 0.9475-0.9500; rank corr with TF2 below TF4's.
-B55sr,6,llm,B44sr,blend,RUNNING,B44 pool + DL1. PREDICT OOF >= +0.00003.
-FB40sr,6,llm,FB36sr,blend,RUNNING,FB36 legs + DL1. PREDICT OOF >= +0.00002.
-B56sr,6,llm,B46sr,blend,BANKED,B46sr legs TF2 -> TF24rm: OOF 0.951905 (+0.000039). PREDICT >= +0.00003 held.
-FB41sr,6,llm,FB28sr,blend,BANKED,FB28sr legs TF2 -> TF24rm: OOF 0.952279 (+0.000049). PREDICT >= +0.00002 held.
-FB42sr,6,llm,FB28sr,blend,RUNNING,FB28sr legs + DL1. PREDICT OOF >= +0.00002.
-B57sr,6,llm,B56sr,blend,RUNNING,"B46 legs, TF24rm + DL1. PREDICT OOF >= B56sr + 0.00002."
-FB43sr,6,llm,FB41sr,blend,RUNNING,"FB28 legs, TF24rm + DL1. PREDICT OOF >= FB41sr + 0.00002."
+DL1f0,6,llm,TF2a,part,PART,0.949159
+DL1f1,6,llm,TF2af1,part,PART,0.950696
+DL1f2,6,llm,TF2af2,part,PART,0.955692
+DL1f3,6,llm,TF2af3,part,PART,0.950418
+DL1f4,6,llm,TF2af4,part,PART,0.946586
+DL1,6,llm,TF2,leg,SCORED,"distilgpt2 LM: OOF 0.950473 (+0.000218 vs TF2; above predicted 0.9475-0.9500), public 0.94983 (-0.00089, z -1.8 on a 60k subset). Rank corr with TF2 0.9859."
+B55sr,6,llm,B44sr,blend,FAIL,"B44 pool + DL1: OOF +0.000142, public 0.95198 (-0.00014; z -1.4). Fails as pre-registered; CP6 decision."
+FB40sr,6,llm,FB36sr,blend,BANKED,FB36 legs + DL1: OOF 0.952400.
+B56sr,6,llm,B46sr,blend,FAIL,"B46 legs TF2 -> TF24rm: OOF +0.000039, public 0.95211 (-0.00002; z -0.6). Fails as pre-registered."
+FB41sr,6,llm,FB28sr,blend,FAIL,"FB28 legs TF2 -> TF24rm: OOF +0.000049, public 0.95296 (-0.00001; z -0.7). Fails as pre-registered."
+FB42sr,6,llm,FB28sr,blend,FAIL,"FB28 legs + DL1: OOF +0.000133 (0.952363), public 0.95282 (-0.00015; z -1.5). Fails as pre-registered; CP6 decision."
+B57sr,6,llm,B56sr,blend,FAIL,"B46 legs TF24rm + DL1: OOF 0.952024 (+0.000119 vs B56sr), public 0.95198 (-0.00013; z -1.3)."
+FB43sr,6,llm,FB41sr,blend,FAIL,"FB28 legs TF24rm + DL1: OOF 0.952383 (+0.000104 vs FB41sr), public 0.95284 (-0.00012; z -1.3)."
+LM3rm,6,llm,TF24rm,leg,RUNNING,Rank mean TF2+TF4+DL1. PREDICT OOF >= 0.9507.
+B58sr,6,llm,B46sr,blend,RUNNING,B46 legs + DL1. PREDICT OOF >= +0.0001.
+B59sr,6,llm,B57sr,blend,RUNNING,"B46 legs + TF4 + DL1, three separate LMs. PREDICT within 0.00002 of B57sr."
+B60sr,6,llm,B57sr,blend,RUNNING,"B46 legs, TF2 -> LM3rm. PREDICT below B57sr."
+FB44sr,6,llm,FB28sr,blend,RUNNING,"FB28 legs, TF1 -> DL1. PREDICT OOF >= +0.0001."
+FB45sr,6,llm,FB43sr,blend,RUNNING,FB43 legs minus TF1. PREDICT within 0.00002.
+FB46sr,6,llm,FB42sr,blend,RUNNING,FB28 legs + TF4 + DL1. PREDICT within 0.00002.
