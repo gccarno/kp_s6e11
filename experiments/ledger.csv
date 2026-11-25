@@ -359,9 +359,10 @@ P_xiffly_07_xgb_token_plan_w,6,public,,member,INFO,Public member 07_xgb_token_pl
 P_xiffly_09_catboost_ctr2_group,6,public,,member,INFO,Public member 09_catboost_ctr2_group from xiffly/s6e11-eleven-models-oof-0-951227: OOF 0.949188; Final B only
 P_xiffly_10_xgb_freq_block,6,public,,member,INFO,Public member 10_xgb_freq_block from xiffly/s6e11-eleven-models-oof-0-951227: OOF 0.951118; Final B only
 P_xiffly_11_posterior_bpe_token,6,public,,member,INFO,Public member 11_posterior_bpe_token from xiffly/s6e11-eleven-models-oof-0-951227: OOF 0.950829; Final B only
-FB48sr,6,public,FB42sr,blend,RUNNING,FB28 legs + DL1 + 20 new public members. PREDICT OOF >= 0.952463.
-FB47sr,6,public,FB28sr,blend,RUNNING,FB28 legs + 20 new public members. PREDICT OOF >= 0.952330.
-FB54sr,6,public,B58sr,blend,RUNNING,B58 legs (ours + DL1) + 20 new public members only. PREDICT between B58sr and FB48sr.
-FB49sr,6,public,FB28sr,blend,RUNNING,FB28 legs + xiffly's 10. PREDICT OOF >= +0.00005.
-FB50sr,6,public,FB28sr,blend,RUNNING,FB28 legs + 10 GLM-boost/RealMLP members. PREDICT OOF >= +0.00005.
-FB51sr,6,public,FB48sr,blend,RUNNING,FB48 legs at C 0.3. PREDICT within 0.00003.
+FB48sr,6,public,FB42sr,blend,BANKED,FB28 + DL1 + 20 new: OOF 0.952419 (+0.000056 vs FB42sr; PREDICT +0.0001 missed). Best Final B OOF.
+FB47sr,6,public,FB28sr,blend,BANKED,FB28 + 20 new: OOF 0.952280 (+0.000050; PREDICT +0.0001 missed).
+FB54sr,6,public,B58sr,blend,BANKED,Ours + DL1 + 20 new only: OOF 0.952201 (held).
+FB49sr,6,public,FB28sr,blend,BANKED,FB28 + xiffly 10: OOF 0.952216 (-0.000014; PREDICT failed). Correlated token-plan trees add noise.
+FB50sr,6,public,FB28sr,blend,BANKED,FB28 + GLM-boost/RealMLP 10: OOF 0.952298 (+0.000068; held).
+FB51sr,6,public,FB48sr,blend,BANKED,FB48 legs C 0.3: OOF 0.952392 (-0.000027; held). C stays 0.1.
+FB55sr,6,public,FB48sr,blend,RUNNING,FB42 legs + 10 GLM-boost/RealMLP members (no xiffly). PREDICT OOF >= 0.952419.

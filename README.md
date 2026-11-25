@@ -1551,3 +1551,20 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
 
 - **GATE (Final B).** Using the CP6 lesson, the bar is on OOF. A new stack replaces Final B's candidate if it gains **≥ +0.0001 OOF**. Public is used only as a veto against something broken: a drop below 0.9525. A +0.0001 change can't be read on 60k rows (paired sd ≈ 0.0002). *This changes the gate form from the last three slates, and it's written down before any of these runs exist.*
 - Built on oci-free by `scripts/vm_nov25_chain.sh`.
+
+### 2026-11-25 (c): Nov 25 slate built (01:00Z); one addition pre-registered
+| Tag | OOF | vs twin | PREDICT | |
+|---|---|---|---|---|
+| FB48sr | **0.952419** | +0.000056 vs FB42sr | ≥ +0.0001 | missed |
+| FB47sr | 0.952280 | +0.000050 vs FB28sr | ≥ +0.0001 | missed |
+| FB50sr (+ GLM-boost/RealMLP 10) | 0.952298 | +0.000068 | ≥ +0.00005 | held |
+| FB49sr (+ xiffly 10) | 0.952216 | −0.000014 | ≥ +0.00005 | **failed** |
+| FB51sr (C 0.3) | 0.952392 | −0.000027 vs FB48sr | within 0.00003 | held |
+| FB54sr (ours + DL1 + the 20 new) | 0.952201 | | between B58sr and FB48sr | held |
+
+- **What this says:**
+  - The new libraries are mostly redundant with the 60 public members we already had: +0.00005, not +0.0001.
+  - **The GLM-boost/RealMLP half carries all of it.** xiffly's ten token-plan trees are strong alone (up to 0.9511) but correlated with each other and with our digit-key trees, so the stack spends weights on noise.
+  - FB54sr shows that the 20 new members alone recover about two-thirds of what the old 60-member public pool adds to our models.
+- **Gate:** no stack reaches +0.0001, so Final B's candidates stay FB28sr / FB42sr (D1).
+- **Addition (pre-registered before it's built):** **FB55sr** = FB42sr legs + the 10 GLM-boost/RealMLP members. TWIN FB48sr (drop xiffly). PREDICT OOF ≥ FB48sr (0.952419). It takes NL15's slot.
