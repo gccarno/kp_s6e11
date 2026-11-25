@@ -1,48 +1,46 @@
 # STATUS — S6E11 (credit-card fraud, ROC AUC)
 
-**Updated 2026-11-24 00:30Z · Phase 6 (CP6 write-up pending) · deadline 2026-11-30 23:59 UTC (7 days)**
+**Updated 2026-11-25 01:10Z · Checkpoint 6 written (README), awaiting your decisions · deadline 2026-11-30 23:59 UTC**
 
 | | |
 |---|---|
-| Final A (ours only) | **B46sr**: OOF 0.951866, public 0.95213 (own pool, floor 0.950, C 0.1) |
-| Final B | **FB28sr**: OOF 0.952230, public 0.95297 (best public FB31sr 0.95298) |
-| Best LM | LM3rm (TF2+TF4+DL1 averaged) 0.950831 · DL1 (distilgpt2) 0.950473 · TF2 0.950255 |
-| Best OOF with DL1 | Final A family B58sr 0.952018 · Final B family FB43sr## What's new (Nov 24)
-- **DL1, our LM on distilgpt2, is the best LM we have: OOF 0.950473**, above GPT-2's TF2, and more *different* from TF2 than a second seed is.
-- **On OOF it's the biggest step in a week:** it adds +0.00012 to +0.00015 to both finals.
-- **On public, every DL1 blend lost about 0.00013, and DL1 alone lost 0.0009.**
-- **Why that doesn't settle it (new measurement):**
-  - Public is a 60k-row sample. On a sample that size, the noise on the difference between two blends is about 0.00018, bigger than the effect.
-  - The four blends share DL1's test file, so they're one draw, not four. That draw is about 1.4 sd unlucky (p ≈ 0.1).
-  - On the full 700k OOF the gain is about 2.5 sd. Private (240k rows) is closer to OOF than public is.
-- **As pre-registered, DL1 and TF24rm both fail** ("must not lose on public"). Whether DL1 goes into the finals anyway is **your CP6 decision**.
-- The "must not lose on public" rule is too strict for changes this small, but I won't rewrite a gate after seeing the result.
+| Final A (ours only) | **B46sr** 0.951866 / 0.95213 · with DL1: **B58sr 0.952018** / 0.95198 |
+| Final B | **FB28sr** 0.952230 / 0.95297 · with DL1: FB42sr 0.952363 / 0.95282 · best OOF: **FB55sr 0.952442** (DL1 + 10 new members; public tonight) |
+| Best LM | LM3rm 0.950831 · DL1 (distilgpt2) 0.950473 · TF2 0.950255 |
 
-## Tonight (Nov 24 23:15Z, banked, dry-run 10/10)
-How the LM legs should enter each final (OOF decides; public is a sanity check):
-1. B58sr (B46 + DL1, 0.952018)
-2. FB44sr (FB28 with TF1 → DL1, 0.952360)
-3. B59sr (three separate LMs)
-4. B60sr (one averaged LM leg)
-5. FB45sr
-6. FB46sr
-7. LM3rm (solo)
-8. B54sr
-9. TF4
-10. FB40sr
+## Checkpoint 6: decisions for you (README "Checkpoint 6")
+- **D1. Should DL1 go into both finals?**
+  - It adds +0.00013–0.00015 on OOF. Its one public draw reads −0.00015, but public noise on a gap that size is about 0.0002.
+  - Taken together, the expected private effect is about +0.00012.
+  - **Recommendation: yes.** The hedge would be DL1 in Final A only.
+- **D2. Q17: both finals CV-backed** (recommended), rather than spending one on a board-steered public file.
+- **D3. Phase 7 plan:**
+  - finish the Final B member refresh;
+  - DL2 (a second seed of DL1) on the Nov 28 GPU reset;
+  - freeze the finals shortlist Nov 27;
+  - predicted private scores Nov 29; select Nov 30.
 
-- **Findings so far:** adding DL1 alone gets the whole gain, and TF4/TF24rm add nothing on top. Averaging the three LMs into one leg is slightly worse than letting the stack weight DL1 separately.
+## What's new (Nov 25)
+- **20 new public members imported** (xiffly, bizziberri, next2060, megayak RealMLP, alexchilton).
+  - They add only +0.00005 to Final B: most of what they know is already in the pool.
+  - The GLM-boost/RealMLP half carries all of it. xiffly's ten token-key trees are strong alone but add noise together.
+- **FB55sr** (FB42 + the 10 GLM-boost/RealMLP members) is the best Final B OOF, 0.952442. That's +0.00008 over FB42sr, just under the +0.0001 bar.
+- Nov 24's public scores re-read the same DL1 draw (−0.00015); it's not new evidence.
 
-## GPU
-- This week's quota is about 3 h from the cap; it resets Nov 28.
-- **Option:** a second seed of DL1 (≈9 h) right after the reset would finish about Nov 28 evening, just in time for the finals.
+## Tonight (Nov 25 23:15Z, banked, dry run 10/10)
+1. FB48sr
+2. FB47sr
+3. FB54sr
+4. FB49sr
+5. FB50sr
+6. FB51sr
+7. FB55sr
+8. F4
+9. GL8
+10. NL7
 
- ≈ 9.5 h, finishing ~05:30Z. That's close to the 30 h cap; the next reset is Nov 28.
-
-## Next
-1. **CP6 write-up** (needs your approval before the finals phase): Final A = B46 family, Final B = FB28 family, plus the LM legs, the Q17 question, and the finals schedule.
-2. Tomorrow: score the LM slate and apply the gates.
+- **Gate (new form, set before the runs existed):** +0.0001 OOF, with public used only as a veto against a broken file (< 0.9525).
 
 ## Check
 - Dashboard: https://claude.ai/artifact/AK3ntv2PnY1a4YkYEEWMfV
-- VM: `ssh oci-free tail -20 /data/kp_s6e11/logs/nov23_chain.log` (and `dlm_chain.log`)
+- VM: `ssh oci-free tail -20 /data/kp_s6e11/logs/nov25_chain.log`
