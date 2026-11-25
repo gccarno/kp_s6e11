@@ -1568,3 +1568,40 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
   - FB54sr shows that the 20 new members alone recover about two-thirds of what the old 60-member public pool adds to our models.
 - **Gate:** no stack reaches +0.0001, so Final B's candidates stay FB28sr / FB42sr (D1).
 - **Addition (pre-registered before it's built):** **FB55sr** = FB42sr legs + the 10 GLM-boost/RealMLP members. TWIN FB48sr (drop xiffly). PREDICT OOF ≥ FB48sr (0.952419). It takes NL15's slot.
+
+### 2026-11-25 (d): ten more (user: "plan 10 more for tonight"); pre-registered before they're built
+- **Test-file check on the 20 new members (done first).** For each member I compared:
+  - its OOF rank correlation with FB28sr;
+  - its test rank correlation with FB28sr.
+
+  A broken or misaligned test file would show test ≪ OOF.
+  - **Result:** every gap is within −0.0005 … +0.0057, so none is broken.
+  - The GLM-boost members read *higher* on test (+0.003 to +0.005). That's expected, because their test files are full-data refits, which are smoother than fold models.
+- **What's left to decide on Final B** is the shape of FB55sr, the best OOF so far:
+  - its regularisation (C);
+  - which of its 10 new members carry the gain;
+  - whether one xiffly member helps where ten hurt;
+  - a third LM leg.
+
+  For Final A, the open question is whether B58sr's C is right now that it has DL1.
+- **Gate:** unchanged from (b). A stack becomes a Final B candidate at **≥ +0.0001 OOF over FB42sr (≥ 0.952463)**. A run within 0.00003 of FB55sr counts as a *robustness* confirmation (same candidate). Public is a break-veto only (< 0.9525).
+
+| # | Tag | What | Twin (one change) | PREDICT (OOF) |
+|---|---|---|---|---|
+| 1 | FB56sr | FB55 legs, C 0.03 | FB55sr: C 0.1 → 0.03 | within 0.00003 of FB55sr |
+| 2 | FB57sr | FB55 legs, C 0.3 | FB55sr: C → 0.3 | within 0.00003 (FB51 lost 0.000027 at C 0.3) |
+| 3 | FB58sr | FB42 legs + bizziberri's 5 | FB55sr minus the other 5 | ≥ FB42 + 0.00003 |
+| 4 | FB59sr | FB42 legs + next2060's 3 + megayak RealMLP + alexchilton | FB55sr minus bizziberri's 5 | ≥ FB42 + 0.00003; the RealMLPs are the most diverse (ρ 0.975), so ≥ FB58sr |
+| 5 | FB60sr | FB55 legs + xiffly_10 (the best xiffly, 0.951118) | FB55sr + 1 | within ±0.00002 (one member can't add the ten's noise, nor much signal) |
+| 6 | FB61sr | FB55 legs + xiffly_09 (the CatBoost one, the only diverse xiffly, ρ 0.968) | FB55sr + 1 | ≥ FB55sr |
+| 7 | FB62sr | FB55 legs + TF4 (three LM legs) | FB55sr + 1 | within 0.00002 (FB46sr: TF4 added ~0 on FB42) |
+| 8 | FB64rm | rank mean of FB55sr and FB28sr | a hedge: averages two stacks' weight noise | between FB28sr and FB55sr |
+| 9 | B61sr | B58sr legs, C 0.03 (Final A) | B58sr: C → 0.03 | within 0.00003 of B58sr 0.952018 |
+| 10 | B62sr | B58sr legs, C 0.3 (Final A) | B58sr: C → 0.3 | within 0.00003 |
+
+- **Tonight's order (rule set now):**
+  1. FB55sr and FB48sr stay first.
+  2. Then the new runs with OOF ≥ 0.952400 (Final B candidates need a public veto check before CP7, Nov 27).
+  3. Then the rest of today's queue.
+
+  The calibration singles (F4, GL8, NL7) and the diagnostic FB-stacks that don't fit roll to Nov 26. Built by `scripts/vm_nov25b_chain.sh`.
