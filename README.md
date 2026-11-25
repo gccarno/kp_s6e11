@@ -1520,3 +1520,34 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
 4. **Nov 29:** `predict_private.py --write` for both picks.
 5. **Nov 30:** select the two finals on Kaggle.
 - **Slots:** 10 per night through Nov 30. They go to new-member stacks and the shortlist's sanity checks; no more sub-resolution blend twins.
+
+### 2026-11-25 (b): Final B member refresh: 20 new public members; Nov 25 slate pre-registered
+- **New libraries (Nov 20–24).** All are on our five folds; bizziberri and next2060 ship the fold column, which matches ours partition-for-partition.
+
+| Dataset | Members imported (OOF ≥ 0.949) | Best |
+|---|---|---|
+| xiffly/s6e11-eleven-models-oof-0-951227 | 10 XGBoost/CatBoost on GPT-2 token keys ("token plan"), frequency blocks, a BPE posterior | `10_xgb_freq_block` **0.951118**, above our best single model (GB5 0.950776) |
+| bizziberri/s6e11-digit-te-shallow-trees-oof | GLM, shallow LightGBM/XGBoost, GLM-boost ×2 | `glmboost` 0.950749 |
+| next2060/s6e11-next2060-oof | GLM-boost, GLM-boost + pair keys, RealMLP (test = full-data refit for the GLM-boosts, as our mixed-refit rule) | `glmboost_pair` 0.950864 |
+| megayak/s6e11-realmlp-member | RealMLP | `mlp` 0.950168 |
+| alexchilton (refresh) | LightGBM boosted from the joint GLM | 0.950544 |
+
+- **Excluded:** `P_megayak_lm`, the same OOF as our existing `P_megayak_megayak_lm` under a renamed file, with a test file on a rank scale (the Nov 10 hazard).
+- **Tooling:**
+  - `public_lib.py` now reads the wide `oof.csv`/`test.csv` layout and the margin `.npz` layout.
+  - The audit ran in a scratch clone on the VM (`/data/kp_pub`), because the laptop ran out of memory and the audit must not dirty the main checkout before the cron.
+  - The audit's other rows are unchanged; 196 of 250 kept.
+- **Why it matters:** these are the families the 0.9526 stacks have and we lacked (RealMLP, token-key trees, more GLM-boosts). It's the one lever left with a plausible OOF size (+0.0001–0.0003).
+
+| # | Tag | What | Twin | PREDICT (OOF) |
+|---|---|---|---|---|
+| 1 | FB48sr | FB28 legs + DL1 + 20 new | FB42sr | ≥ 0.952463 (+0.0001) |
+| 2 | FB47sr | FB28 legs + 20 new | FB28sr | ≥ 0.952330 (+0.0001) |
+| 3 | FB54sr | B58 legs (ours + DL1) + 20 new only | B58sr | between B58sr and FB48sr |
+| 4 | FB49sr | FB28 legs + xiffly's 10 | FB28sr | ≥ +0.00005 |
+| 5 | FB50sr | FB28 legs + 10 GLM-boost/RealMLP | FB28sr | ≥ +0.00005 |
+| 6 | FB51sr | FB48 legs at C 0.3 | FB48sr | within 0.00003 |
+| 7–10 | F4, GL8, NL7, NL15 | banked single models (OOF→LB calibration pairs) | | |
+
+- **GATE (Final B).** Using the CP6 lesson, the bar is on OOF. A new stack replaces Final B's candidate if it gains **≥ +0.0001 OOF**. Public is used only as a veto against something broken: a drop below 0.9525. A +0.0001 change can't be read on 60k rows (paired sd ≈ 0.0002). *This changes the gate form from the last three slates, and it's written down before any of these runs exist.*
+- Built on oci-free by `scripts/vm_nov25_chain.sh`.

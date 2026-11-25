@@ -338,3 +338,30 @@ B60sr,6,llm,B57sr,blend,SCORED,One averaged LM leg: OOF 0.951998 (-0.000026 vs B
 FB44sr,6,llm,FB28sr,blend,SCORED,FB28 legs TF1 -> DL1: OOF 0.952360 (+0.000130). PREDICT held. Public 0.95278 (-0.00019 vs FB28sr).
 FB45sr,6,llm,FB43sr,blend,SCORED,FB43 minus TF1: OOF 0.952371 (FB43sr 0.952383). PREDICT held. Public 0.95278.
 FB46sr,6,llm,FB42sr,blend,SCORED,FB28 + TF4 + DL1: OOF 0.952378 (FB42sr 0.952363). PREDICT held. Public 0.95284.
+P_alexchilto_LightGBM_4_leaves_boosted_from_the_joint,6,public,,member,INFO,"Public member 3d3b857be7461ed5 = LightGBM 4 leaves boosted from the joint GLM, full refit from alexchilton/s6e11-oof-predictions: OOF 0.950544; Final B only"
+P_bizziberri_glm,6,public,,member,INFO,Public member glm from bizziberri/s6e11-digit-te-shallow-trees-oof: OOF 0.949280; Final B only
+P_bizziberri_lgb3_s1,6,public,,member,INFO,Public member lgb3_s1 from bizziberri/s6e11-digit-te-shallow-trees-oof: OOF 0.950403; Final B only
+P_bizziberri_xgb2,6,public,,member,INFO,Public member xgb2 from bizziberri/s6e11-digit-te-shallow-trees-oof: OOF 0.950283; Final B only
+P_bizziberri_glmboost,6,public,,member,INFO,Public member glmboost from bizziberri/s6e11-digit-te-shallow-trees-oof: OOF 0.950749; Final B only
+P_bizziberri_glmboost_s1,6,public,,member,INFO,Public member glmboost_s1 from bizziberri/s6e11-digit-te-shallow-trees-oof: OOF 0.950636; Final B only
+P_megayak_mlp,6,public,,member,INFO,Public member mlp from megayak/s6e11-realmlp-member: OOF 0.950168; Final B only
+P_megayak_lm,5,public,,member,EXCLUDED,Same OOF as P_megayak_megayak_lm (0.950428) and the test file is a rank (median 0.50) while the OOF is a probability: the Nov 10 scale hazard. Never stacked.
+P_next2060_glmboost,6,public,,member,INFO,Public member glmboost from next2060/s6e11-next2060-oof: OOF 0.950733; Final B only
+P_next2060_glmboost_pair,6,public,,member,INFO,Public member glmboost_pair from next2060/s6e11-next2060-oof: OOF 0.950864; Final B only
+P_next2060_realmlp,6,public,,member,INFO,Public member realmlp from next2060/s6e11-next2060-oof: OOF 0.950033; Final B only
+P_xiffly_01_xgb_token_plan_v0,6,public,,member,INFO,Public member 01_xgb_token_plan_v0 from xiffly/s6e11-eleven-models-oof-0-951227: OOF 0.951023; Final B only
+P_xiffly_02_xgb_token_plan_v1,6,public,,member,INFO,Public member 02_xgb_token_plan_v1 from xiffly/s6e11-eleven-models-oof-0-951227: OOF 0.950871; Final B only
+P_xiffly_03_xgb_token_plan_v2,6,public,,member,INFO,Public member 03_xgb_token_plan_v2 from xiffly/s6e11-eleven-models-oof-0-951227: OOF 0.950846; Final B only
+P_xiffly_04_xgb_token_plan_v3,6,public,,member,INFO,Public member 04_xgb_token_plan_v3 from xiffly/s6e11-eleven-models-oof-0-951227: OOF 0.950910; Final B only
+P_xiffly_05_xgb_token_plan_x,6,public,,member,INFO,Public member 05_xgb_token_plan_x from xiffly/s6e11-eleven-models-oof-0-951227: OOF 0.950932; Final B only
+P_xiffly_06_xgb_token_plan_z,6,public,,member,INFO,Public member 06_xgb_token_plan_z from xiffly/s6e11-eleven-models-oof-0-951227: OOF 0.950927; Final B only
+P_xiffly_07_xgb_token_plan_w,6,public,,member,INFO,Public member 07_xgb_token_plan_w from xiffly/s6e11-eleven-models-oof-0-951227: OOF 0.950862; Final B only
+P_xiffly_09_catboost_ctr2_group,6,public,,member,INFO,Public member 09_catboost_ctr2_group from xiffly/s6e11-eleven-models-oof-0-951227: OOF 0.949188; Final B only
+P_xiffly_10_xgb_freq_block,6,public,,member,INFO,Public member 10_xgb_freq_block from xiffly/s6e11-eleven-models-oof-0-951227: OOF 0.951118; Final B only
+P_xiffly_11_posterior_bpe_token,6,public,,member,INFO,Public member 11_posterior_bpe_token from xiffly/s6e11-eleven-models-oof-0-951227: OOF 0.950829; Final B only
+FB48sr,6,public,FB42sr,blend,RUNNING,FB28 legs + DL1 + 20 new public members. PREDICT OOF >= 0.952463.
+FB47sr,6,public,FB28sr,blend,RUNNING,FB28 legs + 20 new public members. PREDICT OOF >= 0.952330.
+FB54sr,6,public,B58sr,blend,RUNNING,B58 legs (ours + DL1) + 20 new public members only. PREDICT between B58sr and FB48sr.
+FB49sr,6,public,FB28sr,blend,RUNNING,FB28 legs + xiffly's 10. PREDICT OOF >= +0.00005.
+FB50sr,6,public,FB28sr,blend,RUNNING,FB28 legs + 10 GLM-boost/RealMLP members. PREDICT OOF >= +0.00005.
+FB51sr,6,public,FB48sr,blend,RUNNING,FB48 legs at C 0.3. PREDICT within 0.00003.
