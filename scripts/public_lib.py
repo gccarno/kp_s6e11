@@ -165,8 +165,7 @@ def members():
             for c in oc:
                 t = f"{c}_refit3" if f"{c}_refit3" in tc else c if c in tc else None
                 if t:
-                    yield (d, c, f"{d / 'oof.csv'}:{c}", f"{d / 'test.csv'}:{t}",
-                           lab.get(c, "") or ("test = refit3" if t != c else ""))
+                    yield (d, c, f"{d / 'oof.csv'}:{c}", f"{d / 'test.csv'}:{t}", lab.get(c, ""))
         for o in sorted(d.rglob("*.csv")):
             m = re.match(r"^((?:pair_)?)oof_(.+)$", o.stem)
             if not m:
