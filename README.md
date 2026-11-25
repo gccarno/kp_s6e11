@@ -1460,3 +1460,63 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
 
 - **Mechanism being tested:** does the stack want DL1 as its own leg (B58/B59sr), or is the gain just LM averaging (B60sr)? If B60sr matches B57sr, averaging explains it; if it falls below, the stack is using DL1's different errors.
 - Built on oci-free by `scripts/vm_nov24_chain.sh`.
+
+### 2026-11-25: Nov 24 scored (the DL1 leg-shape slate)
+| Run | OOF | Public | vs twin's public |
+|---|---|---|---|
+| B58sr (B46 + DL1) | 0.952018 | 0.95198 | −0.00015 vs B46sr |
+| B59sr (three separate LMs) | 0.952022 | 0.95199 | |
+| B60sr (one averaged LM leg) | 0.951998 | 0.95202 | |
+| FB44sr (FB28, TF1 → DL1) | 0.952360 | 0.95278 | −0.00019 vs FB28sr |
+| FB45sr | 0.952371 | 0.95278 | |
+| FB46sr | 0.952378 | 0.95284 | |
+| LM3rm (solo) | 0.950831 | 0.95068 | |
+| TF4 (solo) | 0.950149 | 0.95039 | |
+| B54sr | 0.951861 | 0.95211 | |
+| FB40sr | 0.952400 | 0.95277 | |
+
+- Every DL1 blend reads the same −0.00013 to −0.00019 again. These are the same DL1 test predictions on the same 60k public rows, so this is the Nov 23 draw read a second time, not new evidence. Diluting DL1 (B60sr, one averaged LM leg) loses less on public (0.95202), as a single shared draw predicts.
+
+## Checkpoint 6 (2026-11-25): Phase 6 closed
+
+**What Phase 6 set out to do (Nov 14–24):** make our own LM competitive with the public one, turn the blends into proper nested stacks, and settle the shape of both finals.
+
+**What was done, and what it bought (OOF / public):**
+| Lever | Result | Verdict |
+|---|---|---|
+| Fraud oversampling in the target-first LM (TF2) | TF1 0.948293 → **TF2 0.950255** / 0.95072 | the phase's biggest single-model step; TF3 (oversample + 6 epochs) and TF2b overfit or underperformed |
+| Nested rank→logit stack (C 0.1) replacing rank means and climbs | Final A B11rm 0.951060 → B34sr 0.951626 | adopted; C 0.1 is OOF-best in every pool |
+| Mixed refit (refit test files for GLM- and LM-initialised boosters only) | public +0.0001 to +0.0002 on the finals | adopted; mechanism unconfirmed |
+| Quality pool (all own runs with OOF ≥ 0.949–0.950, stacked) | B34sr → **B46sr 0.951866 / 0.95213** | adopted; floor bracket closed the axis |
+| Final B rebuilt on refit + C 0.1 | FB7sr 0.95273 → **FB28sr 0.952230 / 0.95297** | adopted; adding our wide pool to it fails on public |
+| Second LM seed (TF4 → TF24rm) | +0.00004 OOF to each final; public −0.00001/−0.00002 | fails as pre-registered; it's noise either way |
+| **Different LM backbone (DL1, distilgpt2)** | **0.950473** solo; **+0.00013–0.00015** OOF to each final; public −0.00013 to −0.00019 | fails as pre-registered; **decision D1 below** |
+| TabPFN on key columns (Z2), lm-init boosters | fold-0 and Gate 2 failures | closed |
+
+**Where the finals stand:**
+- **Final A (ours only):** B46sr 0.951866 / 0.95213. With DL1, B58sr 0.952018 / 0.95198.
+- **Final B (with public members):** FB28sr 0.952230 / 0.95297. With DL1, FB42sr 0.952363 / 0.95282.
+- Since CP5: Final A +0.0008 OOF and +0.0012 public; Final B +0.0001 OOF (FB28; +0.00023 with DL1) and +0.0002 public.
+
+**What was learned:**
+1. **Variety beats repetition.** A second seed of the same LM bought +0.00004. A different, smaller backbone on the same recipe bought +0.00015 and is the best LM on its own. A stack needs errors that disagree; seeds mostly re-draw noise.
+2. **The public board can't see a +0.0001 blend change.** On 60k rows, the paired difference between two twin blends has sd ≈ 0.00009–0.0002 (measured on OOF subsets, README 2026-11-24). Our "must not lose on public" veto was therefore a coin flip for every gate in the last three slates. Gates with a public veto should only be used where the expected change is several times that sd.
+3. **Repeated public readings of the same leg aren't independent.** The eight DL1 blends share one test vector and one draw. CP5's "public resolution ~0.00004 between seeds" was right for near-identical files and wrong to generalise to new legs.
+4. **Stack a quality-floored pool rather than hand-pick legs.** Fitting 35–40 weights at once found small signals that adding legs one at a time had rejected.
+5. **The leaderboard above ~0.9535 is fitted to the public labels** (board models over ~195 scored files). The honest nested-CV wall is about 0.9526, and we are about 0.0002–0.0003 under it.
+
+**Decisions for you:**
+- **D1. Does DL1 go into the finals?**
+  - The evidence: OOF +0.00013–0.00015 (about 2.5 sd on 700k rows); one public draw of −0.00015 (sd ≈ 0.00019). Weighting the two by their precision gives an expected private effect of about **+0.00012 ± 0.00005**. Private (240k rows) is drawn independently of public, so the bad public draw doesn't carry over.
+  - **Recommendation: yes, in both finals** (Final A = B58sr, Final B = FB42sr or an equivalent DL1 variant).
+  - The hedge: DL1 in Final A only, with FB28sr (best public) as Final B. That gives up about +0.0001 of expected private score in exchange for one final that's sure to look like the public board.
+- **D2. Q17 (unchanged from Nov 22): both finals CV-backed.** The alternative is to spend Final B on a board-steered public file (goodpjw2008's step-E, 0.95487 public). Those files' own authors replay them as flat or negative on OOF.
+- **D3. Phase 7 plan (below).**
+
+**Phase 7 (proposed), Nov 25–30: finals.**
+1. **Final B member refresh (Nov 25–26):** five public member libraries appeared Nov 20–24: xiffly (11 models), bizziberri (digit-TE trees + GLM), next2060 (GLM-boosted trees + RealMLP), megayak's RealMLP and updated LM. Audit → import → stack on FB28/FB42 legs. RealMLP and newer LMs are what the 0.9526 stacks have and we lack.
+2. **GPU reset Nov 28:** DL2 = DL1 at seed 7 (5 folds, ~9 h, about 5.5 h wall time), then a DL1+DL2 average. Collected by Nov 29 12Z or it doesn't enter.
+3. **CP7 (Nov 27):** freeze the finals shortlist, at most 3 per final, all already submitted.
+4. **Nov 29:** `predict_private.py --write` for both picks.
+5. **Nov 30:** select the two finals on Kaggle.
+- **Slots:** 10 per night through Nov 30. They go to new-member stacks and the shortlist's sanity checks; no more sub-resolution blend twins.

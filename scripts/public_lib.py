@@ -103,7 +103,7 @@ def cmd_fetch(datasets):
 
 REF = re.compile(r"^(.*\.(?:npz|csv)):([^:\\/]+)$")   # "file.npz:key" / "file.csv:column"
 TEST_SUFFIX = ("test", "full", "preds")                 # <n>_oof.npy pairs with the first that exists
-FOLD_FILES = ("train_ids_folds.csv", "folds.csv", "fold_ids.npy")
+FOLD_FILES = ("train_ids_folds.csv", "folds.csv", "fold_ids.npy", "oof.csv")   # oof.csv: wide layout with id + fold (Nov 25)
 
 
 def split_ref(ref):
@@ -155,6 +155,18 @@ def members():
             t = next((o.with_name(x + ".npy") for x in tests
                       if o.with_name(x + ".npy").exists()), None)
             yield d, name, o, t, lab.get(name, "")
+        # Wide CSV pair (Nov 25: bizziberri, next2060): oof.csv = id, fold, target, one column per
+        # model; test.csv = id + the same columns. A `<col>_refit3` test column (a full-data refit
+        # of a GLM-initialised booster) is preferred, as in our mixed-refit rule (README 2026-11-21).
+        if (d / "oof.csv").exists() and (d / "test.csv").exists():
+            oc = [c for c in pd.read_csv(d / "oof.csv", nrows=0).columns
+                  if c.lower() not in ("id", "fold", "is_fraud", "target")]
+            tc = set(pd.read_csv(d / "test.csv", nrows=0).columns)
+            for c in oc:
+                t = f"{c}_refit3" if f"{c}_refit3" in tc else c if c in tc else None
+                if t:
+                    yield (d, c, f"{d / 'oof.csv'}:{c}", f"{d / 'test.csv'}:{t}",
+                           lab.get(c, "") or ("test = refit3" if t != c else ""))
         for o in sorted(d.rglob("*.csv")):
             m = re.match(r"^((?:pair_)?)oof_(.+)$", o.stem)
             if not m:
@@ -169,6 +181,9 @@ def members():
             tk = next((k for k in ("test", "fold_test") if k in keys), None)
             if "oof" in keys and tk:
                 yield d, z.stem, f"{z}:oof", f"{z}:{tk}", lab.get(z.stem, "")
+            elif {"oof_margin", "test_margin"} <= keys:     # xiffly (Nov 25): models/<name>/predictions.npz
+                name = z.parent.name if z.stem == "predictions" else z.stem
+                yield d, name, f"{z}:oof_margin", f"{z}:test_margin", lab.get(name, "")
 
 
 def rel(ref):
@@ -205,7 +220,7 @@ def load(ref, n, ids=None):
     elif key:
         with np.load(p, allow_pickle=False) as f:
             a = f[key]
-            idk = "train_id" if key == "oof" else "test_id"
+            idk = "train_id" if key.startswith("oof") else "test_id"
             theirs = f[idk] if idk in f.files else None
     else:
         a = np.load(p, allow_pickle=False)
