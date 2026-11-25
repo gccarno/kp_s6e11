@@ -1605,3 +1605,25 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
   3. Then the rest of today's queue.
 
   The calibration singles (F4, GL8, NL7) and the diagnostic FB-stacks that don't fit roll to Nov 26. Built by `scripts/vm_nov25b_chain.sh`.
+
+### 2026-11-25 (e): the ten built (15:47Z)
+| Tag | OOF | vs twin | PREDICT | |
+|---|---|---|---|---|
+| FB56sr (C 0.03) | 0.952437 | −0.000005 vs FB55sr | within 0.00003 | held |
+| FB57sr (C 0.3) | 0.952427 | −0.000015 | within 0.00003 | held |
+| FB58sr (FB42 + bizziberri 5) | 0.952359 | −0.000004 vs FB42sr | ≥ +0.00003 | **failed** |
+| FB59sr (FB42 + next2060 3 + megayak RealMLP + alexchilton) | **0.952442** | = FB55sr, 5 fewer legs | ≥ FB58sr | held |
+| FB60sr (+ xiffly_10) | 0.952456 | +0.000014 | ±0.00002 | held |
+| FB61sr (+ xiffly_09) | 0.952452 | +0.000010 | ≥ FB55sr | held |
+| FB62sr (+ TF4) | **0.952457** | +0.000015 | ±0.00002 | held |
+| FB64rm (FB55 ⊕ FB28 rank mean) | 0.952402 | between parents | between | held |
+| B61sr (Final A, C 0.03) | 0.951972 | −0.000046 vs B58sr | within 0.00003 | **failed** |
+| B62sr (Final A, C 0.3) | 0.952024 | +0.000006 | within 0.00003 | held |
+
+- **What this says:**
+  - **The Final B refresh's whole gain comes from five members:** next2060's GLM-boosts and RealMLP, megayak's RealMLP, and alexchilton's joint-boosted LightGBM. bizziberri's five add nothing, since they're near-copies of families we already had. So FB59sr is the same candidate as FB55sr with five fewer legs. Fewer legs means fewer weights fitted on the same OOF, so if anything it's slightly safer.
+  - **Single additions are worth +0.00001–0.000015 each.** That's noise-sized (paired sd ≈ 0.00015), so none of them is a reason to change a final.
+  - **C is flat between 0.1 and 0.3 for both finals; 0.03 costs Final A 0.00005.** The C 0.1 used everywhere stays.
+- **Gate:** the best Final B OOF, FB62sr at 0.952457, is +0.000094 over FB42sr, just under +0.0001. No new Final B candidate yet. The shortlist for CP7 (Nov 27) will be FB28sr / FB42sr / FB59sr.
+- **Tonight (dry run 10/10):** FB55sr, FB48sr, FB62sr, FB60sr, FB61sr, FB59sr, FB56sr, FB57sr, FB64rm, FB50sr. These are public break-veto checks on every FB55-family file.
+- **Nov 26:** FB47sr, FB54sr, FB51sr, FB49sr, FB58sr, B61sr, B62sr, F4, GL8, NL7 (NL15 is 11th).

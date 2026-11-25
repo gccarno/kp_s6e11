@@ -1,11 +1,11 @@
 # STATUS — S6E11 (credit-card fraud, ROC AUC)
 
-**Updated 2026-11-25 01:10Z · Checkpoint 6 written (README), awaiting your decisions · deadline 2026-11-30 23:59 UTC**
+**Updated 2026-11-25 15:55Z · Checkpoint 6 written (README), awaiting your decisions · deadline 2026-11-30 23:59 UTC**
 
 | | |
 |---|---|
 | Final A (ours only) | **B46sr** 0.951866 / 0.95213 · with DL1: **B58sr 0.952018** / 0.95198 |
-| Final B | **FB28sr** 0.952230 / 0.95297 · with DL1: FB42sr 0.952363 / 0.95282 · best OOF: **FB55sr 0.952442** (DL1 + 10 new members; public tonight) |
+| Final B | **FB28sr** 0.952230 / 0.95297 · with DL1: FB42sr 0.952363 / 0.95282 · best OOF: **FB62sr 0.952457** (FB55sr + TF4) · lean form **FB59sr 0.952442** (FB42 + 5 new members) |
 | Best LM | LM3rm 0.950831 · DL1 (distilgpt2) 0.950473 · TF2 0.950255 |
 
 ## Checkpoint 6: decisions for you (README "Checkpoint 6")
@@ -21,26 +21,18 @@
   - predicted private scores Nov 29; select Nov 30.
 
 ## What's new (Nov 25)
-- **20 new public members imported** (xiffly, bizziberri, next2060, megayak RealMLP, alexchilton).
-  - They add only +0.00005 to Final B: most of what they know is already in the pool.
-  - The GLM-boost/RealMLP half carries all of it. xiffly's ten token-key trees are strong alone but add noise together.
-- **FB55sr** (FB42 + the 10 GLM-boost/RealMLP members) is the best Final B OOF, 0.952442. That's +0.00008 over FB42sr, just under the +0.0001 bar.
-- Nov 24's public scores re-read the same DL1 draw (−0.00015); it's not new evidence.
+- **20 new public members imported.** They add +0.00005–0.00008 to Final B.
+  - All of it comes from five: next2060's GLM-boosts and RealMLP, megayak's RealMLP, and alexchilton's joint-boosted LightGBM.
+  - FB59sr (FB42 + those 5) = FB55sr (FB42 + 10) = 0.952442. bizziberri's five and the xiffly ten add nothing as groups.
+- Single extra legs (TF4, one xiffly) add +0.00001–0.000015 each, which is noise-sized. FB62sr is the best OOF, +0.000094 over FB42sr: just under the +0.0001 gate.
+- C is flat at 0.1–0.3 for both finals; C 0.03 costs Final A 0.00005.
+- None of the 20 new members' test files is broken: test and OOF agree with FB28sr to within ±0.006.
 
 ## Tonight (Nov 25 23:15Z, banked, dry run 10/10)
-1. FB48sr
-2. FB47sr
-3. FB54sr
-4. FB49sr
-5. FB50sr
-6. FB51sr
-7. FB55sr
-8. F4
-9. GL8
-10. NL7
+FB55sr · FB48sr · FB62sr · FB60sr · FB61sr · FB59sr · FB56sr · FB57sr · FB64rm · FB50sr. These are public break-veto checks (< 0.9525) on every FB55-family file.
 
-- **Gate (new form, set before the runs existed):** +0.0001 OOF, with public used only as a veto against a broken file (< 0.9525).
+**Nov 26 (already queued):** FB47sr · FB54sr · FB51sr · FB49sr · FB58sr · B61sr · B62sr · F4 · GL8 · NL7.
 
 ## Check
 - Dashboard: https://claude.ai/artifact/AK3ntv2PnY1a4YkYEEWMfV
-- VM: `ssh oci-free tail -20 /data/kp_s6e11/logs/nov25_chain.log`
+- VM: `ssh oci-free tail -20 /data/kp_s6e11/logs/nov25b_chain.log`

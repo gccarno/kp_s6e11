@@ -366,13 +366,13 @@ FB49sr,6,public,FB28sr,blend,BANKED,FB28 + xiffly 10: OOF 0.952216 (-0.000014; P
 FB50sr,6,public,FB28sr,blend,BANKED,FB28 + GLM-boost/RealMLP 10: OOF 0.952298 (+0.000068; held).
 FB51sr,6,public,FB48sr,blend,BANKED,FB48 legs C 0.3: OOF 0.952392 (-0.000027; held). C stays 0.1.
 FB55sr,6,public,FB48sr,blend,BANKED,"FB42 legs + 10 GLM-boost/RealMLP (no xiffly): OOF 0.952442 (+0.000023 vs FB48sr, held; +0.000079 vs FB42sr, under the +0.0001 gate). Best Final B OOF."
-FB56sr,6,public,FB55sr,blend,RUNNING,FB55 legs at C 0.03. PRE-REGISTERED README 2026-11-25 (d).
-FB57sr,6,public,FB55sr,blend,RUNNING,FB55 legs at C 0.3. PRE-REGISTERED README 2026-11-25 (d).
-FB58sr,6,public,FB55sr,blend,RUNNING,FB42 legs + bizziberri's 5. PRE-REGISTERED README 2026-11-25 (d).
-FB59sr,6,public,FB55sr,blend,RUNNING,FB42 legs + next2060 3 + megayak RealMLP + alexchilton. PRE-REGISTERED README 2026-11-25 (d).
-FB60sr,6,public,FB55sr,blend,RUNNING,FB55 legs + xiffly_10. PRE-REGISTERED README 2026-11-25 (d).
-FB61sr,6,public,FB55sr,blend,RUNNING,FB55 legs + xiffly_09 (CatBoost). PRE-REGISTERED README 2026-11-25 (d).
-FB62sr,6,public,FB55sr,blend,RUNNING,FB55 legs + TF4. PRE-REGISTERED README 2026-11-25 (d).
-FB64rm,6,public,FB55sr,blend,RUNNING,rank mean of FB55sr and FB28sr (hedge). PRE-REGISTERED README 2026-11-25 (d).
-B61sr,6,blend,B58sr,blend,RUNNING,B58sr legs at C 0.03. PRE-REGISTERED README 2026-11-25 (d).
-B62sr,6,blend,B58sr,blend,RUNNING,B58sr legs at C 0.3. PRE-REGISTERED README 2026-11-25 (d).
+FB56sr,6,public,FB55sr,blend,BANKED,FB55 legs at C 0.03: OOF 0.952437 (-0.000005 vs FB55sr). Robust to C. BANKED.
+FB57sr,6,public,FB55sr,blend,BANKED,FB55 legs at C 0.3: OOF 0.952427 (-0.000015). C 0.1 stays. BANKED.
+FB58sr,6,public,FB55sr,blend,FAIL,FB42 + bizziberri 5: OOF 0.952359 (-0.000004 vs FB42sr). bizziberri adds nothing. BANKED.
+FB59sr,6,public,FB55sr,blend,BANKED,FB42 + next2060 3 + megayak RealMLP + alexchilton: OOF 0.952442 = FB55sr with 5 fewer legs. These 5 carry the gain; the lean form of the candidate. BANKED.
+FB60sr,6,public,FB55sr,blend,BELOW-GATE,FB55 + xiffly_10: OOF 0.952456 (+0.000014). Under the +0.0001 gate. BANKED.
+FB61sr,6,public,FB55sr,blend,BELOW-GATE,FB55 + xiffly_09 CatBoost: OOF 0.952452 (+0.000010). Under the gate. BANKED.
+FB62sr,6,public,FB55sr,blend,BELOW-GATE,"FB55 + TF4: OOF 0.952457 (+0.000015), best Final B OOF; under the gate. BANKED."
+FB64rm,6,public,FB55sr,blend,BANKED,"rank mean FB55sr + FB28sr: OOF 0.952402, between parents. Hedge. BANKED."
+B61sr,6,blend,B58sr,blend,FAIL,B58 legs at C 0.03: OOF 0.951972 (-0.000046). Final A wants C >= 0.1. BANKED.
+B62sr,6,blend,B58sr,blend,BANKED,B58 legs at C 0.3: OOF 0.952024 (+0.000006). C 0.1-0.3 flat for Final A. BANKED.
