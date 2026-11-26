@@ -1627,3 +1627,41 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
 - **Gate:** the best Final B OOF, FB62sr at 0.952457, is +0.000094 over FB42sr, just under +0.0001. No new Final B candidate yet. The shortlist for CP7 (Nov 27) will be FB28sr / FB42sr / FB59sr.
 - **Tonight (dry run 10/10):** FB55sr, FB48sr, FB62sr, FB60sr, FB61sr, FB59sr, FB56sr, FB57sr, FB64rm, FB50sr. These are public break-veto checks on every FB55-family file.
 - **Nov 26:** FB47sr, FB54sr, FB51sr, FB49sr, FB58sr, B61sr, B62sr, F4, GL8, NL7 (NL15 is 11th).
+
+### 2026-11-26: Nov 25 scored; ten more pre-registered (user: "collect run results, plan 10 more submissions for tonight")
+| Tag | OOF | Public | DL1? |
+|---|---|---|---|
+| FB28sr (Final B) | 0.952230 | 0.95297 | no |
+| **FB50sr** (FB28 + GLM-boost/RealMLP 10) | 0.952298 | **0.95307** (best public) | no |
+| FB64rm (FB55 ⊕ FB28 rank mean) | 0.952402 | 0.95301 | half |
+| FB56sr / FB61sr / FB62sr | 0.952437 / 0.952452 / 0.952457 | 0.95296 | yes |
+| FB55sr | 0.952442 | 0.95294 | yes |
+| FB57sr / FB48sr / FB60sr / FB59sr | 0.952427 / 0.952419 / 0.952456 / 0.952442 | 0.95290 / 0.95289 / 0.95288 / 0.95287 | yes |
+
+- **Veto:** all ten are ≥ 0.95287, so none is broken.
+- **What this says:**
+  - The refresh members are also up on public: FB28sr → FB50sr is +0.00007 OOF and +0.00010 public. Both instruments agree.
+  - **DL1 reads −0.00013 on public again:** FB50sr 0.95307 → FB55sr 0.95294. It's the same shared test vector as Nov 23–24, so it's the same draw, not new evidence (CP6 D1 stands as written). The FB64rm half-DL1 hedge lands halfway (0.95301), which is what a real or a noise offset both predict.
+  - The spread among the DL1 variants (0.95287–0.95296) is ±0.00005, which is public noise on near-identical files.
+- **What's left:** D1 (DL1 in or out) is yours. So tonight builds the best file *for each answer*, on two bases (the 10 GLM-boost/RealMLP members, or the lean 5 that carry the gain), and tests whether the three small extras (TF4, xiffly_10, xiffly_09; +0.00001–0.000015 each alone) add up when combined.
+- **Gate:** unchanged. A Final B candidate needs ≥ +0.0001 OOF over its own-DL1-status twin:
+  - with DL1: over FB42sr, i.e. ≥ 0.952463;
+  - without DL1: over FB28sr, i.e. ≥ 0.952330.
+
+  Public is a break-veto (< 0.9525).
+
+| # | Tag | What | Twin | PREDICT (OOF) |
+|---|---|---|---|---|
+| 1 | FB65sr | FB28 legs + the key 5 (no DL1) | FB50sr (−bizziberri 5) | within 0.00002 of FB50sr (as FB59 = FB55) |
+| 2 | FB66sr | FB65 + TF4 + xiffly_10 + xiffly_09 | FB65sr + extras | +0.00002–0.00004 |
+| 3 | FB70sr | FB50 legs + the three extras (no DL1) | FB50sr + extras | +0.00002–0.00004 → ≥ 0.952330, the no-DL1 gate |
+| 4 | FB69sr | FB55 legs + the three extras (DL1) | FB55sr + extras | +0.00002–0.00004 → 0.95246–0.95248, at the DL1 gate |
+| 5 | FB71sr | FB59 legs + the three extras (lean, DL1) | FB59sr + extras | ≈ FB69sr |
+| 6 | FB74sr | FB28 legs + the three extras only | FB28sr + extras | +0.00002–0.00004 (do the extras need the new members?) |
+| 7 | FB72rm | rank mean FB50sr ⊕ FB55sr (a half-DL1 hedge on the new base) | | between them |
+| 8 | FB73rm | rank mean FB70sr ⊕ FB69sr (the same hedge with extras) | | between them |
+| 9 | B63sr | B46 legs + TF4 (Final A, no-DL1 branch) | B46sr | within 0.00002 |
+| 10 | B64rm | rank mean B46sr ⊕ B58sr (Final A half-DL1 hedge) | | between them |
+
+- **Why combine the extras:** each one alone is under the noise floor. If their gains are independent, three of them add up to about the gate size. That's a fair, pre-registered question, *not* a search: the set is fixed now, before seeing any of its OOFs.
+- **Tonight's order:** the ten above, in table order. The queued Nov 26 slate (FB47/54/51/49/58sr, B61/62sr, F4, GL8, NL7) rolls to Nov 27. Built by `scripts/vm_nov26_chain.sh`.

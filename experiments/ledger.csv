@@ -359,20 +359,30 @@ P_xiffly_07_xgb_token_plan_w,6,public,,member,INFO,Public member 07_xgb_token_pl
 P_xiffly_09_catboost_ctr2_group,6,public,,member,INFO,Public member 09_catboost_ctr2_group from xiffly/s6e11-eleven-models-oof-0-951227: OOF 0.949188; Final B only
 P_xiffly_10_xgb_freq_block,6,public,,member,INFO,Public member 10_xgb_freq_block from xiffly/s6e11-eleven-models-oof-0-951227: OOF 0.951118; Final B only
 P_xiffly_11_posterior_bpe_token,6,public,,member,INFO,Public member 11_posterior_bpe_token from xiffly/s6e11-eleven-models-oof-0-951227: OOF 0.950829; Final B only
-FB48sr,6,public,FB42sr,blend,BANKED,FB28 + DL1 + 20 new: OOF 0.952419 (+0.000056 vs FB42sr; PREDICT +0.0001 missed). Best Final B OOF.
+FB48sr,6,public,FB42sr,blend,SCORED,FB28 + DL1 + 20 new: OOF 0.952419 (+0.000056 vs FB42sr; PREDICT +0.0001 missed). Best Final B OOF. Public 0.95289.
 FB47sr,6,public,FB28sr,blend,BANKED,FB28 + 20 new: OOF 0.952280 (+0.000050; PREDICT +0.0001 missed).
 FB54sr,6,public,B58sr,blend,BANKED,Ours + DL1 + 20 new only: OOF 0.952201 (held).
 FB49sr,6,public,FB28sr,blend,BANKED,FB28 + xiffly 10: OOF 0.952216 (-0.000014; PREDICT failed). Correlated token-plan trees add noise.
-FB50sr,6,public,FB28sr,blend,BANKED,FB28 + GLM-boost/RealMLP 10: OOF 0.952298 (+0.000068; held).
+FB50sr,6,public,FB28sr,blend,SCORED,FB28 + GLM-boost/RealMLP 10: OOF 0.952298 (+0.000068; held). Public 0.95307.
 FB51sr,6,public,FB48sr,blend,BANKED,FB48 legs C 0.3: OOF 0.952392 (-0.000027; held). C stays 0.1.
-FB55sr,6,public,FB48sr,blend,BANKED,"FB42 legs + 10 GLM-boost/RealMLP (no xiffly): OOF 0.952442 (+0.000023 vs FB48sr, held; +0.000079 vs FB42sr, under the +0.0001 gate). Best Final B OOF."
-FB56sr,6,public,FB55sr,blend,BANKED,FB55 legs at C 0.03: OOF 0.952437 (-0.000005 vs FB55sr). Robust to C. BANKED.
-FB57sr,6,public,FB55sr,blend,BANKED,FB55 legs at C 0.3: OOF 0.952427 (-0.000015). C 0.1 stays. BANKED.
+FB55sr,6,public,FB48sr,blend,SCORED,"FB42 legs + 10 GLM-boost/RealMLP (no xiffly): OOF 0.952442 (+0.000023 vs FB48sr, held; +0.000079 vs FB42sr, under the +0.0001 gate). Best Final B OOF. Public 0.95294."
+FB56sr,6,public,FB55sr,blend,SCORED,FB55 legs at C 0.03: OOF 0.952437 (-0.000005 vs FB55sr). Robust to C. Public 0.95296.
+FB57sr,6,public,FB55sr,blend,SCORED,FB55 legs at C 0.3: OOF 0.952427 (-0.000015). C 0.1 stays. Public 0.95290.
 FB58sr,6,public,FB55sr,blend,FAIL,FB42 + bizziberri 5: OOF 0.952359 (-0.000004 vs FB42sr). bizziberri adds nothing. BANKED.
-FB59sr,6,public,FB55sr,blend,BANKED,FB42 + next2060 3 + megayak RealMLP + alexchilton: OOF 0.952442 = FB55sr with 5 fewer legs. These 5 carry the gain; the lean form of the candidate. BANKED.
-FB60sr,6,public,FB55sr,blend,BELOW-GATE,FB55 + xiffly_10: OOF 0.952456 (+0.000014). Under the +0.0001 gate. BANKED.
-FB61sr,6,public,FB55sr,blend,BELOW-GATE,FB55 + xiffly_09 CatBoost: OOF 0.952452 (+0.000010). Under the gate. BANKED.
-FB62sr,6,public,FB55sr,blend,BELOW-GATE,"FB55 + TF4: OOF 0.952457 (+0.000015), best Final B OOF; under the gate. BANKED."
-FB64rm,6,public,FB55sr,blend,BANKED,"rank mean FB55sr + FB28sr: OOF 0.952402, between parents. Hedge. BANKED."
+FB59sr,6,public,FB55sr,blend,SCORED,FB42 + next2060 3 + megayak RealMLP + alexchilton: OOF 0.952442 = FB55sr with 5 fewer legs. These 5 carry the gain; the lean form of the candidate. Public 0.95287.
+FB60sr,6,public,FB55sr,blend,BELOW-GATE,FB55 + xiffly_10: OOF 0.952456 (+0.000014). Under the +0.0001 gate. Public 0.95288.
+FB61sr,6,public,FB55sr,blend,BELOW-GATE,FB55 + xiffly_09 CatBoost: OOF 0.952452 (+0.000010). Under the gate. Public 0.95296.
+FB62sr,6,public,FB55sr,blend,BELOW-GATE,"FB55 + TF4: OOF 0.952457 (+0.000015), best Final B OOF; under the gate. Public 0.95296."
+FB64rm,6,public,FB55sr,blend,SCORED,"rank mean FB55sr + FB28sr: OOF 0.952402, between parents. Hedge. Public 0.95301."
 B61sr,6,blend,B58sr,blend,FAIL,B58 legs at C 0.03: OOF 0.951972 (-0.000046). Final A wants C >= 0.1. BANKED.
 B62sr,6,blend,B58sr,blend,BANKED,B58 legs at C 0.3: OOF 0.952024 (+0.000006). C 0.1-0.3 flat for Final A. BANKED.
+FB65sr,6,public,FB50sr,blend,RUNNING,FB28 legs + key 5 (no DL1). PRE-REGISTERED README 2026-11-26.
+FB66sr,6,public,FB65sr,blend,RUNNING,FB65 + TF4 + xiffly_10 + xiffly_09. PRE-REGISTERED README 2026-11-26.
+FB70sr,6,public,FB50sr,blend,RUNNING,FB50 + TF4 + xiffly_10 + xiffly_09 (no DL1). PRE-REGISTERED README 2026-11-26.
+FB69sr,6,public,FB55sr,blend,RUNNING,FB55 + TF4 + xiffly_10 + xiffly_09. PRE-REGISTERED README 2026-11-26.
+FB71sr,6,public,FB59sr,blend,RUNNING,FB59 + TF4 + xiffly_10 + xiffly_09. PRE-REGISTERED README 2026-11-26.
+FB74sr,6,public,FB28sr,blend,RUNNING,FB28 + TF4 + xiffly_10 + xiffly_09. PRE-REGISTERED README 2026-11-26.
+FB72rm,6,public,FB55sr,blend,RUNNING,rank mean FB50sr + FB55sr (half-DL1 hedge). PRE-REGISTERED README 2026-11-26.
+FB73rm,6,public,FB69sr,blend,RUNNING,rank mean FB70sr + FB69sr. PRE-REGISTERED README 2026-11-26.
+B63sr,6,blend,B46sr,blend,RUNNING,"B46 legs + TF4 (Final A, no DL1). PRE-REGISTERED README 2026-11-26."
+B64rm,6,blend,B58sr,blend,RUNNING,rank mean B46sr + B58sr (Final A half-DL1 hedge). PRE-REGISTERED README 2026-11-26.
