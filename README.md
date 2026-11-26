@@ -1665,3 +1665,25 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
 
 - **Why combine the extras:** each one alone is under the noise floor. If their gains are independent, three of them add up to about the gate size. That's a fair, pre-registered question, *not* a search: the set is fixed now, before seeing any of its OOFs.
 - **Tonight's order:** the ten above, in table order. The queued Nov 26 slate (FB47/54/51/49/58sr, B61/62sr, F4, GL8, NL7) rolls to Nov 27. Built by `scripts/vm_nov26_chain.sh`.
+
+### 2026-11-26 (b): the ten built (19:49Z)
+| Tag | OOF | vs twin | PREDICT | Gate (+0.0001 over own-DL1 twin) |
+|---|---|---|---|---|
+| FB65sr (FB28 + key 5) | 0.952301 | +0.000003 vs FB50sr | within 0.00002 | held |
+| FB66sr (FB65 + 3 extras) | 0.952367 | +0.000066 | +0.00002–0.00004 | exceeded prediction; **PASS** (+0.000137 vs FB28sr) |
+| **FB70sr** (FB50 + 3 extras, no DL1) | **0.952367** | +0.000069 | +0.00002–0.00004 | exceeded prediction; **PASS** |
+| **FB69sr** (FB55 + 3 extras, DL1) | **0.952476** | +0.000034 | 0.95246–0.95248 | held; **PASS** (+0.000113 vs FB42sr) |
+| FB71sr (FB59 + 3 extras, lean DL1) | 0.952475 | +0.000033 | ≈ FB69sr | held; **PASS** |
+| FB74sr (FB28 + 3 extras) | 0.952304 | +0.000074 vs FB28sr | +0.00002–0.00004 | exceeded prediction |
+| FB72rm / FB73rm (half-DL1 hedges) | 0.952415 / 0.952456 | between parents | between | held |
+| B63sr (B46 + TF4, Final A no-DL1) | 0.951897 | +0.000031 | within 0.00002 | slightly over |
+| B64rm (B46 ⊕ B58 rank mean) | 0.951997 | between | between | held |
+
+- **What this says:**
+  - **The three small extras do add up, and more without DL1 than with it:** +0.00007 without DL1, +0.00003 with it. TF4 is a GPT-2 LM, so it overlaps with DL1: once DL1 is in, the second LM has less new to offer. That's the same "variety beats seeds" lesson as CP6.
+  - **Both D1 branches now have a gate-passing Final B candidate.** It's the first time since FB28sr:
+    - without DL1: **FB70sr** 0.952367 (or FB66sr, the same OOF with 5 fewer legs);
+    - with DL1: **FB69sr** 0.952476 (or the lean FB71sr, 0.952475).
+- **Honest caveat:** these steps were chosen across several slates by OOF (FB28 → FB50/55 → FB69/70). Every stack is nested, so each OOF is honest for its own weights. But picking the best of many honest numbers still flatters the winner by roughly the paired sd / √(effective tries): about +0.00003–0.00005 here. So read FB69sr as "≈ +0.00007 real over FB42sr", still a gain, not a +0.0001 one.
+- **Tonight (dry run 10/10):** the ten above, in table order. They are public break-veto checks for every candidate on the CP7 shortlist.
+- **Nov 27:** FB47/54/51/49/58sr, B61/62sr, F4, GL8, NL7 (NL15 is 11th).

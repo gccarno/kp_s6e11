@@ -1,11 +1,11 @@
 # STATUS — S6E11 (credit-card fraud, ROC AUC)
 
-**Updated 2026-11-25 15:55Z · Checkpoint 6 written (README), awaiting your decisions · deadline 2026-11-30 23:59 UTC**
+**Updated 2026-11-26 19:55Z · Checkpoint 6 written (README), awaiting your decisions · deadline 2026-11-30 23:59 UTC**
 
 | | |
 |---|---|
 | Final A (ours only) | **B46sr** 0.951866 / 0.95213 · with DL1: **B58sr 0.952018** / 0.95198 |
-| Final B | **FB28sr** 0.952230 / 0.95297 · with DL1: FB42sr 0.952363 / 0.95282 · best OOF: **FB62sr 0.952457** (FB55sr + TF4) · lean form **FB59sr 0.952442** (FB42 + 5 new members) |
+| Final B | **FB28sr** 0.952230 / 0.95297 · public best **FB50sr** 0.952298 / 0.95307 · gate-passing: **FB70sr 0.952367** (no DL1) · **FB69sr 0.952476** (DL1; lean FB71sr 0.952475) |
 | Best LM | LM3rm 0.950831 · DL1 (distilgpt2) 0.950473 · TF2 0.950255 |
 
 ## Checkpoint 6: decisions for you (README "Checkpoint 6")
@@ -20,19 +20,20 @@
   - freeze the finals shortlist Nov 27;
   - predicted private scores Nov 29; select Nov 30.
 
-## What's new (Nov 25)
-- **20 new public members imported.** They add +0.00005–0.00008 to Final B.
-  - All of it comes from five: next2060's GLM-boosts and RealMLP, megayak's RealMLP, and alexchilton's joint-boosted LightGBM.
-  - FB59sr (FB42 + those 5) = FB55sr (FB42 + 10) = 0.952442. bizziberri's five and the xiffly ten add nothing as groups.
-- Single extra legs (TF4, one xiffly) add +0.00001–0.000015 each, which is noise-sized. FB62sr is the best OOF, +0.000094 over FB42sr: just under the +0.0001 gate.
-- C is flat at 0.1–0.3 for both finals; C 0.03 costs Final A 0.00005.
-- None of the 20 new members' test files is broken: test and OOF agree with FB28sr to within ±0.006.
+## What's new (Nov 26)
+- **Nov 25 public:**
+  - All ten FB55-family files score 0.95287–0.95296, so none is broken.
+  - **FB50sr scored 0.95307, our best public.** It's FB28sr plus the GLM-boost/RealMLP members, without DL1.
+  - DL1 reads −0.00013 again. It's the same shared test vector, so the same draw, not new evidence.
+- **The three small extras (TF4, xiffly_10, xiffly_09) add up when combined:** +0.00007 without DL1, +0.00003 with it (TF4 and DL1 are both LMs and overlap).
+- **Both answers to D1 now have a Final B that passes the +0.0001 gate:**
+  - **FB70sr** 0.952367 (no DL1);
+  - **FB69sr** 0.952476 (DL1).
+- **Caveat:** picked across several slates by OOF, the true gain is probably ~0.00003–0.00005 smaller than it reads.
 
-## Tonight (Nov 25 23:15Z, banked, dry run 10/10)
-FB55sr · FB48sr · FB62sr · FB60sr · FB61sr · FB59sr · FB56sr · FB57sr · FB64rm · FB50sr. These are public break-veto checks (< 0.9525) on every FB55-family file.
-
-**Nov 26 (already queued):** FB47sr · FB54sr · FB51sr · FB49sr · FB58sr · B61sr · B62sr · F4 · GL8 · NL7.
+## Tonight (Nov 26 23:15Z, banked, dry run 10/10)
+FB65sr · FB66sr · FB70sr · FB69sr · FB71sr · FB74sr · FB72rm · FB73rm · B63sr · B64rm. These are public break-veto checks on every shortlist candidate.
 
 ## Check
 - Dashboard: https://claude.ai/artifact/AK3ntv2PnY1a4YkYEEWMfV
-- VM: `ssh oci-free tail -20 /data/kp_s6e11/logs/nov25b_chain.log`
+- VM: `ssh oci-free tail -20 /data/kp_s6e11/logs/nov26_chain.log`

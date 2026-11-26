@@ -376,13 +376,13 @@ FB62sr,6,public,FB55sr,blend,BELOW-GATE,"FB55 + TF4: OOF 0.952457 (+0.000015), b
 FB64rm,6,public,FB55sr,blend,SCORED,"rank mean FB55sr + FB28sr: OOF 0.952402, between parents. Hedge. Public 0.95301."
 B61sr,6,blend,B58sr,blend,FAIL,B58 legs at C 0.03: OOF 0.951972 (-0.000046). Final A wants C >= 0.1. BANKED.
 B62sr,6,blend,B58sr,blend,BANKED,B58 legs at C 0.3: OOF 0.952024 (+0.000006). C 0.1-0.3 flat for Final A. BANKED.
-FB65sr,6,public,FB50sr,blend,RUNNING,FB28 legs + key 5 (no DL1). PRE-REGISTERED README 2026-11-26.
-FB66sr,6,public,FB65sr,blend,RUNNING,FB65 + TF4 + xiffly_10 + xiffly_09. PRE-REGISTERED README 2026-11-26.
-FB70sr,6,public,FB50sr,blend,RUNNING,FB50 + TF4 + xiffly_10 + xiffly_09 (no DL1). PRE-REGISTERED README 2026-11-26.
-FB69sr,6,public,FB55sr,blend,RUNNING,FB55 + TF4 + xiffly_10 + xiffly_09. PRE-REGISTERED README 2026-11-26.
-FB71sr,6,public,FB59sr,blend,RUNNING,FB59 + TF4 + xiffly_10 + xiffly_09. PRE-REGISTERED README 2026-11-26.
-FB74sr,6,public,FB28sr,blend,RUNNING,FB28 + TF4 + xiffly_10 + xiffly_09. PRE-REGISTERED README 2026-11-26.
-FB72rm,6,public,FB55sr,blend,RUNNING,rank mean FB50sr + FB55sr (half-DL1 hedge). PRE-REGISTERED README 2026-11-26.
-FB73rm,6,public,FB69sr,blend,RUNNING,rank mean FB70sr + FB69sr. PRE-REGISTERED README 2026-11-26.
-B63sr,6,blend,B46sr,blend,RUNNING,"B46 legs + TF4 (Final A, no DL1). PRE-REGISTERED README 2026-11-26."
-B64rm,6,blend,B58sr,blend,RUNNING,rank mean B46sr + B58sr (Final A half-DL1 hedge). PRE-REGISTERED README 2026-11-26.
+FB65sr,6,public,FB50sr,blend,BANKED,FB28 + key 5 (no DL1): OOF 0.952301 (+0.000003 vs FB50sr; held). Lean no-DL1 base.
+FB66sr,6,public,FB65sr,blend,PASS,"FB65 + TF4 + xiffly_10 + xiffly_09: OOF 0.952367 (+0.000066 vs FB65sr; +0.000137 vs FB28sr, passes the no-DL1 gate 0.952330)."
+FB70sr,6,public,FB50sr,blend,PASS,"FB50 + 3 extras (no DL1): OOF 0.952367 (+0.000069 vs FB50sr; +0.000137 vs FB28sr, passes the no-DL1 gate). No-DL1 Final B candidate."
+FB69sr,6,public,FB55sr,blend,PASS,"FB55 + 3 extras: OOF 0.952476 (+0.000034 vs FB55sr; +0.000113 vs FB42sr, passes the DL1 gate 0.952463). Best Final B OOF."
+FB71sr,6,public,FB59sr,blend,PASS,"FB59 + 3 extras (lean): OOF 0.952475 (+0.000112 vs FB42sr, passes). DL1 Final B candidate, 5 fewer legs than FB69sr."
+FB74sr,6,public,FB28sr,blend,BANKED,FB28 + 3 extras: OOF 0.952304 (+0.000074 vs FB28sr). Extras don't need the new members.
+FB72rm,6,public,FB55sr,blend,BANKED,"rank mean FB50sr + FB55sr: OOF 0.952415, between."
+FB73rm,6,public,FB69sr,blend,BANKED,"rank mean FB70sr + FB69sr: OOF 0.952456, between."
+B63sr,6,blend,B46sr,blend,BANKED,"B46 + TF4 (Final A, no DL1): OOF 0.951897 (+0.000031 vs B46sr; predicted within 0.00002, slightly over)."
+B64rm,6,blend,B58sr,blend,BANKED,"rank mean B46sr + B58sr: OOF 0.951997, between."
