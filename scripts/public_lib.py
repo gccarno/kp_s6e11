@@ -101,7 +101,7 @@ def cmd_fetch(datasets):
         print(f"{ds}: {len(list(out.iterdir()))} files -> {out.relative_to(REPO_ROOT)}")
 
 
-REF = re.compile(r"^(.*\.(?:npz|csv)):([^:\\/]+)$")   # "file.npz:key" / "file.csv:column"
+REF = re.compile(r"^(.*\.(?:npz|csv|npy)):([^:\\/]+)$")   # "file.npz:key" / "file.csv:column" / "file.npy:<col>"
 TEST_SUFFIX = ("test", "full", "preds")                 # <n>_oof.npy pairs with the first that exists
 FOLD_FILES = ("train_ids_folds.csv", "folds.csv", "fold_ids.npy", "oof.csv")   # oof.csv: wide layout with id + fold (Nov 25)
 
