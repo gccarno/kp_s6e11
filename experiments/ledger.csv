@@ -443,13 +443,13 @@ P_wenimohame_weni_bpe_lgb_l4,6,public,,member,INFO,Public member weni_bpe_lgb_l4
 P_wenimohame_weni_realmlp_bpe,6,public,,member,INFO,Public member weni_realmlp_bpe from wenimohamed/s6e11-diverse-bpe-realmlp-tabm-oof-pack: OOF 0.943683; Final B only
 P_wenimohame_weni_realmlp_bpe_v2,6,public,,member,INFO,Public member weni_realmlp_bpe_v2 from wenimohamed/s6e11-diverse-bpe-realmlp-tabm-oof-pack: OOF 0.950005; Final B only
 P_wenimohame_weni_tabm_bpe,6,public,,member,INFO,Public member weni_tabm_bpe from wenimohamed/s6e11-diverse-bpe-realmlp-tabm-oof-pack: OOF 0.948418; Final B only
-FB75sr,6,public,FB69sr,blend,RUNNING,FB69 + all 57 new members (DL1). PRE-REGISTERED README 2026-11-28.
-FB76sr,6,public,FB70sr,blend,RUNNING,FB70 + all 57 new members (no DL1). PRE-REGISTERED README 2026-11-28.
-FB77sr,6,public,FB69sr,blend,RUNNING,FB69 + busyaprime. PRE-REGISTERED README 2026-11-28.
-FB78sr,6,public,FB69sr,blend,RUNNING,FB69 + wenimohamed. PRE-REGISTERED README 2026-11-28.
-FB79sr,6,public,FB69sr,blend,RUNNING,FB69 + dimitriostsiakoulias. PRE-REGISTERED README 2026-11-28.
-FB80sr,6,public,FB69sr,blend,RUNNING,FB69 + dariushafshar. PRE-REGISTERED README 2026-11-28.
-FB81sr,6,public,FB69sr,blend,RUNNING,FB69 + groups adding >= +0.00002 alone. PRE-REGISTERED README 2026-11-28.
-FB82sr,6,public,FB70sr,blend,RUNNING,FB70 + the same groups. PRE-REGISTERED README 2026-11-28.
-FB83rm,6,public,FB81sr,blend,RUNNING,rank mean FB81sr + FB82sr. PRE-REGISTERED README 2026-11-28.
-FB84sr,6,public,FB75sr,blend,RUNNING,FB75 legs at C 0.03. PRE-REGISTERED README 2026-11-28.
+FB75sr,6,public,FB69sr,blend,FAIL,FB69 + all 57 new: OOF 0.952424 (-0.000052 vs FB69sr). 146 legs: the stack overfits; predicted +0.00002-0.00006. BANKED.
+FB76sr,6,public,FB70sr,blend,FAIL,FB70 + all 57 new (no DL1): OOF 0.952326 (-0.000041 vs FB70sr). BANKED.
+FB77sr,6,public,FB69sr,blend,FAIL,FB69 + busyaprime 32: OOF 0.952439 (-0.000037). Near-variants of families already in. BANKED.
+FB78sr,6,public,FB69sr,blend,FAIL,FB69 + wenimohamed 6: OOF 0.952462 (-0.000014). BANKED.
+FB79sr,6,public,FB69sr,blend,BELOW-GATE,FB69 + dimitriostsiakoulias 16: OOF 0.952482 (+0.000006). Noise-sized. BANKED.
+FB80sr,6,public,FB69sr,blend,FAIL,FB69 + dariushafshar 3: OOF 0.952469 (-0.000007). BANKED.
+FB81sr,6,public,FB69sr,blend,DROPPED,Not built: no group added >= +0.00002 alone (pre-registered rule).
+FB82sr,6,public,FB70sr,blend,DROPPED,Not built (as FB81sr).
+FB83rm,6,public,FB81sr,blend,DROPPED,Not built (as FB81sr).
+FB84sr,6,public,FB75sr,blend,FAIL,"FB75 legs at C 0.03: OOF 0.952453 (+0.000029 vs FB75sr, still -0.000023 vs FB69sr). More regularisation recovers half the loss. BANKED."

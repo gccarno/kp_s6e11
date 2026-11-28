@@ -1,6 +1,6 @@
 # STATUS — S6E11 (credit-card fraud, ROC AUC)
 
-**Updated 2026-11-26 19:55Z · Checkpoint 6 written (README), awaiting your decisions · deadline 2026-11-30 23:59 UTC**
+**Updated 2026-11-28 02:00Z · Checkpoint 6 written (README), awaiting your decisions · deadline 2026-11-30 23:59 UTC**
 
 | | |
 |---|---|
@@ -20,20 +20,17 @@
   - freeze the finals shortlist Nov 27;
   - predicted private scores Nov 29; select Nov 30.
 
-## What's new (Nov 26)
-- **Nov 25 public:**
-  - All ten FB55-family files score 0.95287–0.95296, so none is broken.
-  - **FB50sr scored 0.95307, our best public.** It's FB28sr plus the GLM-boost/RealMLP members, without DL1.
-  - DL1 reads −0.00013 again. It's the same shared test vector, so the same draw, not new evidence.
-- **The three small extras (TF4, xiffly_10, xiffly_09) add up when combined:** +0.00007 without DL1, +0.00003 with it (TF4 and DL1 are both LMs and overlap).
-- **Both answers to D1 now have a Final B that passes the +0.0001 gate:**
-  - **FB70sr** 0.952367 (no DL1);
-  - **FB69sr** 0.952476 (DL1).
-- **Caveat:** picked across several slates by OOF, the true gain is probably ~0.00003–0.00005 smaller than it reads.
+## What's new (Nov 28)
+- **Leak check: no leak in the original dataset.**
+  - 0 exact copies of original rows in train or test, and 0 train↔test duplicates.
+  - Single values are copied column by column, and their original labels predict nothing (AUC ≈ 0.50).
+  - So the public board's 0.96–0.97 top isn't explained by the data. It's most likely fitted to the public labels.
+- **57 more public members (4 libraries) make Final B worse:** −0.00001 to −0.00005. At ~145 legs the stack overfits. The member refresh is closed; the candidates stay **FB69sr** (DL1) and **FB70sr** (no DL1).
+- Nov 26–27 public: nothing broken. The best public is still FB50sr 0.95307 (FB72rm 0.95304).
 
-## Tonight (Nov 26 23:15Z, banked, dry run 10/10)
-FB65sr · FB66sr · FB70sr · FB69sr · FB71sr · FB74sr · FB72rm · FB73rm · B63sr · B64rm. These are public break-veto checks on every shortlist candidate.
+## Tonight (Nov 28 23:15Z, banked, dry run 10/10)
+FB75sr · FB76sr · FB77sr · FB78sr · FB79sr · FB80sr · FB84sr · NL15 · B22cl · LT1. These are veto/calibration points only; none is a candidate.
 
 ## Check
 - Dashboard: https://claude.ai/artifact/AK3ntv2PnY1a4YkYEEWMfV
-- VM: `ssh oci-free tail -20 /data/kp_s6e11/logs/nov26_chain.log`
+- VM: `ssh oci-free tail -20 /data/kp_s6e11/logs/nov28_chain.log`

@@ -1745,3 +1745,31 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
 
 - If the group rule picks all four groups (= FB75/76) or exactly one (= FB77–80), FB81/82 aren't built and the next queued run takes the slot.
 - **Tonight's order:** 1, 2, 7, 8, 9, 3, 4, 5, 6, 10. Built by `scripts/vm_nov28_chain.sh`.
+
+### 2026-11-28 (b): Nov 28 slate built (01:33Z); leak check against the original dataset
+| Tag | OOF | vs twin | PREDICT | |
+|---|---|---|---|---|
+| FB75sr (FB69 + all 57) | 0.952424 | −0.000052 vs FB69sr | +0.00002–0.00006 | **failed** |
+| FB76sr (FB70 + all 57) | 0.952326 | −0.000041 vs FB70sr | +0.00002–0.00006 | **failed** |
+| FB77sr (+ busyaprime) | 0.952439 | −0.000037 | largest group | **failed** |
+| FB78sr (+ wenimohamed) | 0.952462 | −0.000014 | ≥ 0 | **failed** |
+| FB79sr (+ dimitriostsiakoulias) | 0.952482 | +0.000006 | ≥ 0 | held (noise) |
+| FB80sr (+ dariushafshar) | 0.952469 | −0.000007 | ≈ 0 | held |
+| FB84sr (FB75 at C 0.03) | 0.952453 | +0.000029 vs FB75sr | within 0.00003 | held |
+| FB81sr–FB83rm | not built | no group ≥ +0.00002 (the pre-registered rule) | | |
+
+- **What this says:** at ~145 legs the stack starts to overfit. It fits more weights than the extra members carry information, and stronger regularisation (C 0.03) recovers only half the loss. The Nov 25 refresh got the useful families in already; these libraries are near-variants of them.
+- **The Final B member refresh is closed.** The candidates stay FB69sr (DL1) and FB70sr (no DL1).
+- **Tonight:** FB75sr, FB76sr, FB77sr, FB78sr, FB79sr, FB80sr, FB84sr, then the auto-fill NL15, B22cl, LT1. All are calibration/veto points; none is a candidate.
+
+**Leak check (user: "check for a leak in the original dataset"; `scripts/leak_check_original.py`, run on the VM):**
+- *Why:* the public board's top jumped to 0.9605–0.9705 on Nov 26–28, about 0.017 above every CV-backed stack. A copy leak (competition rows duplicated from the 20k-row original, with its labels) is the one honest mechanism that could do that.
+- **Exact copies:** **0** of 699,960 train and 0 of 299,984 test rows match an original row on all 24 shared features. 0 test rows duplicate a train row, and there are 0 duplicate rows within train.
+- **Value copies:** single values *are* copied:
+  - 97% of `amount_usd`, 85% of `account_balance_usd` and 99.5% of the distance/hours values occur in the original;
+  - but pairs almost never come from the same original row: amount+balance 0.016% of train, against 97% × 85% if rows were copied;
+  - the copied value's original label predicts nothing: AUC 0.498–0.522 per column, and 0.49–0.55 on pair hits.
+
+  So the generator samples each column from the original's values independently. That's the known value-lookup signal (hours TE +0.0008, already in the base since T5), not a row copy.
+- **Add test:** nudging FB69sr's OOF by the original label on pair-hit rows gives 0.952476 → 0.952476 / 0.952475 / 0.952465 for w = 0.01 / 0.05 / 0.2. Nothing.
+- **Conclusion:** there's **no leak from the original dataset.** The 0.96–0.97 public scores aren't explained by the data. The likely cause remains fitting to the public labels (the board-model approach), which the private board doesn't reward.
