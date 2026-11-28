@@ -139,7 +139,17 @@ def members():
         slug = re.sub(r"^s6e11-|^ps-?s6e11-", "", d.name.split("__", 1)[-1])
         for o in sorted(d.rglob("*.npy")):
             st = o.stem
-            if st == "oof":
+            if st == "oof" and (d / "manifest.csv").exists() and (d / "test.npy").exists():
+                # Column-stacked library (Nov 28, busyaprime): oof.npy (rows x K) + test.npy with
+                # manifest.csv naming the K columns in order. Each column is one member.
+                names = pd.read_csv(d / "manifest.csv")["name"].tolist()
+                k = np.load(o, mmap_mode="r", allow_pickle=False).shape
+                if len(k) == 2 and k[1] == len(names) > 2:
+                    for j, nm in enumerate(names):
+                        yield d, nm, f"{o}:{j}", f"{d / 'test.npy'}:{j}", lab.get(nm, "")
+                    continue
+                name, tests = slug, ["test"]
+            elif st == "oof":
                 name, tests = slug, ["test"]
             elif st.startswith("oof_"):
                 name = st[4:]
@@ -216,6 +226,8 @@ def load(ref, n, ids=None):
             return None
         a = df[key].to_numpy()
         theirs = df["id"].to_numpy() if "id" in df.columns else None
+    elif p.endswith(".npy") and key.isdigit():        # one column of a column-stacked library
+        a = np.load(p, mmap_mode="r", allow_pickle=False)[:, int(key)]
     elif key:
         with np.load(p, allow_pickle=False) as f:
             a = f[key]
