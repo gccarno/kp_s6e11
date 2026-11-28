@@ -26,14 +26,14 @@ say "chain start at $(git rev-parse --short HEAD)"
 grp() { python -c "
 import csv,sys; print(' '.join(r['run_tag'] for r in csv.DictReader(open('experiments/runs.csv',encoding='utf-8')) if r['run_tag'].startswith(sys.argv[1])))" "$1"; }
 has FB69sr FB70sr FB28sr || { say "STOP: a base run is missing"; exit 1; }
-ALLNEW="$(grp P_busyaprime_) $(grp P_wenimohame_) $(grp P_dimitriost_) $(grp P_dariushafs_)"
+ALLNEW="$(grp P_busyaprime_) $(grp P_wenimohame_) $(grp P_dimitriost_) $(grp P_dariushafs_gx_)"
 say "new members: $(echo $ALLNEW | wc -w)"
 # Test-file rule (pre-registered): drop any member with rho_test - rho_oof (vs FB28sr) < -0.01.
 python scripts/member_testcheck.py FB28sr $ALLNEW 2>&1 | grep -v outdated | tee /tmp/n28_testcheck.txt | awk '{print $1, $3, $9}'
 BAD=$(awk '$9+0 < -0.01 {print $1}' /tmp/n28_testcheck.txt)
 say "dropped by the test-file rule: ${BAD:-none}"
 keep() { for x in "$@"; do echo " $BAD " | grep -q " $x " || echo -n "$x "; done; }
-BUSY=$(keep $(grp P_busyaprime_)); WENI=$(keep $(grp P_wenimohame_)); DIMI=$(keep $(grp P_dimitriost_)); DARI=$(keep $(grp P_dariushafs_))
+BUSY=$(keep $(grp P_busyaprime_)); WENI=$(keep $(grp P_wenimohame_)); DIMI=$(keep $(grp P_dimitriost_)); DARI=$(keep $(grp P_dariushafs_gx_))
 ALL="$BUSY $WENI $DIMI $DARI"
 F69=$(legs FB69sr); F70=$(legs FB70sr)
 say "FB69 $(echo $F69 | wc -w); FB70 $(echo $F70 | wc -w); new kept $(echo $ALL | wc -w)"
