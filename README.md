@@ -1687,3 +1687,61 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
 - **Honest caveat:** these steps were chosen across several slates by OOF (FB28 → FB50/55 → FB69/70). Every stack is nested, so each OOF is honest for its own weights. But picking the best of many honest numbers still flatters the winner by roughly the paired sd / √(effective tries): about +0.00003–0.00005 here. So read FB69sr as "≈ +0.00007 real over FB42sr", still a gain, not a +0.0001 one.
 - **Tonight (dry run 10/10):** the ten above, in table order. They are public break-veto checks for every candidate on the CP7 shortlist.
 - **Nov 27:** FB47/54/51/49/58sr, B61/62sr, F4, GL8, NL7 (NL15 is 11th).
+
+### 2026-11-28: Nov 26–27 scored; 57 new public members; Nov 28 slate pre-registered (user: "plan and submit 10 more tonight")
+**Nov 26 slate (public):**
+
+| Tag | OOF | Public |
+|---|---|---|
+| FB65sr (FB28 + key 5, no DL1) | 0.952301 | 0.95301 |
+| FB70sr (no DL1 + extras) | 0.952367 | 0.95300 |
+| FB72rm (FB50 ⊕ FB55) | 0.952415 | **0.95304** |
+| FB73rm | 0.952456 | 0.95298 |
+| FB66sr | 0.952367 | 0.95295 |
+| FB69sr (DL1 + extras) | 0.952476 | 0.95291 |
+| FB74sr | 0.952304 | 0.95290 |
+| FB71sr | 0.952475 | 0.95284 |
+| B63sr (B46 + TF4) | 0.951897 | 0.95211 |
+| B64rm | 0.951997 | 0.95209 |
+
+**Nov 27 (the rolled diagnostic slate):**
+- FB47sr 0.95299, FB49sr 0.95289, FB58sr 0.95289, FB51sr 0.95284, FB54sr 0.95253;
+- B62sr 0.95202, B61sr 0.95192;
+- F4 0.95048, NL7 0.94997, GL8 0.94962.
+
+- **Veto:** nothing is broken.
+- **The extras read −0.00003 to −0.00007 on public**, and DL1 −0.00009 again. Both are single shared draws (same test vectors), inside public noise for files this close. The OOF gate stands.
+- **57 new public members (Nov 28 audit, on the VM clone).** Four libraries we had never audited:
+
+| Library | Kept | What | Best solo |
+|---|---|---|---|
+| busyaprime/s6e11-33-own-members | 32 | GLM-start boosters, shallow digit GBDTs, one-hot GLMs, EBMs, TabM, RealMLP; 52 columns in one array | 0.951085 (GLM-start LightGBM) |
+| wenimohamed/…-bpe-realmlp-tabm-oof-pack | 6 | BPE-token CatBoost, LightGBM, GLM, RealMLP, TabM | 0.950931 |
+| dimitriostsiakoulias/…-stack-oof-test-predictions | 16 | MSTE-encoded LightGBM, XGBoost, RealMLP, TabM, FM, GLM | 0.949845 |
+| dariushafshar/s6e11-gpu-oof-members | 3 | digit transformer, target-first LM, CatBoost | 0.946592 |
+
+- **Tooling:** `public_lib.py` now reads a column-stacked `oof.npy`/`test.npy` with a `manifest.csv` of names (busyaprime). Each column's audited AUC matches the owner's manifest to 6 decimals, so the column order is right. The near-copy filter dropped 20 of busyaprime's 52.
+- **Import hygiene:** `import` on the clone also pulled in 114 *older* members that earlier imports had left out on purpose (quality filters). Only the 57 from the four new libraries were committed; the others' preds dirs stay on disk, unreferenced.
+- **Test-file rule (pre-registered):** the chain first runs the Nov 25 check against FB28sr, computing ρ_test − ρ_OOF for each new member. Any member below **−0.01** is dropped from every stack below.
+- **Gate (moved up to the current candidates):**
+  - DL1 branch: ≥ +0.0001 over FB69sr, i.e. **≥ 0.952576**;
+  - no-DL1 branch: ≥ +0.0001 over FB70sr, i.e. **≥ 0.952467**.
+
+  Public stays a break-veto (< 0.9525).
+- **Expected size:** on Nov 25, 20 new members gave +0.00005–0.00008, and the gain sat in the GLM-boost/RealMLP families. busyaprime's GLM-start boosters and the two RealMLP/TabM libraries are the same families again, so I expect less, not more: +0.00002–0.00006.
+
+| # | Tag | What | PREDICT (OOF) |
+|---|---|---|---|
+| 1 | FB75sr | FB69 legs + all new (DL1) | +0.00002–0.00006 over FB69sr |
+| 2 | FB76sr | FB70 legs + all new (no DL1) | +0.00002–0.00006 over FB70sr |
+| 3 | FB77sr | FB69 + busyaprime | largest single group |
+| 4 | FB78sr | FB69 + wenimohamed | ≥ 0 |
+| 5 | FB79sr | FB69 + dimitriostsiakoulias | ≥ 0 |
+| 6 | FB80sr | FB69 + dariushafshar | ≈ 0 (weak solos; digit transformer and LM overlap ours) |
+| 7 | FB81sr | FB69 + only the groups that add ≥ +0.00002 alone (rule fixed now) | ≥ FB75sr |
+| 8 | FB82sr | FB70 + the same groups | ≥ FB76sr |
+| 9 | FB83rm | rank mean FB81sr ⊕ FB82sr (half-DL1 hedge) | between |
+| 10 | FB84sr | FB75 legs at C 0.03 (about 145 legs: more regularisation) | within 0.00003 of FB75sr |
+
+- If the group rule picks all four groups (= FB75/76) or exactly one (= FB77–80), FB81/82 aren't built and the next queued run takes the slot.
+- **Tonight's order:** 1, 2, 7, 8, 9, 3, 4, 5, 6, 10. Built by `scripts/vm_nov28_chain.sh`.

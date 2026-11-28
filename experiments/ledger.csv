@@ -206,11 +206,11 @@ P_goodpjw200_gpt2_s2026,5,public,,member,INFO,Public member gpt2_s2026 from good
 GB5bag,5,seed,GB5,leg,INFO,"Rank mean of GB5 + s2-s4 (12 seeds): OOF 0.950776, identical to GB5 (already a 3-seed bag). NOSUBMIT; leg of B11rm."
 TF2a,6,llm,TF1f0,probe,PASS,"TF1f0 + pos_oversample 3, fold 0: 0.949226 (+0.0022 vs TF1f0; PREDICT >= 0.9480; public LM fold 0 0.94851). With GB5 on fold 0: 0.950512 vs 0.949480 with TF1. Folds 1-4 launched (rule deviation, user-approved)."
 TF2b,6,llm,TF1f0,probe,SCORED,"TF1f0 at 6 epochs, fold 0: 0.948293 (+0.00126 vs TF1f0; PREDICT 0.9478-0.9485 hit). Less than oversampling (+0.0022). 4.75 T4-h."
-NL7,6,capacity,GB5,probe,FAIL,GB5 + num_leaves 7: OOF 0.950620 (-0.000156 vs GB5). Gate 2 ADD +0.000010 (1.1 sd) fail. Capacity hurts even with the GLM init.
+NL7,6,capacity,GB5,probe,FAIL,GB5 + num_leaves 7: OOF 0.950620 (-0.000156 vs GB5). Gate 2 ADD +0.000010 (1.1 sd) fail. Capacity hurts even with the GLM init. Public 0.94997.
 NL15,6,capacity,GB5,probe,FAIL,GB5 + num_leaves 15: OOF 0.950544 (-0.000232). Gate 2 fail. Monotone: 3 > 7 > 15 leaves on top of the GLM. Capacity closed again.
 PR3,6,interactions,GB5,probe,FAIL,GB5 + 3 pair TEs: public 0.95037 (calibration).
-F4,6,interactions,GB5,probe,FAIL,GB5 + 6 numeric pair TEs: OOF 0.950652 (-0.000124 vs GB5). Gate 2 ADD +0.000014 (1.6 sd) fail.
-GL8,6,glm-boost,GL6,probe,NULL,GL6 + 3 numeric pairs: OOF 0.950590 (+0.000019 vs GL6; null vs PREDICT +0.0001). Gate 2 ADD +0.000026 = GL6 level. Binned numeric pairs do not give the GLM the LM's structure.
+F4,6,interactions,GB5,probe,FAIL,GB5 + 6 numeric pair TEs: OOF 0.950652 (-0.000124 vs GB5). Gate 2 ADD +0.000014 (1.6 sd) fail. Public 0.95048.
+GL8,6,glm-boost,GL6,probe,NULL,GL6 + 3 numeric pairs: OOF 0.950590 (+0.000019 vs GL6; null vs PREDICT +0.0001). Gate 2 ADD +0.000026 = GL6 level. Binned numeric pairs do not give the GLM the LM's structure. Public 0.94962.
 B11st,6,blend,B11rm,blend,SCORED,"Logit stack over B11rm legs: OOF 0.950918, public 0.95076."
 B11cl,6,blend,B11rm,blend,SCORED,"Nested climb over B11rm legs: OOF 0.951096, public 0.95085 (= B11rm)."
 B14cl,6,blend,B11cl,blend,SCORED,"Climb B11rm + wave-1 legs: OOF 0.951102, public 0.95077."
@@ -360,29 +360,96 @@ P_xiffly_09_catboost_ctr2_group,6,public,,member,INFO,Public member 09_catboost_
 P_xiffly_10_xgb_freq_block,6,public,,member,INFO,Public member 10_xgb_freq_block from xiffly/s6e11-eleven-models-oof-0-951227: OOF 0.951118; Final B only
 P_xiffly_11_posterior_bpe_token,6,public,,member,INFO,Public member 11_posterior_bpe_token from xiffly/s6e11-eleven-models-oof-0-951227: OOF 0.950829; Final B only
 FB48sr,6,public,FB42sr,blend,SCORED,FB28 + DL1 + 20 new: OOF 0.952419 (+0.000056 vs FB42sr; PREDICT +0.0001 missed). Best Final B OOF. Public 0.95289.
-FB47sr,6,public,FB28sr,blend,BANKED,FB28 + 20 new: OOF 0.952280 (+0.000050; PREDICT +0.0001 missed).
-FB54sr,6,public,B58sr,blend,BANKED,Ours + DL1 + 20 new only: OOF 0.952201 (held).
-FB49sr,6,public,FB28sr,blend,BANKED,FB28 + xiffly 10: OOF 0.952216 (-0.000014; PREDICT failed). Correlated token-plan trees add noise.
+FB47sr,6,public,FB28sr,blend,SCORED,FB28 + 20 new: OOF 0.952280 (+0.000050; PREDICT +0.0001 missed). Public 0.95299.
+FB54sr,6,public,B58sr,blend,SCORED,Ours + DL1 + 20 new only: OOF 0.952201 (held). Public 0.95253.
+FB49sr,6,public,FB28sr,blend,SCORED,FB28 + xiffly 10: OOF 0.952216 (-0.000014; PREDICT failed). Correlated token-plan trees add noise. Public 0.95289.
 FB50sr,6,public,FB28sr,blend,SCORED,FB28 + GLM-boost/RealMLP 10: OOF 0.952298 (+0.000068; held). Public 0.95307.
-FB51sr,6,public,FB48sr,blend,BANKED,FB48 legs C 0.3: OOF 0.952392 (-0.000027; held). C stays 0.1.
+FB51sr,6,public,FB48sr,blend,SCORED,FB48 legs C 0.3: OOF 0.952392 (-0.000027; held). C stays 0.1. Public 0.95284.
 FB55sr,6,public,FB48sr,blend,SCORED,"FB42 legs + 10 GLM-boost/RealMLP (no xiffly): OOF 0.952442 (+0.000023 vs FB48sr, held; +0.000079 vs FB42sr, under the +0.0001 gate). Best Final B OOF. Public 0.95294."
 FB56sr,6,public,FB55sr,blend,SCORED,FB55 legs at C 0.03: OOF 0.952437 (-0.000005 vs FB55sr). Robust to C. Public 0.95296.
 FB57sr,6,public,FB55sr,blend,SCORED,FB55 legs at C 0.3: OOF 0.952427 (-0.000015). C 0.1 stays. Public 0.95290.
-FB58sr,6,public,FB55sr,blend,FAIL,FB42 + bizziberri 5: OOF 0.952359 (-0.000004 vs FB42sr). bizziberri adds nothing. BANKED.
+FB58sr,6,public,FB55sr,blend,FAIL,FB42 + bizziberri 5: OOF 0.952359 (-0.000004 vs FB42sr). bizziberri adds nothing. Public 0.95289.
 FB59sr,6,public,FB55sr,blend,SCORED,FB42 + next2060 3 + megayak RealMLP + alexchilton: OOF 0.952442 = FB55sr with 5 fewer legs. These 5 carry the gain; the lean form of the candidate. Public 0.95287.
 FB60sr,6,public,FB55sr,blend,BELOW-GATE,FB55 + xiffly_10: OOF 0.952456 (+0.000014). Under the +0.0001 gate. Public 0.95288.
 FB61sr,6,public,FB55sr,blend,BELOW-GATE,FB55 + xiffly_09 CatBoost: OOF 0.952452 (+0.000010). Under the gate. Public 0.95296.
 FB62sr,6,public,FB55sr,blend,BELOW-GATE,"FB55 + TF4: OOF 0.952457 (+0.000015), best Final B OOF; under the gate. Public 0.95296."
 FB64rm,6,public,FB55sr,blend,SCORED,"rank mean FB55sr + FB28sr: OOF 0.952402, between parents. Hedge. Public 0.95301."
-B61sr,6,blend,B58sr,blend,FAIL,B58 legs at C 0.03: OOF 0.951972 (-0.000046). Final A wants C >= 0.1. BANKED.
-B62sr,6,blend,B58sr,blend,BANKED,B58 legs at C 0.3: OOF 0.952024 (+0.000006). C 0.1-0.3 flat for Final A. BANKED.
-FB65sr,6,public,FB50sr,blend,BANKED,FB28 + key 5 (no DL1): OOF 0.952301 (+0.000003 vs FB50sr; held). Lean no-DL1 base.
-FB66sr,6,public,FB65sr,blend,PASS,"FB65 + TF4 + xiffly_10 + xiffly_09: OOF 0.952367 (+0.000066 vs FB65sr; +0.000137 vs FB28sr, passes the no-DL1 gate 0.952330)."
-FB70sr,6,public,FB50sr,blend,PASS,"FB50 + 3 extras (no DL1): OOF 0.952367 (+0.000069 vs FB50sr; +0.000137 vs FB28sr, passes the no-DL1 gate). No-DL1 Final B candidate."
-FB69sr,6,public,FB55sr,blend,PASS,"FB55 + 3 extras: OOF 0.952476 (+0.000034 vs FB55sr; +0.000113 vs FB42sr, passes the DL1 gate 0.952463). Best Final B OOF."
-FB71sr,6,public,FB59sr,blend,PASS,"FB59 + 3 extras (lean): OOF 0.952475 (+0.000112 vs FB42sr, passes). DL1 Final B candidate, 5 fewer legs than FB69sr."
-FB74sr,6,public,FB28sr,blend,BANKED,FB28 + 3 extras: OOF 0.952304 (+0.000074 vs FB28sr). Extras don't need the new members.
-FB72rm,6,public,FB55sr,blend,BANKED,"rank mean FB50sr + FB55sr: OOF 0.952415, between."
-FB73rm,6,public,FB69sr,blend,BANKED,"rank mean FB70sr + FB69sr: OOF 0.952456, between."
-B63sr,6,blend,B46sr,blend,BANKED,"B46 + TF4 (Final A, no DL1): OOF 0.951897 (+0.000031 vs B46sr; predicted within 0.00002, slightly over)."
-B64rm,6,blend,B58sr,blend,BANKED,"rank mean B46sr + B58sr: OOF 0.951997, between."
+B61sr,6,blend,B58sr,blend,FAIL,B58 legs at C 0.03: OOF 0.951972 (-0.000046). Final A wants C >= 0.1. Public 0.95192.
+B62sr,6,blend,B58sr,blend,SCORED,B58 legs at C 0.3: OOF 0.952024 (+0.000006). C 0.1-0.3 flat for Final A. Public 0.95202.
+FB65sr,6,public,FB50sr,blend,SCORED,FB28 + key 5 (no DL1): OOF 0.952301 (+0.000003 vs FB50sr; held). Lean no-DL1 base. Public 0.95301.
+FB66sr,6,public,FB65sr,blend,PASS,"FB65 + TF4 + xiffly_10 + xiffly_09: OOF 0.952367 (+0.000066 vs FB65sr; +0.000137 vs FB28sr, passes the no-DL1 gate 0.952330). Public 0.95295."
+FB70sr,6,public,FB50sr,blend,PASS,"FB50 + 3 extras (no DL1): OOF 0.952367 (+0.000069 vs FB50sr; +0.000137 vs FB28sr, passes the no-DL1 gate). No-DL1 Final B candidate. Public 0.95300."
+FB69sr,6,public,FB55sr,blend,PASS,"FB55 + 3 extras: OOF 0.952476 (+0.000034 vs FB55sr; +0.000113 vs FB42sr, passes the DL1 gate 0.952463). Best Final B OOF. Public 0.95291."
+FB71sr,6,public,FB59sr,blend,PASS,"FB59 + 3 extras (lean): OOF 0.952475 (+0.000112 vs FB42sr, passes). DL1 Final B candidate, 5 fewer legs than FB69sr. Public 0.95284."
+FB74sr,6,public,FB28sr,blend,SCORED,FB28 + 3 extras: OOF 0.952304 (+0.000074 vs FB28sr). Extras don't need the new members. Public 0.95290.
+FB72rm,6,public,FB55sr,blend,SCORED,"rank mean FB50sr + FB55sr: OOF 0.952415, between. Public 0.95304."
+FB73rm,6,public,FB69sr,blend,SCORED,"rank mean FB70sr + FB69sr: OOF 0.952456, between. Public 0.95298."
+B63sr,6,blend,B46sr,blend,SCORED,"B46 + TF4 (Final A, no DL1): OOF 0.951897 (+0.000031 vs B46sr; predicted within 0.00002, slightly over). Public 0.95211."
+B64rm,6,blend,B58sr,blend,SCORED,"rank mean B46sr + B58sr: OOF 0.951997, between. Public 0.95209."
+P_busyaprime_lgb_g2_plaininit_l4,6,public,,member,INFO,Public member lgb_g2_plaininit_l4 from busyaprime/s6e11-33-own-members: OOF 0.951085; Final B only
+P_busyaprime_lgb_g2_glminit_l4,6,public,,member,INFO,Public member lgb_g2_glminit_l4 from busyaprime/s6e11-33-own-members: OOF 0.950885; Final B only
+P_busyaprime_lgb_dl3_g2c3,6,public,,member,INFO,Public member lgb_dl3_g2c3 from busyaprime/s6e11-33-own-members: OOF 0.950720; Final B only
+P_busyaprime_lgb_dl3,6,public,,member,INFO,Public member lgb_dl3 from busyaprime/s6e11-33-own-members: OOF 0.950668; Final B only
+P_busyaprime_lgb_dl4_g2cc,6,public,,member,INFO,Public member lgb_dl4_g2cc from busyaprime/s6e11-33-own-members: OOF 0.950668; Final B only
+P_busyaprime_lgb_dl4_g2,6,public,,member,INFO,Public member lgb_dl4_g2 from busyaprime/s6e11-33-own-members: OOF 0.950636; Final B only
+P_busyaprime_glm_plain_g2_s50,6,public,,member,INFO,Public member glm_plain_g2_s50 from busyaprime/s6e11-33-own-members: OOF 0.950625; Final B only
+P_busyaprime_lgb_dl3_trie,6,public,,member,INFO,Public member lgb_dl3_trie from busyaprime/s6e11-33-own-members: OOF 0.950593; Final B only
+P_busyaprime_ebm_g2_glminit,6,public,,member,INFO,Public member ebm_g2_glminit from busyaprime/s6e11-33-own-members: OOF 0.950591; Final B only
+P_busyaprime_lgb_g2_glminit_l2,6,public,,member,INFO,Public member lgb_g2_glminit_l2 from busyaprime/s6e11-33-own-members: OOF 0.950579; Final B only
+P_busyaprime_lgb_dl3_s10,6,public,,member,INFO,Public member lgb_dl3_s10 from busyaprime/s6e11-33-own-members: OOF 0.950564; Final B only
+P_busyaprime_lgb_dl4_hier,6,public,,member,INFO,Public member lgb_dl4_hier from busyaprime/s6e11-33-own-members: OOF 0.950527; Final B only
+P_busyaprime_glm_plain_s50,6,public,,member,INFO,Public member glm_plain_s50 from busyaprime/s6e11-33-own-members: OOF 0.950508; Final B only
+P_busyaprime_lgb_dl3_s100,6,public,,member,INFO,Public member lgb_dl3_s100 from busyaprime/s6e11-33-own-members: OOF 0.950435; Final B only
+P_busyaprime_lgb_dl4_s100,6,public,,member,INFO,Public member lgb_dl4_s100 from busyaprime/s6e11-33-own-members: OOF 0.950409; Final B only
+P_busyaprime_lgb_dl4_s10,6,public,,member,INFO,Public member lgb_dl4_s10 from busyaprime/s6e11-33-own-members: OOF 0.950389; Final B only
+P_busyaprime_glm_ohk_g2_c0003_s50,6,public,,member,INFO,Public member glm_ohk_g2_c0003_s50 from busyaprime/s6e11-33-own-members: OOF 0.950339; Final B only
+P_busyaprime_glm_ohk_g2_c0005_m2,6,public,,member,INFO,Public member glm_ohk_g2_c0005_m2 from busyaprime/s6e11-33-own-members: OOF 0.950269; Final B only
+P_busyaprime_lgb_dl2_hier,6,public,,member,INFO,Public member lgb_dl2_hier from busyaprime/s6e11-33-own-members: OOF 0.950226; Final B only
+P_busyaprime_glm_ohk_c0005,6,public,,member,INFO,Public member glm_ohk_c0005 from busyaprime/s6e11-33-own-members: OOF 0.950168; Final B only
+P_busyaprime_ebm_dl,6,public,,member,INFO,Public member ebm_dl from busyaprime/s6e11-33-own-members: OOF 0.950083; Final B only
+P_busyaprime_ebm_dl_g2,6,public,,member,INFO,Public member ebm_dl_g2 from busyaprime/s6e11-33-own-members: OOF 0.950064; Final B only
+P_busyaprime_glm_ohk_c0002,6,public,,member,INFO,Public member glm_ohk_c0002 from busyaprime/s6e11-33-own-members: OOF 0.950057; Final B only
+P_busyaprime_tabm_dl,6,public,,member,INFO,Public member tabm_dl from busyaprime/s6e11-33-own-members: OOF 0.949703; Final B only
+P_busyaprime_rmlp2_dl_hier,6,public,,member,INFO,Public member rmlp2_dl_hier from busyaprime/s6e11-33-own-members: OOF 0.949669; Final B only
+P_busyaprime_rmlp2_dl,6,public,,member,INFO,Public member rmlp2_dl from busyaprime/s6e11-33-own-members: OOF 0.949593; Final B only
+P_busyaprime_glm_dl,6,public,,member,INFO,Public member glm_dl from busyaprime/s6e11-33-own-members: OOF 0.948872; Final B only
+P_busyaprime_rmlp_dl,6,public,,member,INFO,Public member rmlp_dl from busyaprime/s6e11-33-own-members: OOF 0.948565; Final B only
+P_busyaprime_slr_c003,6,public,,member,INFO,Public member slr_c003 from busyaprime/s6e11-33-own-members: OOF 0.948528; Final B only
+P_busyaprime_rmlp_dl_g2,6,public,,member,INFO,Public member rmlp_dl_g2 from busyaprime/s6e11-33-own-members: OOF 0.948391; Final B only
+P_busyaprime_lgb_rawdig,6,public,,member,INFO,Public member lgb_rawdig from busyaprime/s6e11-33-own-members: OOF 0.948354; Final B only
+P_busyaprime_tabm,6,public,,member,INFO,Public member tabm from busyaprime/s6e11-33-own-members: OOF 0.937314; Final B only
+P_dariushafs_gx_catboost_allcat,6,public,,member,INFO,Public member gx_catboost_allcat from dariushafshar/s6e11-gpu-oof-members: OOF 0.946592; Final B only
+P_dariushafs_gx_digit_transformer,6,public,,member,INFO,Public member gx_digit_transformer from dariushafshar/s6e11-gpu-oof-members: OOF 0.944185; Final B only
+P_dariushafs_gx_target_first_lm,6,public,,member,INFO,Public member gx_target_first_lm from dariushafshar/s6e11-gpu-oof-members: OOF 0.945495; Final B only
+P_dimitriost_m010_xgb_v1_shallow_bin1024,6,public,,member,INFO,Public member m010_xgb_v1_shallow_bin1024 from dimitriostsiakoulias/s6e11-fraud-stack-oof-test-predictions: OOF 0.946715; Final B only
+P_dimitriost_m016_lgbm_v1z_d2_bin1024,6,public,,member,INFO,Public member m016_lgbm_v1z_d2_bin1024 from dimitriostsiakoulias/s6e11-fraud-stack-oof-test-predictions: OOF 0.947908; Final B only
+P_dimitriost_m025_fm_hires_v1,6,public,,member,INFO,Public member m025_fm_hires_v1 from dimitriostsiakoulias/s6e11-fraud-stack-oof-test-predictions: OOF 0.946433; Final B only
+P_dimitriost_m028_xgb_raw_d2_bin1024_mcw5,6,public,,member,INFO,Public member m028_xgb_raw_d2_bin1024_mcw5 from dimitriostsiakoulias/s6e11-fraud-stack-oof-test-predictions: OOF 0.947939; Final B only
+P_dimitriost_m030_lgbm_v1_d2_mste,6,public,,member,INFO,Public member m030_lgbm_v1_d2_mste from dimitriostsiakoulias/s6e11-fraud-stack-oof-test-predictions: OOF 0.948041; Final B only
+P_dimitriost_m031_xgb_v1z_d2_mste,6,public,,member,INFO,Public member m031_xgb_v1z_d2_mste from dimitriostsiakoulias/s6e11-fraud-stack-oof-test-predictions: OOF 0.948385; Final B only
+P_dimitriost_m047_lgbm_mste_plus_k3_bag3,6,public,,member,INFO,Public member m047_lgbm_mste_plus_k3_bag3 from dimitriostsiakoulias/s6e11-fraud-stack-oof-test-predictions: OOF 0.949014; Final B only
+P_dimitriost_m049_lgbm_mste_plus_k3_kmap_bag3,6,public,,member,INFO,Public member m049_lgbm_mste_plus_k3_kmap_bag3 from dimitriostsiakoulias/s6e11-fraud-stack-oof-test-predictions: OOF 0.949127; Final B only
+P_dimitriost_m050_xgb_d1_mste_k3,6,public,,member,INFO,Public member m050_xgb_d1_mste_k3 from dimitriostsiakoulias/s6e11-fraud-stack-oof-test-predictions: OOF 0.949003; Final B only
+P_dimitriost_m052_realmlp_mste_k3,6,public,,member,INFO,Public member m052_realmlp_mste_k3 from dimitriostsiakoulias/s6e11-fraud-stack-oof-test-predictions: OOF 0.948750; Final B only
+P_dimitriost_m053_tabm_official_mste_k3,6,public,,member,INFO,Public member m053_tabm_official_mste_k3 from dimitriostsiakoulias/s6e11-fraud-stack-oof-test-predictions: OOF 0.948923; Final B only
+P_dimitriost_m055_realmlp_s6e8_mste_k3,6,public,,member,INFO,Public member m055_realmlp_s6e8_mste_k3 from dimitriostsiakoulias/s6e11-fraud-stack-oof-test-predictions: OOF 0.949106; Final B only
+P_dimitriost_m056_lgbm_mste_k3_j1_bag3,6,public,,member,INFO,Public member m056_lgbm_mste_k3_j1_bag3 from dimitriostsiakoulias/s6e11-fraud-stack-oof-test-predictions: OOF 0.949845; Final B only
+P_dimitriost_m058_tabm_official_j1_k3,6,public,,member,INFO,Public member m058_tabm_official_j1_k3 from dimitriostsiakoulias/s6e11-fraud-stack-oof-test-predictions: OOF 0.949599; Final B only
+P_dimitriost_m059_glm_hires_mste_j1,6,public,,member,INFO,Public member m059_glm_hires_mste_j1 from dimitriostsiakoulias/s6e11-fraud-stack-oof-test-predictions: OOF 0.947892; Final B only
+P_dimitriost_m060_lgbm_raw_d2_balint_cat,6,public,,member,INFO,Public member m060_lgbm_raw_d2_balint_cat from dimitriostsiakoulias/s6e11-fraud-stack-oof-test-predictions: OOF 0.945844; Final B only
+P_wenimohame_weni_bpe_cat_d5,6,public,,member,INFO,Public member weni_bpe_cat_d5 from wenimohamed/s6e11-diverse-bpe-realmlp-tabm-oof-pack: OOF 0.950682; Final B only
+P_wenimohame_weni_bpe_glm,6,public,,member,INFO,Public member weni_bpe_glm from wenimohamed/s6e11-diverse-bpe-realmlp-tabm-oof-pack: OOF 0.950265; Final B only
+P_wenimohame_weni_bpe_lgb_l4,6,public,,member,INFO,Public member weni_bpe_lgb_l4 from wenimohamed/s6e11-diverse-bpe-realmlp-tabm-oof-pack: OOF 0.950931; Final B only
+P_wenimohame_weni_realmlp_bpe,6,public,,member,INFO,Public member weni_realmlp_bpe from wenimohamed/s6e11-diverse-bpe-realmlp-tabm-oof-pack: OOF 0.943683; Final B only
+P_wenimohame_weni_realmlp_bpe_v2,6,public,,member,INFO,Public member weni_realmlp_bpe_v2 from wenimohamed/s6e11-diverse-bpe-realmlp-tabm-oof-pack: OOF 0.950005; Final B only
+P_wenimohame_weni_tabm_bpe,6,public,,member,INFO,Public member weni_tabm_bpe from wenimohamed/s6e11-diverse-bpe-realmlp-tabm-oof-pack: OOF 0.948418; Final B only
+FB75sr,6,public,FB69sr,blend,RUNNING,FB69 + all 57 new members (DL1). PRE-REGISTERED README 2026-11-28.
+FB76sr,6,public,FB70sr,blend,RUNNING,FB70 + all 57 new members (no DL1). PRE-REGISTERED README 2026-11-28.
+FB77sr,6,public,FB69sr,blend,RUNNING,FB69 + busyaprime. PRE-REGISTERED README 2026-11-28.
+FB78sr,6,public,FB69sr,blend,RUNNING,FB69 + wenimohamed. PRE-REGISTERED README 2026-11-28.
+FB79sr,6,public,FB69sr,blend,RUNNING,FB69 + dimitriostsiakoulias. PRE-REGISTERED README 2026-11-28.
+FB80sr,6,public,FB69sr,blend,RUNNING,FB69 + dariushafshar. PRE-REGISTERED README 2026-11-28.
+FB81sr,6,public,FB69sr,blend,RUNNING,FB69 + groups adding >= +0.00002 alone. PRE-REGISTERED README 2026-11-28.
+FB82sr,6,public,FB70sr,blend,RUNNING,FB70 + the same groups. PRE-REGISTERED README 2026-11-28.
+FB83rm,6,public,FB81sr,blend,RUNNING,rank mean FB81sr + FB82sr. PRE-REGISTERED README 2026-11-28.
+FB84sr,6,public,FB75sr,blend,RUNNING,FB75 legs at C 0.03. PRE-REGISTERED README 2026-11-28.
