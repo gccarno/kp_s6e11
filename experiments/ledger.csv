@@ -85,7 +85,7 @@ DK1s1,2r,seed-noise,DK1,calibration,CALIBRATION,DK1 seed 5001: OOF 0.950472 (DK1
 GL1,3,family,DK1,leg,GATE2-FAIL,"GLM on DK1: OOF 0.946847. Gate 2: ADD -0.000005, SWAP -0.00029. Public 0.94651 (-0.00420 vs DK1 (OOF predicts -0.0032))."
 GL2,3,family,GL1,leg,SCORED,"GLM + TE all 18: OOF 0.946887 (+0.00004 vs GL1; predicted > +0.002). Gate 2: ADD +0.00002, SWAP -0.00027."
 B5st,4,blend,,blend,SCORED,"Stack DK1 Z1 X3 M2: OOF 0.950538 (DK1+Z1 alone 0.950546). Weights DK1 .65 Z1 .23 M2 .16. Public 0.95080 (+0.00009 vs DK1, as OOF predicted)."
-LT1,3g,llm,,leg,GATE2-FAIL,"text_last GPT-2 from R0, 5 folds merged: OOF 0.94112. Gate 2 vs {DK1, Z1}: ADD -0.00127, SWAP -0.00208; stack weight -0.04 (+0.000004). text_last closed."
+LT1,3g,llm,,leg,GATE2-FAIL,"text_last GPT-2 from R0, 5 folds merged: OOF 0.94112. Gate 2 vs {DK1, Z1}: ADD -0.00127, SWAP -0.00208; stack weight -0.04 (+0.000004). text_last closed. Public 0.94548."
 B6st,4,blend,B5st,blend,SCORED,Control: stack of all 10 DK1-base legs: OOF 0.950562 (+0.00002 vs B5st). Public 0.95077 (+0.00006 vs DK1; stacking still adds ~nothing on public).
 DK5,5,representation,DK1,probe,GATE1-FAIL/GATE2-PASS,"DK1 + TE key counts: OOF 0.950201 (-0.00028). Gate 2 ADD +0.000255 (5 sd), SWAP +0.00021. Public 0.95084 (+0.00013 vs DK1 against OOF -0.00028; public-only)."
 DK6,5,representation,DK1,probe,GATE1-FAIL/GATE2-PASS,"DK1 + lead1/lead2 keys: OOF 0.950548 (+0.00007, best lgb so far). Gate 2 ADD +0.000334 (7.6 sd), SWAP +0.00031. Public 0.95069 (-0.00002)."
@@ -207,7 +207,7 @@ GB5bag,5,seed,GB5,leg,INFO,"Rank mean of GB5 + s2-s4 (12 seeds): OOF 0.950776, i
 TF2a,6,llm,TF1f0,probe,PASS,"TF1f0 + pos_oversample 3, fold 0: 0.949226 (+0.0022 vs TF1f0; PREDICT >= 0.9480; public LM fold 0 0.94851). With GB5 on fold 0: 0.950512 vs 0.949480 with TF1. Folds 1-4 launched (rule deviation, user-approved)."
 TF2b,6,llm,TF1f0,probe,SCORED,"TF1f0 at 6 epochs, fold 0: 0.948293 (+0.00126 vs TF1f0; PREDICT 0.9478-0.9485 hit). Less than oversampling (+0.0022). 4.75 T4-h."
 NL7,6,capacity,GB5,probe,FAIL,GB5 + num_leaves 7: OOF 0.950620 (-0.000156 vs GB5). Gate 2 ADD +0.000010 (1.1 sd) fail. Capacity hurts even with the GLM init. Public 0.94997.
-NL15,6,capacity,GB5,probe,FAIL,GB5 + num_leaves 15: OOF 0.950544 (-0.000232). Gate 2 fail. Monotone: 3 > 7 > 15 leaves on top of the GLM. Capacity closed again.
+NL15,6,capacity,GB5,probe,FAIL,GB5 + num_leaves 15: OOF 0.950544 (-0.000232). Gate 2 fail. Monotone: 3 > 7 > 15 leaves on top of the GLM. Capacity closed again. Public 0.94986.
 PR3,6,interactions,GB5,probe,FAIL,GB5 + 3 pair TEs: public 0.95037 (calibration).
 F4,6,interactions,GB5,probe,FAIL,GB5 + 6 numeric pair TEs: OOF 0.950652 (-0.000124 vs GB5). Gate 2 ADD +0.000014 (1.6 sd) fail. Public 0.95048.
 GL8,6,glm-boost,GL6,probe,NULL,GL6 + 3 numeric pairs: OOF 0.950590 (+0.000019 vs GL6; null vs PREDICT +0.0001). Gate 2 ADD +0.000026 = GL6 level. Binned numeric pairs do not give the GLM the LM's structure. Public 0.94962.
@@ -245,7 +245,7 @@ FB22sr,6,public,FB19sr,blend,SCORED,"FB19sr + lm-init legs, no public LM: OOF 0.
 B21sr,6,blend,B15sr,blend,SCORED,"Stack over B19cl legs: OOF 0.951580, public 0.95181 (+0.00005 over B19cl)."
 B23rm,6,blend,B19cl,blend,SCORED,"Rank mean B15sr + B19cl: OOF 0.951609, public 0.95176."
 B22sr,6,blend,B21sr,blend,SCORED,"B21sr + LGI4: OOF 0.951587, public 0.95183: best ours-only (stack > climb on public 3 of 3)."
-B22cl,6,blend,B19cl,blend,BANKED,"B19cl + LGI4: same picks as B19cl (LGI4 never picked), OOF 0.951618. Identical submission, so removed from the queue."
+B22cl,6,blend,B19cl,blend,BANKED,"B19cl + LGI4: same picks as B19cl (LGI4 never picked), OOF 0.951618. Identical submission, so removed from the queue. Public 0.95176."
 B21rm,6,blend,B20rm,blend,SCORED,"Rank mean GB5bag TF2 DK6 LGI3: OOF 0.951693 (best ours-only OOF), public 0.95175."
 FB23sr,6,public,FB21sr,blend,SCORED,"FB21sr + LGI4: OOF 0.952348, public 0.95282."
 FB24sr,6,public,FB22sr,blend,SCORED,"FB22sr + LGI4: OOF 0.952195, public 0.95283."
@@ -443,13 +443,28 @@ P_wenimohame_weni_bpe_lgb_l4,6,public,,member,INFO,Public member weni_bpe_lgb_l4
 P_wenimohame_weni_realmlp_bpe,6,public,,member,INFO,Public member weni_realmlp_bpe from wenimohamed/s6e11-diverse-bpe-realmlp-tabm-oof-pack: OOF 0.943683; Final B only
 P_wenimohame_weni_realmlp_bpe_v2,6,public,,member,INFO,Public member weni_realmlp_bpe_v2 from wenimohamed/s6e11-diverse-bpe-realmlp-tabm-oof-pack: OOF 0.950005; Final B only
 P_wenimohame_weni_tabm_bpe,6,public,,member,INFO,Public member weni_tabm_bpe from wenimohamed/s6e11-diverse-bpe-realmlp-tabm-oof-pack: OOF 0.948418; Final B only
-FB75sr,6,public,FB69sr,blend,FAIL,FB69 + all 57 new: OOF 0.952424 (-0.000052 vs FB69sr). 146 legs: the stack overfits; predicted +0.00002-0.00006. BANKED.
-FB76sr,6,public,FB70sr,blend,FAIL,FB70 + all 57 new (no DL1): OOF 0.952326 (-0.000041 vs FB70sr). BANKED.
-FB77sr,6,public,FB69sr,blend,FAIL,FB69 + busyaprime 32: OOF 0.952439 (-0.000037). Near-variants of families already in. BANKED.
-FB78sr,6,public,FB69sr,blend,FAIL,FB69 + wenimohamed 6: OOF 0.952462 (-0.000014). BANKED.
-FB79sr,6,public,FB69sr,blend,BELOW-GATE,FB69 + dimitriostsiakoulias 16: OOF 0.952482 (+0.000006). Noise-sized. BANKED.
-FB80sr,6,public,FB69sr,blend,FAIL,FB69 + dariushafshar 3: OOF 0.952469 (-0.000007). BANKED.
+FB75sr,6,public,FB69sr,blend,FAIL,FB69 + all 57 new: OOF 0.952424 (-0.000052 vs FB69sr). 146 legs: the stack overfits; predicted +0.00002-0.00006. Public 0.95312.
+FB76sr,6,public,FB70sr,blend,FAIL,FB70 + all 57 new (no DL1): OOF 0.952326 (-0.000041 vs FB70sr). Public 0.95321.
+FB77sr,6,public,FB69sr,blend,FAIL,FB69 + busyaprime 32: OOF 0.952439 (-0.000037). Near-variants of families already in. Public 0.95300.
+FB78sr,6,public,FB69sr,blend,FAIL,FB69 + wenimohamed 6: OOF 0.952462 (-0.000014). Public 0.95301.
+FB79sr,6,public,FB69sr,blend,BELOW-GATE,FB69 + dimitriostsiakoulias 16: OOF 0.952482 (+0.000006). Noise-sized. Public 0.95303.
+FB80sr,6,public,FB69sr,blend,FAIL,FB69 + dariushafshar 3: OOF 0.952469 (-0.000007). Public 0.95290.
 FB81sr,6,public,FB69sr,blend,DROPPED,Not built: no group added >= +0.00002 alone (pre-registered rule).
 FB82sr,6,public,FB70sr,blend,DROPPED,Not built (as FB81sr).
 FB83rm,6,public,FB81sr,blend,DROPPED,Not built (as FB81sr).
-FB84sr,6,public,FB75sr,blend,FAIL,"FB75 legs at C 0.03: OOF 0.952453 (+0.000029 vs FB75sr, still -0.000023 vs FB69sr). More regularisation recovers half the loss. BANKED."
+FB84sr,6,public,FB75sr,blend,FAIL,"FB75 legs at C 0.03: OOF 0.952453 (+0.000029 vs FB75sr, still -0.000023 vs FB69sr). More regularisation recovers half the loss. Public 0.95316."
+LIBbusyrm,6,public,FB75sr,member,RUNNING,"rank mean of kept busyaprime members (stack leg, NOSUBMIT)"
+LIBwenirm,6,public,FB75sr,member,RUNNING,"rank mean of kept wenimohamed members (stack leg, NOSUBMIT)"
+LIBdimirm,6,public,FB75sr,member,RUNNING,"rank mean of kept dimitriostsiakoulias members (stack leg, NOSUBMIT)"
+LIBdarirm,6,public,FB75sr,member,RUNNING,"rank mean of kept dariushafshar gx members (stack leg, NOSUBMIT)"
+LIBallrm,6,public,FB85sr,member,RUNNING,"rank mean of all 57 kept new members (stack leg, NOSUBMIT)"
+FB85sr,6,public,FB75sr,blend,RUNNING,FB69 legs + 4 library-mean legs. PREDICT OOF >= FB69sr.
+FB86sr,6,public,FB76sr,blend,RUNNING,FB70 legs + 4 library-mean legs. PREDICT OOF >= FB70sr.
+FB87sr,6,public,FB85sr,blend,RUNNING,FB69 legs + 1 all-new mean leg. PREDICT within 0.00002 of FB85sr.
+FB88sr,6,public,FB84sr,blend,RUNNING,FB75 legs at C 0.01. PREDICT OOF >= FB84sr.
+FB89sr,6,public,FB76sr,blend,RUNNING,FB76 legs at C 0.03. PREDICT +0.00002-0.00004.
+FB90rm,6,public,FB69sr,blend,RUNNING,rank mean FB69sr + FB70sr (half-DL1 Final B hedge).
+B65rm,6,public,B58sr,blend,RUNNING,rank mean B46sr + B58sr (half-DL1 Final A hedge).
+FB91rm,6,public,FB69sr,blend,RUNNING,rank mean FB69sr + FB76sr (CV-best + public-best hedge).
+FB92sr,6,public,FB79sr,blend,RUNNING,FB69 legs + wenimohamed + dimitriostsiakoulias. PREDICT ~ FB79sr.
+FB93sr,6,public,FB70sr,blend,RUNNING,FB70 legs + dimitriostsiakoulias (no DL1). PREDICT >= FB70sr.

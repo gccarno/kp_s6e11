@@ -1773,3 +1773,39 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
   So the generator samples each column from the original's values independently. That's the known value-lookup signal (hours TE +0.0008, already in the base since T5), not a row copy.
 - **Add test:** nudging FB69sr's OOF by the original label on pair-hit rows gives 0.952476 → 0.952476 / 0.952475 / 0.952465 for w = 0.01 / 0.05 / 0.2. Nothing.
 - **Conclusion:** there's **no leak from the original dataset.** The 0.96–0.97 public scores aren't explained by the data. The likely cause remains fitting to the public labels (the board-model approach), which the private board doesn't reward.
+
+### 2026-11-30: Nov 28 scored; Nov 29's slots went unused; final-day slate pre-registered (user: "plan and submit 10 more tonight. I will choose the final two tomorrow.")
+**Nov 29 was lost.** Its 23:15Z cron found an empty queue: auto-fill stops 2 days before the deadline, and nothing was banked for Nov 29. That's 10 slots gone, a breach of "bank before any pause".
+
+**Nov 28 scored:**
+
+| Run | What | OOF | Public |
+|---|---|---|---|
+| FB69sr | CV-best (DL1) | 0.952476 | 0.95291 |
+| FB75sr | FB69 + 57 new members | 0.952424 | **0.95312** |
+| FB84sr | FB75 at C 0.03 | 0.952453 | 0.95316 |
+| FB77/78/79/80sr | FB69 + one library each | 0.952439 / 0.952462 / 0.952482 / 0.952469 | 0.95300 / 0.95301 / 0.95303 / 0.95290 |
+| FB70sr | CV-best (no DL1) | 0.952367 | 0.95300 |
+| FB76sr | FB70 + 57 new members | 0.952326 | **0.95321** (best public yet) |
+| B22cl / NL15 / LT1 | calibration | 0.951618 / 0.950544 / 0.941123 | 0.95176 / 0.94986 / 0.94548 |
+
+**The puzzle.** Adding the 57 members moves OOF *down* (−0.00004 to −0.00005) and public *up* (+0.00021) on both branches. Two explanations:
+- **(a) Too many legs.** The members carry real signal, but at ~145 legs the stack's weights overfit. FB84 (C 0.03) recovering half of the OOF loss supports this.
+- **(b) Board fitting.** Some of the members were tuned on the public LB, so their test predictions fit the public labels better than their OOF shows.
+
+Under (a), compressing the members into a few averaged legs should recover OOF *and* keep the public gain. Under (b), public would rise while OOF stays flat or falls.
+
+**Final-day slate.** Built on oci-free and submitted right away, so the scores are in before finals are picked. Gate: ≥ +0.0001 OOF over the twin. Public is a veto only. Each library's kept members are rank-averaged into one leg (`LIB*rm`, NOSUBMIT).
+
+| # | Tag | Change vs twin | PREDICT |
+|---|---|---|---|
+| 1 | FB85sr | FB69 legs + 4 library-mean legs (twin FB75sr: 57 legs → 4) | OOF ≥ FB69sr (0.952476); (a) if public ≈ FB75's |
+| 2 | FB86sr | FB70 legs + the same 4 (twin FB76sr) | OOF ≥ FB70sr (0.952367) |
+| 3 | FB87sr | FB69 legs + 1 mean leg of all 57 (twin FB85sr: 4 → 1) | within 0.00002 of FB85sr |
+| 4 | FB88sr | FB75 legs at C 0.01 (twin FB84sr: C 0.03 → 0.01) | OOF ≥ FB84sr; if it passes FB69sr, (a) holds |
+| 5 | FB89sr | FB76 legs at C 0.03 (twin FB76sr) | +0.00002–0.00004 over FB76sr |
+| 6 | FB90rm | rank mean FB69sr + FB70sr: a half-DL1 hedge for Final B | OOF between the two |
+| 7 | B65rm | rank mean B46sr + B58sr: a half-DL1 hedge for Final A | OOF between the two |
+| 8 | FB91rm | rank mean FB69sr + FB76sr: CV-best + public-best hedge | OOF between the two |
+| 9 | FB92sr | FB69 legs + wenimohamed + dimitriostsiakoulias (twin FB79sr: + weni) | ≈ FB79sr |
+| 10 | FB93sr | FB70 legs + dimitriostsiakoulias (no-DL1 twin of FB79sr) | ≥ FB70sr |
