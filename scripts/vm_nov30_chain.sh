@@ -33,18 +33,18 @@ inF75() { for x in $F75; do case $x in $1*) echo -n "$x ";; esac; done; }
 BUSY=$(inF75 P_busyaprime_); WENI=$(inF75 P_wenimohame_); DIMI=$(inF75 P_dimitriost_); DARI=$(inF75 P_dariushafs_gx_)
 say "FB69 $(echo $F69|wc -w) FB70 $(echo $F70|wc -w) FB75 $(echo $F75|wc -w) FB76 $(echo $F76|wc -w); busy $(echo $BUSY|wc -w) weni $(echo $WENI|wc -w) dimi $(echo $DIMI|wc -w) dari $(echo $DARI|wc -w)"
 
-wr LIBbusyrm "rank mean of kept busyaprime members" "NOSUBMIT stack leg." $BUSY
-wr LIBwenirm "rank mean of kept wenimohamed members" "NOSUBMIT stack leg." $WENI
-wr LIBdimirm "rank mean of kept dimitriostsiakoulias members" "NOSUBMIT stack leg." $DIMI
-wr LIBdarirm "rank mean of kept dariushafshar gx members" "NOSUBMIT stack leg." $DARI
-wr LIBallrm "rank mean of all kept new members" "NOSUBMIT stack leg." $BUSY $WENI $DIMI $DARI
-LIB4="LIBbusyrm LIBwenirm LIBdimirm LIBdarirm"
+wr FLIBbusyrm "rank mean of kept busyaprime members" "NOSUBMIT stack leg." $BUSY
+wr FLIBwenirm "rank mean of kept wenimohamed members" "NOSUBMIT stack leg." $WENI
+wr FLIBdimirm "rank mean of kept dimitriostsiakoulias members" "NOSUBMIT stack leg." $DIMI
+wr FLIBdarirm "rank mean of kept dariushafshar gx members" "NOSUBMIT stack leg." $DARI
+wr FLIBallrm "rank mean of all kept new members" "NOSUBMIT stack leg." $BUSY $WENI $DIMI $DARI
+LIB4="FLIBbusyrm FLIBwenirm FLIBdimirm FLIBdarirm"
 
 st FB85sr 0.1 "FB69sr legs + 4 library-mean legs (DL1)" "TWIN FB75sr (57 member legs -> 4 library means). PREDICT OOF >= FB69sr 0.952476." $F69 $LIB4
 st FB86sr 0.1 "FB70sr legs + 4 library-mean legs (no DL1)" "TWIN FB76sr (57 -> 4 library means). PREDICT OOF >= FB70sr 0.952367." $F70 $LIB4
 st FB88sr 0.01 "FB75sr legs at C 0.01" "TWIN FB84sr (C 0.03 -> 0.01). PREDICT OOF >= FB84sr 0.952453." $F75
 st FB89sr 0.03 "FB76sr legs at C 0.03" "TWIN FB76sr (C 0.1 -> 0.03). PREDICT +0.00002-0.00004." $F76
-st FB87sr 0.1 "FB69sr legs + 1 mean leg of all new members" "TWIN FB85sr (4 library legs -> 1). PREDICT within 0.00002 of FB85sr." $F69 LIBallrm
+st FB87sr 0.1 "FB69sr legs + 1 mean leg of all new members" "TWIN FB85sr (4 library legs -> 1). PREDICT within 0.00002 of FB85sr." $F69 FLIBallrm
 wr FB90rm "rank mean of FB69sr and FB70sr (half-DL1 Final B hedge)" "PREDICT OOF between them." FB69sr FB70sr
 wr B65rm "rank mean of B46sr and B58sr (half-DL1 Final A hedge)" "PREDICT OOF between them." B46sr B58sr
 wr FB91rm "rank mean of FB69sr and FB76sr (CV-best + public-best hedge)" "PREDICT OOF between them." FB69sr FB76sr

@@ -1795,7 +1795,7 @@ The user chose Z2 for the Nov 14 week and TF2 for the one after. TF2's code and 
 
 Under (a), compressing the members into a few averaged legs should recover OOF *and* keep the public gain. Under (b), public would rise while OOF stays flat or falls.
 
-**Final-day slate.** Built on oci-free and submitted right away, so the scores are in before finals are picked. Gate: ≥ +0.0001 OOF over the twin. Public is a veto only. Each library's kept members are rank-averaged into one leg (`LIB*rm`, NOSUBMIT).
+**Final-day slate.** Built on oci-free and submitted right away, so the scores are in before finals are picked. Gate: ≥ +0.0001 OOF over the twin. Public is a veto only. Each library's kept members are rank-averaged into one leg (`FLIB*rm`, NOSUBMIT).
 
 | # | Tag | Change vs twin | PREDICT |
 |---|---|---|---|

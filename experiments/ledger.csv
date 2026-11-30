@@ -453,11 +453,11 @@ FB81sr,6,public,FB69sr,blend,DROPPED,Not built: no group added >= +0.00002 alone
 FB82sr,6,public,FB70sr,blend,DROPPED,Not built (as FB81sr).
 FB83rm,6,public,FB81sr,blend,DROPPED,Not built (as FB81sr).
 FB84sr,6,public,FB75sr,blend,FAIL,"FB75 legs at C 0.03: OOF 0.952453 (+0.000029 vs FB75sr, still -0.000023 vs FB69sr). More regularisation recovers half the loss. Public 0.95316."
-LIBbusyrm,6,public,FB75sr,member,RUNNING,"rank mean of kept busyaprime members (stack leg, NOSUBMIT)"
-LIBwenirm,6,public,FB75sr,member,RUNNING,"rank mean of kept wenimohamed members (stack leg, NOSUBMIT)"
-LIBdimirm,6,public,FB75sr,member,RUNNING,"rank mean of kept dimitriostsiakoulias members (stack leg, NOSUBMIT)"
-LIBdarirm,6,public,FB75sr,member,RUNNING,"rank mean of kept dariushafshar gx members (stack leg, NOSUBMIT)"
-LIBallrm,6,public,FB85sr,member,RUNNING,"rank mean of all 57 kept new members (stack leg, NOSUBMIT)"
+FLIBbusyrm,6,public,FB75sr,member,RUNNING,"rank mean of kept busyaprime members (stack leg, NOSUBMIT)"
+FLIBwenirm,6,public,FB75sr,member,RUNNING,"rank mean of kept wenimohamed members (stack leg, NOSUBMIT)"
+FLIBdimirm,6,public,FB75sr,member,RUNNING,"rank mean of kept dimitriostsiakoulias members (stack leg, NOSUBMIT)"
+FLIBdarirm,6,public,FB75sr,member,RUNNING,"rank mean of kept dariushafshar gx members (stack leg, NOSUBMIT)"
+FLIBallrm,6,public,FB85sr,member,RUNNING,"rank mean of all 57 kept new members (stack leg, NOSUBMIT)"
 FB85sr,6,public,FB75sr,blend,RUNNING,FB69 legs + 4 library-mean legs. PREDICT OOF >= FB69sr.
 FB86sr,6,public,FB76sr,blend,RUNNING,FB70 legs + 4 library-mean legs. PREDICT OOF >= FB70sr.
 FB87sr,6,public,FB85sr,blend,RUNNING,FB69 legs + 1 all-new mean leg. PREDICT within 0.00002 of FB85sr.
