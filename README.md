@@ -1809,3 +1809,28 @@ Under (a), compressing the members into a few averaged legs should recover OOF *
 | 8 | FB91rm | rank mean FB69sr + FB76sr: CV-best + public-best hedge | OOF between the two |
 | 9 | FB92sr | FB69 legs + wenimohamed + dimitriostsiakoulias (twin FB79sr: + weni) | ≈ FB79sr |
 | 10 | FB93sr | FB70 legs + dimitriostsiakoulias (no-DL1 twin of FB79sr) | ≥ FB70sr |
+
+**Results (submitted 01:16Z Nov 30):**
+
+| Tag | OOF | vs twin | Public |
+|---|---|---|---|
+| FB85sr (FB69 + 4 library means) | 0.952460 | −0.000016 vs FB69sr | 0.95290 |
+| FB86sr (FB70 + 4 library means) | 0.952350 | −0.000017 vs FB70sr | 0.95299 |
+| FB87sr (FB69 + 1 all-new mean) | 0.952472 | −0.000004 | 0.95291 |
+| FB88sr (FB75 at C 0.01) | 0.952448 | −0.000005 vs FB84sr | 0.95314 |
+| FB89sr (FB76 at C 0.03) | 0.952350 | +0.000024 vs FB76sr | **0.95325** (best public) |
+| FB90rm (FB69 ⊕ FB70) | 0.952456 | between | 0.95298 |
+| B65rm (B46 ⊕ B58) | 0.951997 | between | 0.95209 |
+| **FB91rm (FB69 ⊕ FB76)** | **0.952484** | +0.000008 vs FB69sr (best Final B OOF) | **0.95310** |
+| FB92sr (FB69 + weni + dimi) | 0.952481 | = FB79sr | 0.95312 |
+| FB93sr (FB70 + dimi) | 0.952375 | +0.000008 vs FB70sr | 0.95311 |
+
+**What we learned.**
+- **Explanation (a), "too many legs", is refuted.** Averaging the members into 1 or 4 legs removes the public gain completely: FB85, FB86 and FB87 all score their twins' public, ±0.00001.
+- **The public gain comes from a few individual members carrying their own stack weight.** dimitriostsiakoulias alone gives +0.00012 (FB79). With wenimohamed, +0.00021 (FB92), at zero OOF change.
+- **Explanation (b) fits:** those members' *test* files score better than their *OOF* files would predict. There are two ways that happens, and they're opposite for private:
+  - **Benign: a full-data refit for test.** The notebook writes test predictions from a model trained on all of train, while its OOF comes from fold models. Test is stronger, and that **carries to private**.
+  - **Bad: board tuning.** The notebook's settings were chosen on the public LB, which **won't carry to private**.
+  - Our data can't tell these apart.
+- **Hedge.** FB91rm takes half of each side and loses nothing on OOF: 0.952484, the best of the contest. It also gets most of the public gain (0.95310). If the gain is real, it keeps about half of it; if it's board-fit, OOF says it costs nothing.
+- **No run passes the +0.0001 gate.** The OOF wall is ~0.95248.

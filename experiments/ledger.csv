@@ -453,18 +453,18 @@ FB81sr,6,public,FB69sr,blend,DROPPED,Not built: no group added >= +0.00002 alone
 FB82sr,6,public,FB70sr,blend,DROPPED,Not built (as FB81sr).
 FB83rm,6,public,FB81sr,blend,DROPPED,Not built (as FB81sr).
 FB84sr,6,public,FB75sr,blend,FAIL,"FB75 legs at C 0.03: OOF 0.952453 (+0.000029 vs FB75sr, still -0.000023 vs FB69sr). More regularisation recovers half the loss. Public 0.95316."
-FLIBbusyrm,6,public,FB75sr,member,RUNNING,"rank mean of kept busyaprime members (stack leg, NOSUBMIT)"
-FLIBwenirm,6,public,FB75sr,member,RUNNING,"rank mean of kept wenimohamed members (stack leg, NOSUBMIT)"
-FLIBdimirm,6,public,FB75sr,member,RUNNING,"rank mean of kept dimitriostsiakoulias members (stack leg, NOSUBMIT)"
-FLIBdarirm,6,public,FB75sr,member,RUNNING,"rank mean of kept dariushafshar gx members (stack leg, NOSUBMIT)"
-FLIBallrm,6,public,FB85sr,member,RUNNING,"rank mean of all 57 kept new members (stack leg, NOSUBMIT)"
-FB85sr,6,public,FB75sr,blend,RUNNING,FB69 legs + 4 library-mean legs. PREDICT OOF >= FB69sr.
-FB86sr,6,public,FB76sr,blend,RUNNING,FB70 legs + 4 library-mean legs. PREDICT OOF >= FB70sr.
-FB87sr,6,public,FB85sr,blend,RUNNING,FB69 legs + 1 all-new mean leg. PREDICT within 0.00002 of FB85sr.
-FB88sr,6,public,FB84sr,blend,RUNNING,FB75 legs at C 0.01. PREDICT OOF >= FB84sr.
-FB89sr,6,public,FB76sr,blend,RUNNING,FB76 legs at C 0.03. PREDICT +0.00002-0.00004.
-FB90rm,6,public,FB69sr,blend,RUNNING,rank mean FB69sr + FB70sr (half-DL1 Final B hedge).
-B65rm,6,public,B58sr,blend,RUNNING,rank mean B46sr + B58sr (half-DL1 Final A hedge).
-FB91rm,6,public,FB69sr,blend,RUNNING,rank mean FB69sr + FB76sr (CV-best + public-best hedge).
-FB92sr,6,public,FB79sr,blend,RUNNING,FB69 legs + wenimohamed + dimitriostsiakoulias. PREDICT ~ FB79sr.
-FB93sr,6,public,FB70sr,blend,RUNNING,FB70 legs + dimitriostsiakoulias (no DL1). PREDICT >= FB70sr.
+FLIBbusyrm,6,public,FB75sr,member,INFO,"rank mean of 32 busyaprime members: OOF 0.950920. Stack leg, NOSUBMIT."
+FLIBwenirm,6,public,FB75sr,member,INFO,"rank mean of 6 wenimohamed members: OOF 0.950795. Stack leg, NOSUBMIT."
+FLIBdimirm,6,public,FB75sr,member,INFO,"rank mean of 16 dimitriostsiakoulias members: OOF 0.949735. Stack leg, NOSUBMIT."
+FLIBdarirm,6,public,FB75sr,member,INFO,"rank mean of 3 dariushafshar gx members: OOF 0.947777. Stack leg, NOSUBMIT."
+FLIBallrm,6,public,FB85sr,member,INFO,"rank mean of all 57 new members: OOF 0.950853. Stack leg, NOSUBMIT."
+FB85sr,6,public,FB75sr,blend,FAIL,FB69 + 4 library-mean legs: OOF 0.952460 (-0.000016 vs FB69sr). Public 0.95290 = FB69sr: averaging the members removes the public gain too.
+FB86sr,6,public,FB76sr,blend,FAIL,FB70 + 4 library-mean legs: OOF 0.952350 (-0.000017 vs FB70sr). Public 0.95299 = FB70sr.
+FB87sr,6,public,FB85sr,blend,FAIL,FB69 + 1 all-new mean leg: OOF 0.952472 (= FB69sr). Public 0.95291 = FB69sr.
+FB88sr,6,public,FB84sr,blend,FAIL,FB75 legs at C 0.01: OOF 0.952448 (-0.000005 vs FB84sr). Public 0.95314.
+FB89sr,6,public,FB76sr,blend,FAIL,"FB76 legs at C 0.03: OOF 0.952350 (+0.000024 vs FB76sr, -0.000017 vs FB70sr). Public 0.95325, best public of the contest."
+FB90rm,6,public,FB69sr,blend,INFO,rank mean FB69sr + FB70sr (half-DL1): OOF 0.952456. Public 0.95298.
+B65rm,6,public,B58sr,blend,INFO,rank mean B46sr + B58sr (half-DL1 Final A): OOF 0.951997. Public 0.95209.
+FB91rm,6,public,FB69sr,blend,HEDGE,"rank mean FB69sr + FB76sr: OOF 0.952484 (+0.000008 vs FB69sr, the best Final B OOF; below the +0.0001 gate, so a hedge rather than a gate pass). Public 0.95310 (+0.00019 vs FB69sr). Final B shortlist."
+FB92sr,6,public,FB79sr,blend,INFO,FB69 + wenimohamed + dimitriostsiakoulias: OOF 0.952481 (= FB79sr). Public 0.95312.
+FB93sr,6,public,FB70sr,blend,INFO,FB70 + dimitriostsiakoulias: OOF 0.952375 (+0.000008 vs FB70sr). Public 0.95311.

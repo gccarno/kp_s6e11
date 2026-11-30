@@ -1,36 +1,32 @@
 # STATUS — S6E11 (credit-card fraud, ROC AUC)
 
-**Updated 2026-11-28 02:00Z · Checkpoint 6 written (README), awaiting your decisions · deadline 2026-11-30 23:59 UTC**
+**Updated 2026-11-30 01:40Z · final day, you pick the two finals · deadline 2026-11-30 23:59 UTC**
 
-| | |
-|---|---|
-| Final A (ours only) | **B46sr** 0.951866 / 0.95213 · with DL1: **B58sr 0.952018** / 0.95198 |
-| Final B | **FB28sr** 0.952230 / 0.95297 · public best **FB50sr** 0.952298 / 0.95307 · gate-passing: **FB70sr 0.952367** (no DL1) · **FB69sr 0.952476** (DL1; lean FB71sr 0.952475) |
-| Best LM | LM3rm 0.950831 · DL1 (distilgpt2) 0.950473 · TF2 0.950255 |
+## The finals menu (OOF / public)
+Kaggle scores both picks on private and keeps the better one. So the second pick is only worth something if it covers a scenario the first doesn't.
 
-## Checkpoint 6: decisions for you (README "Checkpoint 6")
-- **D1. Should DL1 go into both finals?**
-  - It adds +0.00013–0.00015 on OOF. Its one public draw reads −0.00015, but public noise on a gap that size is about 0.0002.
-  - Taken together, the expected private effect is about +0.00012.
-  - **Recommendation: yes.** The hedge would be DL1 in Final A only.
-- **D2. Q17: both finals CV-backed** (recommended), rather than spending one on a board-steered public file.
-- **D3. Phase 7 plan:**
-  - finish the Final B member refresh;
-  - DL2 (a second seed of DL1) on the Nov 28 GPU reset;
-  - freeze the finals shortlist Nov 27;
-  - predicted private scores Nov 29; select Nov 30.
+| | Run | OOF | Public | What it bets on |
+|---|---|---|---|---|
+| **Final B** | **FB91rm** = FB69sr ⊕ FB76sr | **0.952484** (best) | 0.95310 | Best OOF, and gets most of the public gain. **Recommended first pick.** |
+| | FB69sr | 0.952476 | 0.95291 | Pure CV-best (DL1) |
+| | FB92sr | 0.952481 | 0.95312 | FB69 + 2 libraries; ≈ FB91rm |
+| | FB89sr | 0.952350 | **0.95325** | Best public. Bets the 57 members' public gain is real. |
+| **Final A** (ours only) | **B58sr** (DL1) | 0.952018 | 0.95198 | Covers "public members break on private". **Plan of record.** |
+| | B65rm (half DL1) | 0.951997 | 0.95209 | Same, with DL1 at half weight |
+| | B46sr (no DL1) | 0.951866 | 0.95213 | Same, without DL1 |
 
-## What's new (Nov 28)
-- **Leak check: no leak in the original dataset.**
-  - 0 exact copies of original rows in train or test, and 0 train↔test duplicates.
-  - Single values are copied column by column, and their original labels predict nothing (AUC ≈ 0.50).
-  - So the public board's 0.96–0.97 top isn't explained by the data. It's most likely fitted to the public labels.
-- **57 more public members (4 libraries) make Final B worse:** −0.00001 to −0.00005. At ~145 legs the stack overfits. The member refresh is closed; the candidates stay **FB69sr** (DL1) and **FB70sr** (no DL1).
-- Nov 26–27 public: nothing broken. The best public is still FB50sr 0.95307 (FB72rm 0.95304).
+**Second pick, two coherent choices:**
+1. **FB91rm + B58sr (recommended; the playbook rule).** The pair is diverse: if public members' test files turn out bad on private, B58sr is still standing.
+2. **FB91rm + FB89sr (aggressive).** Bets that the public-only gain (+0.0002, zero OOF movement) is a real full-data-refit effect. The playbook calls such an effect provisional. If it's board-fitting, both picks lose about the same.
 
-## Tonight (Nov 28 23:15Z, banked, dry run 10/10)
-FB75sr · FB76sr · FB77sr · FB78sr · FB79sr · FB80sr · FB84sr · NL15 · B22cl · LT1. These are veto/calibration points only; none is a candidate.
+When you've picked: `predict_private.py <A> <B> --write`, then select both on Kaggle.
+
+## What's new (Nov 30)
+- **Nov 29's 10 slots went unused.** Auto-fill is off near the deadline and I banked nothing for Nov 29. My miss.
+- **The 57 members: OOF down, public up (+0.0002) on every variant.** The gain disappears when they're averaged into 1–4 legs (FB85, FB86, FB87 = their twins' public). So it's not "too many legs". A few individual members' *test* files are better than their OOF. That's either a full-data refit (real) or board tuning (fake); our data can't tell which.
+- **FB89sr (C 0.03) has the best public of the contest: 0.95325.** FB91rm has the best OOF: 0.952484.
+- **No leak in the original data** (Nov 28 check).
 
 ## Check
 - Dashboard: https://claude.ai/artifact/AK3ntv2PnY1a4YkYEEWMfV
-- VM: `ssh oci-free tail -20 /data/kp_s6e11/logs/nov28_chain.log`
+- All 10 Nov 30 slots are used. Nothing is queued, and no further submissions are possible today.
