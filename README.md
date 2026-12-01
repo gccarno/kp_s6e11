@@ -1834,3 +1834,14 @@ Under (a), compressing the members into a few averaged legs should recover OOF *
   - Our data can't tell these apart.
 - **Hedge.** FB91rm takes half of each side and loses nothing on OOF: 0.952484, the best of the contest. It also gets most of the public gain (0.95310). If the gain is real, it keeps about half of it; if it's board-fit, OOF says it costs nothing.
 - **No run passes the +0.0001 gate.** The OOF wall is ~0.95248.
+
+### 2026-12-01: Contest close
+- **Final: private 0.94894, rank 552 / 3,769** (public 0.95325, rank 778). The private winner scored 0.95019.
+- Finals weren't selected on Kaggle, so it auto-picked the top-2 public files, FB89sr and FB76sr. The plan of record, FB91rm + B58sr, would have scored 0.94907. Our best submitted file was FB13sr / FB15rm at 0.94938.
+- Private scores for all 276 submissions are in `experiments/private_scores.csv` (`scripts/collect_private.py`).
+- **Post-mortem:** see **WRITEUP.md**.
+  - Two public-led choices each cost ~0.0003 private: dropping the public LM members (Nov 17), and raising the stack's C from 0.01 to 0.1 (Nov 20). Stronger shrinkage won in every C twin on private.
+  - Public-only gains (mixed refit, the 57 Nov 28 members) were null on private.
+  - DL1 added +0.0002 private, as OOF said.
+  - The public top (0.989) was fitted to the public labels.
+- The repo is made public at the close (standing decision §5.1).

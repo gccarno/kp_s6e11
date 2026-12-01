@@ -1,0 +1,277 @@
+ref,date,run_id,status,public,private,description
+59131998,2026-11-30 01:17:03.237000,5b5dea18,SubmissionStatus.COMPLETE,0.95311,0.94877,[5b5dea18] FB93sr: FB70sr legs + dimitriostsiakoulias (no DL1)
+59131993,2026-11-30 01:17:00.017000,425af434,SubmissionStatus.COMPLETE,0.95312,0.94900,[425af434] FB92sr: FB69sr legs + wenimohamed + dimitriostsiakoulias
+59131989,2026-11-30 01:16:57.057000,41d75b30,SubmissionStatus.COMPLETE,0.95310,0.94898,[41d75b30] FB91rm: rank mean of FB69sr and FB76sr (CV-best + public-best hedge)
+59131986,2026-11-30 01:16:54.090000,84a204ce,SubmissionStatus.COMPLETE,0.95209,0.94901,[84a204ce] B65rm: rank mean of B46sr and B58sr (half-DL1 Final A hedge)
+59131984,2026-11-30 01:16:51.153000,8810deb2,SubmissionStatus.COMPLETE,0.95298,0.94895,[8810deb2] FB90rm: rank mean of FB69sr and FB70sr (half-DL1 Final B hedge)
+59131980,2026-11-30 01:16:48.140000,50c7fd57,SubmissionStatus.COMPLETE,0.95291,0.94902,[50c7fd57] FB87sr: FB69sr legs + 1 mean leg of all new members
+59131974,2026-11-30 01:16:45.153000,1c547b45,SubmissionStatus.COMPLETE,0.95325,0.94894,[1c547b45] FB89sr: FB76sr legs at C 0.03
+59131973,2026-11-30 01:16:41.937000,b051fced,SubmissionStatus.COMPLETE,0.95314,0.94923,[b051fced] FB88sr: FB75sr legs at C 0.01
+59131970,2026-11-30 01:16:38.893000,bb9f88b5,SubmissionStatus.COMPLETE,0.95299,0.94881,[bb9f88b5] FB86sr: FB70sr legs + 4 library-mean legs (no DL1)
+59131967,2026-11-30 01:16:35.753000,b2ce0efb,SubmissionStatus.COMPLETE,0.95290,0.94902,[b2ce0efb] FB85sr: FB69sr legs + 4 library-mean legs (DL1)
+59073201,2026-11-28 23:15:32.663000,cfc6e113,SubmissionStatus.COMPLETE,0.94548,0.94094,[cfc6e113] LT1: text_last GPT-2 from R0 (5 folds merged)
+59073200,2026-11-28 23:15:29.777000,c8ab2f6e,SubmissionStatus.COMPLETE,0.95176,0.94888,[c8ab2f6e] B22cl: nested climb over B19cl legs + LGI4
+59073199,2026-11-28 23:15:26.980000,bc213428,SubmissionStatus.COMPLETE,0.94986,0.94749,[bc213428] NL15: GB5 + num_leaves 15
+59073198,2026-11-28 23:15:23.887000,724f82cf,SubmissionStatus.COMPLETE,0.95316,0.94911,[724f82cf] FB84sr: FB75sr legs at C 0.03
+59073195,2026-11-28 23:15:20.810000,af5f0ae0,SubmissionStatus.COMPLETE,0.95290,0.94902,[af5f0ae0] FB80sr: FB69sr legs + dariushafshar
+59073192,2026-11-28 23:15:17.737000,1278cadb,SubmissionStatus.COMPLETE,0.95303,0.94897,[1278cadb] FB79sr: FB69sr legs + dimitriostsiakoulias
+59073190,2026-11-28 23:15:14.657000,3bfad1ab,SubmissionStatus.COMPLETE,0.95301,0.94904,[3bfad1ab] FB78sr: FB69sr legs + wenimohamed
+59073189,2026-11-28 23:15:11.483000,ebc2ebea,SubmissionStatus.COMPLETE,0.95300,0.94906,[ebc2ebea] FB77sr: FB69sr legs + busyaprime
+59073187,2026-11-28 23:15:08.440000,6af8e3de,SubmissionStatus.COMPLETE,0.95321,0.94883,[6af8e3de] FB76sr: FB70sr legs + all new members (no DL1)
+59073186,2026-11-28 23:15:05.277000,4b40001a,SubmissionStatus.COMPLETE,0.95312,0.94901,[4b40001a] FB75sr: FB69sr legs + all new members (DL1)
+59022820,2026-11-27 23:15:35.147000,cbc144e2,SubmissionStatus.COMPLETE,0.94997,0.94752,[cbc144e2] NL7: GB5 + num_leaves 7
+59022817,2026-11-27 23:15:32.203000,2819ce5a,SubmissionStatus.COMPLETE,0.94962,0.94759,"[2819ce5a] GL8: GL6 + 3 numeric pair keys (age x hours, age x amount, hours x amount) as logit rates"
+59022815,2026-11-27 23:15:29.273000,aa6cbb0b,SubmissionStatus.COMPLETE,0.95048,0.94778,[aa6cbb0b] F4: GB5 + 6 numeric pair TEs (age/hours/amount/velocity/risk)
+59022814,2026-11-27 23:15:26.370000,e5b334b4,SubmissionStatus.COMPLETE,0.95202,0.94903,[e5b334b4] B62sr: B58sr legs at C 0.3
+59022813,2026-11-27 23:15:23.390000,92cbec87,SubmissionStatus.COMPLETE,0.95192,0.94910,[92cbec87] B61sr: B58sr legs at C 0.03
+59022812,2026-11-27 23:15:20.173000,a520c2b6,SubmissionStatus.COMPLETE,0.95289,0.94901,[a520c2b6] FB58sr: FB42sr legs + bizziberri's 5
+59022810,2026-11-27 23:15:16.933000,f543b33f,SubmissionStatus.COMPLETE,0.95289,0.94873,[f543b33f] FB49sr: FB28sr legs + xiffly's 10 token-plan members
+59022808,2026-11-27 23:15:11.033000,9f4bb440,SubmissionStatus.COMPLETE,0.95284,0.94893,[9f4bb440] FB51sr: FB48sr legs at C 0.3
+59022807,2026-11-27 23:15:07.940000,3bfa7872,SubmissionStatus.COMPLETE,0.95253,0.94913,[3bfa7872] FB54sr: B58sr legs (ours + DL1) + 20 new public members only
+59022806,2026-11-27 23:15:04.913000,1b0aa5ce,SubmissionStatus.COMPLETE,0.95299,0.94876,[1b0aa5ce] FB47sr: FB28sr legs + 20 new public members
+58969478,2026-11-26 23:15:31.983000,9b2a1a29,SubmissionStatus.COMPLETE,0.95209,0.94901,[9b2a1a29] B64rm: rank mean of B46sr and B58sr (Final A half-DL1 hedge)
+58969475,2026-11-26 23:15:28.987000,24d2c9b0,SubmissionStatus.COMPLETE,0.95211,0.94890,"[24d2c9b0] B63sr: B46sr legs + TF4 (Final A, no DL1)"
+58969472,2026-11-26 23:15:25.923000,f14b3048,SubmissionStatus.COMPLETE,0.95298,0.94895,[f14b3048] FB73rm: rank mean of FB70sr and FB69sr (half-DL1 hedge with extras)
+58969468,2026-11-26 23:15:22.903000,150c1168,SubmissionStatus.COMPLETE,0.95304,0.94891,[150c1168] FB72rm: rank mean of FB50sr and FB55sr (half-DL1 hedge)
+58969465,2026-11-26 23:15:20.043000,46c48303,SubmissionStatus.COMPLETE,0.95290,0.94878,[46c48303] FB74sr: FB28sr legs + TF4 + xiffly_10 + xiffly_09
+58969463,2026-11-26 23:15:17.097000,99db04e1,SubmissionStatus.COMPLETE,0.95284,0.94895,[99db04e1] FB71sr: FB59sr legs + TF4 + xiffly_10 + xiffly_09
+58969462,2026-11-26 23:15:14.183000,66c5e1d3,SubmissionStatus.COMPLETE,0.95291,0.94902,[66c5e1d3] FB69sr: FB55sr legs + TF4 + xiffly_10 + xiffly_09
+58969459,2026-11-26 23:15:11.310000,0b1d1c8a,SubmissionStatus.COMPLETE,0.95300,0.94882,[0b1d1c8a] FB70sr: FB50sr legs + TF4 + xiffly_10 + xiffly_09 (no DL1)
+58969457,2026-11-26 23:15:08.177000,fa77b8e1,SubmissionStatus.COMPLETE,0.95295,0.94876,[fa77b8e1] FB66sr: FB65sr legs + TF4 + xiffly_10 + xiffly_09
+58969454,2026-11-26 23:15:05.243000,e0e0a8f0,SubmissionStatus.COMPLETE,0.95301,0.94870,[e0e0a8f0] FB65sr: FB28sr legs + the key 5 new members (no DL1)
+58913738,2026-11-25 23:15:32.113000,57d44c53,SubmissionStatus.COMPLETE,0.95307,0.94876,[57d44c53] FB50sr: FB28sr legs + 10 GLM-boost/RealMLP members
+58913734,2026-11-25 23:15:29.067000,0eb889c9,SubmissionStatus.COMPLETE,0.95301,0.94891,[0eb889c9] FB64rm: rank mean of FB55sr and FB28sr (hedge)
+58913729,2026-11-25 23:15:26.213000,dbbe5a31,SubmissionStatus.COMPLETE,0.95290,0.94895,[dbbe5a31] FB57sr: FB55sr legs at C 0.3
+58913726,2026-11-25 23:15:23.057000,7040ca35,SubmissionStatus.COMPLETE,0.95296,0.94912,[7040ca35] FB56sr: FB55sr legs at C 0.03
+58913724,2026-11-25 23:15:20.030000,c78b73c6,SubmissionStatus.COMPLETE,0.95287,0.94893,[c78b73c6] FB59sr: FB42sr legs + next2060 3 + megayak RealMLP + alexchilton
+58913722,2026-11-25 23:15:16.960000,c0dd6679,SubmissionStatus.COMPLETE,0.95296,0.94902,[c0dd6679] FB61sr: FB55sr legs + xiffly_09 (CatBoost)
+58913719,2026-11-25 23:15:13.913000,ee4e63d3,SubmissionStatus.COMPLETE,0.95288,0.94900,[ee4e63d3] FB60sr: FB55sr legs + xiffly_10
+58913718,2026-11-25 23:15:10.753000,0c3a3837,SubmissionStatus.COMPLETE,0.95296,0.94900,[0c3a3837] FB62sr: FB55sr legs + TF4 (three LM legs)
+58913714,2026-11-25 23:15:07.783000,94d85365,SubmissionStatus.COMPLETE,0.95289,0.94899,[94d85365] FB48sr: FB28sr legs + DL1 + 20 new public members
+58913711,2026-11-25 23:15:04.753000,ca49ad61,SubmissionStatus.COMPLETE,0.95294,0.94900,[ca49ad61] FB55sr: FB42sr legs + 10 GLM-boost/RealMLP members
+58853987,2026-11-24 23:15:35.360000,98a78114,SubmissionStatus.COMPLETE,0.95277,0.94888,[98a78114] FB40sr: FB36sr legs + DL1 (distilgpt2 LM)
+58853985,2026-11-24 23:15:32.153000,e6909831,SubmissionStatus.COMPLETE,0.95039,0.94755,"[e6909831] TF4: TF2 with model_seed 7, 5 folds merged"
+58853984,2026-11-24 23:15:29.233000,3b278ae7,SubmissionStatus.COMPLETE,0.95211,0.94889,[3b278ae7] B54sr: B44 pool + TF4 as its own leg
+58853983,2026-11-24 23:15:26.240000,d2fe6afc,SubmissionStatus.COMPLETE,0.95068,0.94801,"[d2fe6afc] LM3rm: rank mean of our three LMs (TF2, TF4, DL1)"
+58853981,2026-11-24 23:15:23.363000,d76e1d09,SubmissionStatus.COMPLETE,0.95284,0.94896,[d76e1d09] FB46sr: FB28sr legs + TF4 + DL1 (three separate LM legs)
+58853976,2026-11-24 23:15:20.233000,8b51e504,SubmissionStatus.COMPLETE,0.95278,0.94891,"[8b51e504] FB45sr: FB28sr legs, TF1 dropped, TF2 -> TF24rm, + DL1"
+58853972,2026-11-24 23:15:17.153000,f3b9a0d1,SubmissionStatus.COMPLETE,0.95202,0.94897,"[f3b9a0d1] B60sr: B46sr legs, TF2 -> LM3rm"
+58853968,2026-11-24 23:15:10.537000,7502a0d3,SubmissionStatus.COMPLETE,0.95199,0.94907,[7502a0d3] B59sr: B46sr legs + TF4 + DL1 (three separate LM legs)
+58853964,2026-11-24 23:15:07.573000,9939af73,SubmissionStatus.COMPLETE,0.95278,0.94893,"[9939af73] FB44sr: FB28sr legs, TF1 -> DL1"
+58853960,2026-11-24 23:15:04.417000,91371d3e,SubmissionStatus.COMPLETE,0.95198,0.94907,[91371d3e] B58sr: B46sr legs + DL1
+58799038,2026-11-23 23:15:32.483000,974c899a,SubmissionStatus.COMPLETE,0.95067,0.94767,"[974c899a] TF24rm: rank mean of TF2 and TF4 (our LM, two seeds)"
+58799037,2026-11-23 23:15:29.603000,cef27131,SubmissionStatus.COMPLETE,0.95292,0.94869,[cef27131] FB39sr: FB36sr legs with TF2 -> TF24rm
+58799035,2026-11-23 23:15:26.633000,d658bd20,SubmissionStatus.COMPLETE,0.94983,0.94787,"[d658bd20] DL1: our LM on distilgpt2 (init DTR), 5 folds merged"
+58799034,2026-11-23 23:15:23.607000,9069c91c,SubmissionStatus.COMPLETE,0.95284,0.94894,"[9069c91c] FB43sr: FB28sr legs, TF2 -> TF24rm, + DL1"
+58799032,2026-11-23 23:15:20.563000,30142c9b,SubmissionStatus.COMPLETE,0.95198,0.94904,"[30142c9b] B57sr: B46sr legs, TF2 -> TF24rm, + DL1"
+58799029,2026-11-23 23:15:17.500000,8c23b6b4,SubmissionStatus.COMPLETE,0.95282,0.94895,[8c23b6b4] FB42sr: FB28sr legs + DL1
+58799025,2026-11-23 23:15:14.253000,1ff0affa,SubmissionStatus.COMPLETE,0.95198,0.94906,[1ff0affa] B55sr: B44 pool + DL1 (distilgpt2 LM)
+58799023,2026-11-23 23:15:11.060000,2a70f21c,SubmissionStatus.COMPLETE,0.95211,0.94888,[2a70f21c] B56sr: B46sr legs with TF2 -> TF24rm
+58799019,2026-11-23 23:15:08,5f538eba,SubmissionStatus.COMPLETE,0.95296,0.94875,[5f538eba] FB41sr: FB28sr legs with TF2 -> TF24rm
+58799016,2026-11-23 23:15:04.870000,913ca22a,SubmissionStatus.COMPLETE,0.95212,0.94887,[913ca22a] B53sr: B44 pool with TF2 -> TF24rm
+58746323,2026-11-22 23:15:31.017000,0fa092e6,SubmissionStatus.COMPLETE,0.95270,0.94894,[0fa092e6] FB38rm: rank mean of FB28sr and B44sr
+58746322,2026-11-22 23:15:28.217000,f512ec27,SubmissionStatus.COMPLETE,0.95207,0.94891,"[f512ec27] B51sr: B44 pool, C 0.03"
+58746320,2026-11-22 23:15:25.297000,7d27a682,SubmissionStatus.COMPLETE,0.95216,0.94881,"[7d27a682] B50sr: B44 pool, C 0.3"
+58746317,2026-11-22 23:15:22.210000,931a4793,SubmissionStatus.COMPLETE,0.95205,0.94894,"[931a4793] B47sr: own pool, OOF floor 0.9505, C 0.1"
+58746314,2026-11-22 23:15:19.167000,60e67a79,SubmissionStatus.COMPLETE,0.95212,0.94885,[60e67a79] B52sr: B44 pool minus 6 seed copies
+58746313,2026-11-22 23:15:16.190000,88602ec8,SubmissionStatus.COMPLETE,0.95203,0.94882,"[88602ec8] B49sr: own pool, OOF floor 0.948, C 0.1"
+58746310,2026-11-22 23:15:13.197000,06de5ee2,SubmissionStatus.COMPLETE,0.95204,0.94881,"[06de5ee2] B48sr: own pool, OOF floor 0.9485, C 0.1"
+58746308,2026-11-22 23:15:10.080000,a480514c,SubmissionStatus.COMPLETE,0.95295,0.94865,"[a480514c] FB35sr: FB28sr legs + B44 quality pool, C 0.1"
+58746305,2026-11-22 23:15:07.030000,6ce18c65,SubmissionStatus.COMPLETE,0.95295,0.94867,"[6ce18c65] FB36sr: FB28 public legs + B44 quality pool, C 0.1"
+58746304,2026-11-22 23:15:03.990000,161d2c42,SubmissionStatus.COMPLETE,0.95213,0.94887,"[161d2c42] B46sr: own pool, OOF floor 0.950, C 0.1"
+58690976,2026-11-21 23:15:32.503000,9cb39774,SubmissionStatus.COMPLETE,0.95294,0.94889,[9cb39774] FB32sr: FB28sr legs at C 0.03
+58690974,2026-11-21 23:15:29.423000,c694c2ea,SubmissionStatus.COMPLETE,0.95205,0.94871,"[c694c2ea] B45sr: wide own pool, C 1.0"
+58690971,2026-11-21 23:15:26.187000,d192480f,SubmissionStatus.COMPLETE,0.95198,0.94891,"[d192480f] B40sr: wide own pool, C 0.03"
+58690969,2026-11-21 23:15:23.130000,3ecf5f90,SubmissionStatus.COMPLETE,0.95298,0.94868,[3ecf5f90] FB31sr: FB28sr legs at C 1.0
+58690967,2026-11-21 23:15:20.140000,f923eb09,SubmissionStatus.COMPLETE,0.95280,0.94848,"[f923eb09] FB34sr: FB28sr legs + wide own pool, C 0.3"
+58690965,2026-11-21 23:15:16.977000,cd11ae80,SubmissionStatus.COMPLETE,0.95203,0.94876,"[cd11ae80] B41sr: wide own pool, C 0.3"
+58690964,2026-11-21 23:15:13.510000,23dd4156,SubmissionStatus.COMPLETE,0.95212,0.94886,"[23dd4156] B44sr: quality own pool (OOF >= 0.949, mixed refit), C 0.1"
+58690962,2026-11-21 23:15:10.443000,f523122a,SubmissionStatus.COMPLETE,0.95297,0.94865,[f523122a] FB30sr: FB28sr legs at C 0.3
+58690960,2026-11-21 23:15:07.400000,71f94053,SubmissionStatus.COMPLETE,0.95283,0.94859,"[71f94053] FB33sr: FB28sr legs + wide own pool, C 0.1"
+58690957,2026-11-21 23:15:04.273000,5c897a64,SubmissionStatus.COMPLETE,0.95201,0.94882,"[5c897a64] B39sr: wide own pool (OOF >= 0.945, mixed refit), C 0.1"
+58639069,2026-11-20 23:15:31.423000,29f178c3,SubmissionStatus.COMPLETE,0.95063,0.94799,[29f178c3] GB5h: rank mean of GB5 (fold-mean test) and GB5r (refit test)
+58639068,2026-11-20 23:15:28.580000,76f9c92c,SubmissionStatus.COMPLETE,0.95066,0.94778,[76f9c92c] DK7h: rank mean of DK7 (fold-mean test) and DK7r (refit test)
+58639067,2026-11-20 23:15:25.710000,d2fa4260,SubmissionStatus.COMPLETE,0.95056,0.94786,[d2fa4260] DK1h: rank mean of DK1 (fold-mean test) and DK1r (refit test)
+58639064,2026-11-20 23:15:22.737000,b2136ec7,SubmissionStatus.COMPLETE,0.95070,0.94793,[b2136ec7] DK2h: rank mean of DK2 (fold-mean test) and DK2r (refit test)
+58639062,2026-11-20 23:15:19.863000,c93083dc,SubmissionStatus.COMPLETE,0.95057,0.94788,[c93083dc] DK6h: rank mean of DK6 (fold-mean test) and DK6r (refit test)
+58639059,2026-11-20 23:15:16.987000,98d819e3,SubmissionStatus.COMPLETE,0.95298,0.94873,[98d819e3] FB29sr: FB28sr with the DK legs on hybrid tests
+58639057,2026-11-20 23:15:13.970000,699948a3,SubmissionStatus.COMPLETE,0.95200,0.94889,[699948a3] B35sr: B34sr legs at C 0.03
+58639056,2026-11-20 23:15:10.930000,3a0b53d4,SubmissionStatus.COMPLETE,0.95199,0.94886,[3a0b53d4] B37sr: B34sr legs at C 0.3
+58639054,2026-11-20 23:15:07.653000,bfca763f,SubmissionStatus.COMPLETE,0.95297,0.94872,[bfca763f] FB28sr: FB27sr at C 0.1
+58639052,2026-11-20 23:15:04.647000,b2ad8b1e,SubmissionStatus.COMPLETE,0.95199,0.94887,[b2ad8b1e] B36sr: B34sr with the DK legs on hybrid tests
+58583038,2026-11-19 23:15:32.930000,9dadfff7,SubmissionStatus.COMPLETE,0.95016,0.94752,[9dadfff7] DK6r8: DK6r with full_refit 0.8 (fewer trees in the refit)
+58583036,2026-11-19 23:15:29.857000,a88f7635,SubmissionStatus.COMPLETE,0.95122,0.94856,[a88f7635] LGI2r: LGI2 + full_refit 1.1 (test from one fit on all rows)
+58583035,2026-11-19 23:15:26.843000,338beb58,SubmissionStatus.COMPLETE,0.95001,0.94754,[338beb58] GL4r: GL4 + full_refit 1.1 (test from one fit on all rows)
+58583034,2026-11-19 23:15:23.747000,108c54c7,SubmissionStatus.COMPLETE,0.95165,0.94840,[108c54c7] LGI4r: LGI4 + full_refit 1.1 (test from one fit on all rows)
+58583031,2026-11-19 23:15:20.537000,e37ebcb4,SubmissionStatus.COMPLETE,0.95055,0.94778,[e37ebcb4] GB1r: GB1 + full_refit 1.1 (test from one fit on all rows)
+58583030,2026-11-19 23:15:17.540000,391bae82,SubmissionStatus.COMPLETE,0.95073,0.94804,[391bae82] GB6r: GB6 + full_refit 1.1 (test from one fit on all rows)
+58583029,2026-11-19 23:15:14.343000,50b6a181,SubmissionStatus.COMPLETE,0.95036,0.94782,[50b6a181] DK2r: DK2 + full_refit 1.1 (test from one fit on all rows)
+58583028,2026-11-19 23:15:11.187000,27510f03,SubmissionStatus.COMPLETE,0.95199,0.94887,[27510f03] B34sr: B32sr at C 0.1
+58583026,2026-11-19 23:15:08.097000,f126a546,SubmissionStatus.COMPLETE,0.95285,0.94904,[f126a546] FB27sr: FB26sr with the from-scratch DK legs on fold-mean tests (mixed refit)
+58583024,2026-11-19 23:15:05.040000,e7133bfb,SubmissionStatus.COMPLETE,0.95196,0.94890,[e7133bfb] B32sr: B31sr with the from-scratch DK legs on fold-mean tests (mixed refit)
+58528749,2026-11-18 23:15:33.167000,61b94677,SubmissionStatus.COMPLETE,0.95170,0.94881,[61b94677] B25sr: B22sr at C 0.001 (stronger shrinkage)
+58528743,2026-11-18 23:15:30.083000,de2c8fd5,SubmissionStatus.COMPLETE,0.95189,0.94884,[de2c8fd5] B24sr: B22sr at C 0.1 (weaker shrinkage)
+58528740,2026-11-18 23:15:26.860000,8614b408,SubmissionStatus.COMPLETE,0.95187,0.94888,[8614b408] B30rm: rank mean of B26sr (fold-mean tests) and B28sr (refit tests)
+58528735,2026-11-18 23:15:23.963000,e79c4386,SubmissionStatus.COMPLETE,0.95142,0.94865,[e79c4386] LGI1r: LGI1 + full_refit 1.1 (test from one fit on all rows)
+58528733,2026-11-18 23:15:20.817000,0eca41bb,SubmissionStatus.COMPLETE,0.95024,0.94774,[0eca41bb] DK1r: DK1 + full_refit 1.1 (test from one fit on all rows)
+58528732,2026-11-18 23:15:17.823000,591ccb68,SubmissionStatus.COMPLETE,0.95079,0.94859,[591ccb68] GLI1r: GLI1 + full_refit 1.1 (test from one fit on all rows)
+58528728,2026-11-18 23:15:14.777000,81d11ff1,SubmissionStatus.COMPLETE,0.95042,0.94763,[81d11ff1] DK7r: DK7 + full_refit 1.1 (test from one fit on all rows)
+58528726,2026-11-18 23:15:11.643000,f5a98b42,SubmissionStatus.COMPLETE,0.94975,0.94774,[f5a98b42] GL6r: GL6 + full_refit 1.1 (test from one fit on all rows)
+58528724,2026-11-18 23:15:08.597000,c8faf76c,SubmissionStatus.COMPLETE,0.95286,0.94904,[c8faf76c] FB26sr: FB25sr with refit test files for DK1 GL4 LGI1 LGI2 too
+58528719,2026-11-18 23:15:04.153000,4799eb02,SubmissionStatus.COMPLETE,0.95192,0.94891,[4799eb02] B31sr: B22sr with full-refit test files on every leg we can refit
+58484575,2026-11-17 23:15:32.213000,fc44dd05,SubmissionStatus.COMPLETE,0.95180,0.94882,[fc44dd05] B27rm: rank mean of B22sr (stack) and B21rm (4-leg rank mean)
+58484574,2026-11-17 23:15:29.290000,e5108bb9,SubmissionStatus.COMPLETE,0.95180,0.94881,[e5108bb9] B26sr: B22sr without its negative-weight legs (DK1 GL4 LGI1 LGI2)
+58484571,2026-11-17 23:15:26.043000,41306156,SubmissionStatus.COMPLETE,0.95283,0.94904,[41306156] FB24sr: FB22sr (no public LMs) + LGI4
+58484570,2026-11-17 23:15:22.937000,f3fce5c6,SubmissionStatus.COMPLETE,0.95282,0.94934,[f3fce5c6] FB23sr: FB21sr + LGI4
+58484567,2026-11-17 23:15:19.913000,d1f8046d,SubmissionStatus.COMPLETE,0.95159,0.94844,[d1f8046d] LGI3r: LGI3 + full_refit 1.1 (test from one fit on all rows)
+58484566,2026-11-17 23:15:16.823000,b7527dc8,SubmissionStatus.COMPLETE,0.95026,0.94778,[b7527dc8] DK6r: DK6 + full_refit 1.1 (test from one fit on all rows)
+58484564,2026-11-17 23:15:13.703000,5af85cf1,SubmissionStatus.COMPLETE,0.95065,0.94795,[5af85cf1] GB5r: GB5 + full_refit 1.1 (test from one fit on all rows)
+58484563,2026-11-17 23:15:10.440000,e1ce667f,SubmissionStatus.COMPLETE,0.95180,0.94889,[e1ce667f] B29rm: B21rm with full-refit legs (GB5r for GB5bag)
+58484562,2026-11-17 23:15:07.403000,c46c7706,SubmissionStatus.COMPLETE,0.95285,0.94903,[c46c7706] FB25sr: FB24sr with full-refit test files for 8 of our legs
+58484560,2026-11-17 23:15:04.170000,f66c1fef,SubmissionStatus.COMPLETE,0.95191,0.94891,[f66c1fef] B28sr: B26sr with full-refit test files (GB5r for GB5bag)
+58447288,2026-11-16 23:15:31.387000,45b2b983,SubmissionStatus.COMPLETE,0.95037,0.94794,"[45b2b983] PR3: GB5 + pair TE age x hours, age x amount, hours x amount"
+58447285,2026-11-16 23:15:28.417000,f8828931,SubmissionStatus.COMPLETE,0.95076,0.94811,[f8828931] B11st: nested logit stack over the B11rm legs
+58447284,2026-11-16 23:15:25.383000,c8538175,SubmissionStatus.COMPLETE,0.95141,0.94830,[c8538175] LGI4: DK7 boosted from TF2's OOF logit (init_run)
+58447283,2026-11-16 23:15:22.380000,dd05158f,SubmissionStatus.COMPLETE,0.95175,0.94879,[dd05158f] B21rm: rank mean GB5bag + TF2 + DK6 + LGI3
+58447282,2026-11-16 23:15:19.440000,554e7261,SubmissionStatus.COMPLETE,0.95183,0.94882,[554e7261] B22sr: nested rank-logit stack over B19cl legs + LGI4
+58447280,2026-11-16 23:15:16.443000,7ea65597,SubmissionStatus.COMPLETE,0.95176,0.94882,[7ea65597] B23rm: rank mean of B15sr and B19cl (the two shapes)
+58447278,2026-11-16 23:15:13.487000,bb134cd0,SubmissionStatus.COMPLETE,0.95181,0.94882,[bb134cd0] B21sr: nested rank-logit stack over the B19cl legs
+58447275,2026-11-16 23:15:10.517000,89a1e29e,SubmissionStatus.COMPLETE,0.95282,0.94903,[89a1e29e] FB22sr: FB19sr (no public LMs) + lm-init legs
+58447274,2026-11-16 23:15:07.570000,32784381,SubmissionStatus.COMPLETE,0.95276,0.94932,[32784381] FB20sr: FB17sr recipe on the refreshed public pool
+58447272,2026-11-16 23:15:04.407000,4d49bf77,SubmissionStatus.COMPLETE,0.95282,0.94934,[4d49bf77] FB21sr: FB20sr + lm-init legs
+58404506,2026-11-15 23:15:31.997000,35cad87b,SubmissionStatus.COMPLETE,0.95077,0.94819,[35cad87b] B14cl: nested climb over B11rm legs + wave-1 legs (NL7 NL15 F4 PR3 GL8)
+58404504,2026-11-15 23:15:28.967000,89a91766,SubmissionStatus.COMPLETE,0.95157,0.94867,[89a91766] B18cl: nested climb over B15rm legs + wave-1 legs
+58404502,2026-11-15 23:15:25.930000,1cd3fd70,SubmissionStatus.COMPLETE,0.95172,0.94869,[1cd3fd70] B15sr: nested rank-logit stack (C 0.01) over the B15rm legs
+58404501,2026-11-15 23:15:22.950000,97f4d8a1,SubmissionStatus.COMPLETE,0.95116,0.94852,[97f4d8a1] LGI2: LGI1 + num_leaves 7
+58404499,2026-11-15 23:15:19.830000,40da2d3c,SubmissionStatus.COMPLETE,0.95086,0.94858,[40da2d3c] GLI1: GL6 + TF2's OOF logit as a feature (init_run)
+58404498,2026-11-15 23:15:16.847000,34aac22a,SubmissionStatus.COMPLETE,0.95143,0.94835,[34aac22a] LGI3: DK6 boosted from TF2's OOF logit (init_run)
+58404495,2026-11-15 23:15:13.757000,201a440c,SubmissionStatus.COMPLETE,0.95278,0.94900,[201a440c] FB19sr: FB13sr with the 4 public LM members replaced by TF2
+58404493,2026-11-15 23:15:10.657000,931877e0,SubmissionStatus.COMPLETE,0.95157,0.94874,[931877e0] B20rm: rank mean GB5bag + TF2 + DK6 + LGI1
+58404491,2026-11-15 23:15:07.693000,1c484ac6,SubmissionStatus.COMPLETE,0.95132,0.94868,[1c484ac6] LGI1: GB5 boosted from TF2's OOF logit (init_run; the GLM gets it as a feature)
+58404489,2026-11-15 23:15:04.630000,fd3caf31,SubmissionStatus.COMPLETE,0.95176,0.94888,[fd3caf31] B19cl: nested climb over B15rm legs + lm-init legs
+58359005,2026-11-14 23:15:32.637000,68ebb0da,SubmissionStatus.COMPLETE,0.95113,0.94827,"[68ebb0da] B17rm: B11rm legs + TF2, TF1 kept (rank mean)"
+58359003,2026-11-14 23:15:29.567000,af9c460e,SubmissionStatus.COMPLETE,0.95085,0.94820,[af9c460e] B11cl: nested Caruana climb over the B11rm legs
+58359000,2026-11-14 23:15:25.093000,98d1d45c,SubmissionStatus.COMPLETE,0.95274,0.94938,[98d1d45c] FB15rm: 50/50 rank mean of FB7sr and FB13sr
+58358997,2026-11-14 23:15:22.143000,c64ab657,SubmissionStatus.COMPLETE,0.95144,0.94896,[c64ab657] FB16rm: rank mean of B11cl + megayak LM + masaya GPT-2 (simple Final B)
+58358995,2026-11-14 23:15:19.123000,daea194c,SubmissionStatus.COMPLETE,0.95149,0.94893,[daea194c] FB18rm: rank mean of B15cl + megayak LM + masaya GPT-2
+58358994,2026-11-14 23:15:16.227000,4d30c246,SubmissionStatus.COMPLETE,0.95116,0.94825,[4d30c246] B15rm: B11rm legs with TF1 replaced by TF2 (rank mean)
+58358993,2026-11-14 23:15:13.170000,8c02686c,SubmissionStatus.COMPLETE,0.95150,0.94862,"[8c02686c] B16rm: GB5bag + TF2, 50/50 rank mean"
+58358990,2026-11-14 23:15:10.197000,8ad5cf3f,SubmissionStatus.COMPLETE,0.95072,0.94758,"[8ad5cf3f] TF2: target-first LM with pos_oversample 3, 5 folds merged"
+58358987,2026-11-14 23:15:07.107000,1198a4f1,SubmissionStatus.COMPLETE,0.95157,0.94867,[1198a4f1] B15cl: nested Caruana climb over the B15rm legs
+58358985,2026-11-14 23:15:03.917000,42712111,SubmissionStatus.COMPLETE,0.95280,0.94934,"[42712111] FB17sr: FB13sr members + TF2 (nested rank-logit stack, C 0.01)"
+58323464,2026-11-13 23:15:33.687000,49130def,SubmissionStatus.COMPLETE,0.95260,0.94935,"[49130def] FB14sr: FB10sr minus the 11 pure public GLMs (glmboost kept), rank-logit stack C 0.01"
+58323460,2026-11-13 23:15:30.533000,146a47b2,SubmissionStatus.COMPLETE,0.95095,0.94808,"[146a47b2] B12rm: B11rm minus GL4 (no GLM leg), rank mean"
+58323458,2026-11-13 23:15:27.490000,cdd9d6ce,SubmissionStatus.COMPLETE,0.95089,0.94807,"[cdd9d6ce] B11rm: B10rm legs + GB5bag (GB5 + 3 seed twins), rank mean"
+58323455,2026-11-13 23:15:23.167000,78e1cbca,SubmissionStatus.COMPLETE,0.95040,0.94787,[78e1cbca] GB5s4: GB5 at model_seed 4001
+58323453,2026-11-13 23:15:19.867000,233a6ef2,SubmissionStatus.COMPLETE,0.95046,0.94789,[233a6ef2] GB5s3: GB5 at model_seed 3001
+58323451,2026-11-13 23:15:16.683000,80d6e549,SubmissionStatus.COMPLETE,0.95040,0.94783,[80d6e549] GB5s2: GB5 at model_seed 2001
+58323449,2026-11-13 23:15:13.427000,4292ccbf,SubmissionStatus.COMPLETE,0.95274,0.94938,"[4292ccbf] FB13sr: FB10sr's 64 public members + B10rm legs (DK1 DK6 GB1 DK7 DK2 Z1 TF1 GL4 GB6), rank-logit stack C 0.01"
+58323447,2026-11-13 23:15:10.240000,9b2b319b,SubmissionStatus.COMPLETE,0.95234,0.94926,[9b2b319b] FB11cl: nested Caruana climb (integer-weight rank mean) on FB10sr's 64 public members
+58323444,2026-11-13 23:15:07.060000,b922d47f,SubmissionStatus.COMPLETE,0.95273,0.94934,"[b922d47f] FB12sr: FB10sr's 64 + 4 new diverse public members >= 0.946 (golem i/h/a, daoviet GP-DVAE), rank-logit stack C 0.01"
+58323442,2026-11-13 23:15:04.027000,b97ca773,SubmissionStatus.COMPLETE,0.95271,0.94936,"[b97ca773] FB10sr: FB7sr's 62 public members + 2 new LM seeds (goodpjw2008 gpt2_s2026, lm7), nested L2 rank-logit stack C 0.01"
+58287156,2026-11-12 23:15:19.217000,8e5dc3ca,SubmissionStatus.COMPLETE,0.94747,0.94321,[8e5dc3ca] L7s1: L7 at model_seed=2001
+58287154,2026-11-12 23:15:16.130000,b3500e82,SubmissionStatus.COMPLETE,0.94736,0.94328,[b3500e82] L7s2: L7 at model_seed=2002
+58287152,2026-11-12 23:15:13.067000,ff96abf0,SubmissionStatus.COMPLETE,0.94720,0.94381,[ff96abf0] T1: L7 + smoothed in-fold TE of customer_age
+58287150,2026-11-12 23:15:09.983000,d6deb666,SubmissionStatus.COMPLETE,0.94956,0.94737,[d6deb666] GL3: GL2 + glm_logit_te (TE rates enter the GLM as logits)
+58287149,2026-11-12 23:15:06.870000,f208e43e,SubmissionStatus.COMPLETE,0.94968,0.94762,[f208e43e] GL7: GL6 + stronger L2 (C 0.1)
+58287147,2026-11-12 23:15:03.833000,b85b7162,SubmissionStatus.COMPLETE,0.95047,0.94795,[b85b7162] GB3: GB2 + per-value TE on all 18 columns
+58252615,2026-11-11 23:15:33.270000,db5a248f,SubmissionStatus.COMPLETE,0.94699,0.94314,[db5a248f] T2: L7 + original-data teacher logit
+58252613,2026-11-11 23:15:29.903000,9758ffb9,SubmissionStatus.COMPLETE,0.94969,0.94751,"[9758ffb9] GL5: GL4 + lead-digit keys (lead1, lead2), TE'd as logits + counts"
+58252610,2026-11-11 23:15:26.617000,e9faada9,SubmissionStatus.COMPLETE,0.94963,0.94762,"[e9faada9] GL6: GL5 + 3 pair keys (category x risk, foreign x IP, category x amount) as logit rates"
+58252609,2026-11-11 23:15:23.470000,5a8ff2d0,SubmissionStatus.COMPLETE,0.95048,0.94791,[5a8ff2d0] GB5: GB4 + early stopping patience 300
+58252606,2026-11-11 23:15:20.397000,2604b271,SubmissionStatus.COMPLETE,0.95118,0.94855,"[2604b271] FB5rm: DK1 + public LM + TF1, rank mean"
+58252604,2026-11-11 23:15:17.270000,dcd0d4b8,SubmissionStatus.COMPLETE,0.95185,0.94904,"[dcd0d4b8] FB4sr: FB1st legs + TF1, rank-logit stack"
+58252603,2026-11-11 23:15:14.117000,06ea14f5,SubmissionStatus.COMPLETE,0.95090,0.94805,"[06ea14f5] B10rm: B7rm legs + TF1 + GL4 + GB6, rank mean"
+58252600,2026-11-11 23:15:10.973000,71060048,SubmissionStatus.COMPLETE,0.95083,0.94809,"[71060048] B8st: B7rm legs + TF1, nested logit stack"
+58252599,2026-11-11 23:15:07.607000,9ef63dc8,SubmissionStatus.COMPLETE,0.95090,0.94796,"[9ef63dc8] B8rm: B7rm legs + TF1, rank mean"
+58252596,2026-11-11 23:15:04.353000,51846099,SubmissionStatus.COMPLETE,0.94785,0.94562,"[51846099] TF1: compact target-first GPT-2 from TFR, 3 ep, 5 folds merged (T4)"
+58216733,2026-11-10 23:15:32.357000,d0fd8f04,SubmissionStatus.COMPLETE,0.94688,0.94275,[d0fd8f04] O1: L7 + original rows appended to training folds
+58216731,2026-11-10 23:15:29.323000,0bba218e,SubmissionStatus.COMPLETE,0.94786,0.94394,[0bba218e] M1: MLP on the DG4 base (Kaggle T4)
+58216729,2026-11-10 23:15:26.267000,d7b9ed2a,SubmissionStatus.COMPLETE,0.94676,0.94404,[d7b9ed2a] GL2: GLM + per-value TE on all 18 columns (oci-free)
+58216728,2026-11-10 23:15:23.163000,6ea527e6,SubmissionStatus.COMPLETE,0.95062,0.94778,[6ea527e6] DK9: DK7 pair keys + DK6 lead-digit keys
+58216725,2026-11-10 23:15:20.050000,309fe989,SubmissionStatus.COMPLETE,0.95023,0.94771,[309fe989] GB4: GB3 + fe_key_freq (log train+test count per TE key)
+58216723,2026-11-10 23:15:16.990000,b2bee91b,SubmissionStatus.COMPLETE,0.95037,0.94797,[b2bee91b] GB2: GB1 + glm_logit_te (lgb boosted from the logit-scale GLM)
+58216722,2026-11-10 23:15:13.850000,ed6e9ef5,SubmissionStatus.COMPLETE,0.94984,0.94739,[ed6e9ef5] GL4: GL3 + fe_key_freq (log train+test count per TE key)
+58216720,2026-11-10 23:15:10.930000,2cd1472e,SubmissionStatus.COMPLETE,0.95047,0.94791,"[2cd1472e] GB6: GB5 + megayak tree params (4 leaves, lr 0.02, colsample 0.5, min_child 100, lambda 1)"
+58216718,2026-11-10 23:15:07.767000,c617bbb2,SubmissionStatus.COMPLETE,0.95227,0.94924,[c617bbb2] FB9cl: nested Caruana climb (integer-weight rank mean) on the 62 public members
+58216716,2026-11-10 23:15:04.803000,853fc0e5,SubmissionStatus.COMPLETE,0.95273,0.94936,"[853fc0e5] FB7sr: Final B stack v1 = nested L2 logit stack on rank->logit of the 62 public members >= 0.949, C 0.01"
+58177446,2026-11-09 23:15:33.043000,850b49a2,SubmissionStatus.COMPLETE,0.95025,0.94766,[850b49a2] DK8: DK1 with 2-leaf trees
+58177444,2026-11-09 23:15:30.017000,0abd5c99,SubmissionStatus.COMPLETE,0.95084,0.94720,[0abd5c99] DK5: DK1 + log count per TE key
+58177442,2026-11-09 23:15:27.043000,e3da01d5,SubmissionStatus.COMPLETE,0.95073,0.94776,"[e3da01d5] DK7: DK1 + 3 joint keys (category x risk, foreign x IP, category x amount)"
+58177439,2026-11-09 23:15:24.037000,7d376d71,SubmissionStatus.COMPLETE,0.95070,0.94767,[7d376d71] GB1: DK1 lgb boosted from the fold GLM logit
+58177437,2026-11-09 23:15:20.990000,adb1234c,SubmissionStatus.COMPLETE,0.95069,0.94779,"[adb1234c] DK6: DK1 + leading-digit keys (lead1, lead2)"
+58177436,2026-11-09 23:15:17.893000,f62906a9,SubmissionStatus.COMPLETE,0.95178,0.94897,"[f62906a9] FB2st: nested logit stack DK1 Z1 + public LM (Final B, minimal)"
+58177435,2026-11-09 23:15:14.167000,ecf283f2,SubmissionStatus.COMPLETE,0.95186,0.94902,[ecf283f2] FB1st: nested logit stack of B7st legs + public target-first LM (Final B)
+58177433,2026-11-09 23:15:10.890000,5140ce17,SubmissionStatus.COMPLETE,0.95179,0.94900,"[5140ce17] FB3rm: rank mean DK1 + public target-first LM (Final B, simplest)"
+58177431,2026-11-09 23:15:07.947000,028265bc,SubmissionStatus.COMPLETE,0.95092,0.94789,"[028265bc] B7st: nested logit stack, ours only: DK1 DK6 GB1 DK7 DK2 Z1"
+58177429,2026-11-09 23:15:04.973000,a97ac666,SubmissionStatus.COMPLETE,0.95088,0.94784,"[a97ac666] B7rm: rank mean, ours only: DK1 DK6 GB1 DK7 DK2 Z1"
+58143199,2026-11-08 23:15:33.153000,d7e0b82d,SubmissionStatus.COMPLETE,0.94651,0.94387,[d7e0b82d] GL1: logistic regression on the DK1 base (oci-free)
+58143198,2026-11-08 23:15:29.893000,783861ed,SubmissionStatus.COMPLETE,0.95055,0.94776,[783861ed] DK4: DK1 with te_smooth 80
+58143196,2026-11-08 23:15:26.953000,91c1779c,SubmissionStatus.COMPLETE,0.95060,0.94770,[91c1779c] DK3: DK1 with te_smooth 5
+58143195,2026-11-08 23:15:23.803000,42abe266,SubmissionStatus.COMPLETE,0.95067,0.94782,[42abe266] DK1s1: DK1 at model_seed 5001
+58143192,2026-11-08 23:15:20.770000,86f06eae,SubmissionStatus.COMPLETE,0.94999,0.94720,[86f06eae] K3: CatBoost on the DK1 base (Kaggle T4)
+58143191,2026-11-08 23:15:17.473000,81598918,SubmissionStatus.COMPLETE,0.95087,0.94735,[81598918] M2: MLP on the DK1 base (Kaggle T4)
+58143190,2026-11-08 23:15:14.313000,95a28497,SubmissionStatus.COMPLETE,0.94984,0.94695,[95a28497] X3: XGBoost on the DK1 base (Kaggle T4)
+58143189,2026-11-08 23:15:11.250000,d28a41de,SubmissionStatus.COMPLETE,0.95085,0.94785,[d28a41de] DK2: DK1 + per-value TE on all 18 columns
+58143186,2026-11-08 23:15:08.127000,6e51548d,SubmissionStatus.COMPLETE,0.95080,0.94771,[6e51548d] B5st: nested logit stack of DK1 Z1 X3 M2 (Gate 2 passes)
+58143183,2026-11-08 23:15:04.803000,c6a0ed06,SubmissionStatus.COMPLETE,0.95077,0.94781,[c6a0ed06] B6st: nested logit stack of all 10 DK1-base legs (control)
+58106957,2026-11-07 23:15:22.977000,66eb2934,SubmissionStatus.COMPLETE,0.94806,0.94502,[66eb2934] K2: CatBoost on the DG4 base (Kaggle T4)
+58106956,2026-11-07 23:15:19.890000,a004ddf4,SubmissionStatus.COMPLETE,0.94801,0.94540,[a004ddf4] X2: XGBoost on the DG4 base (Kaggle T4)
+58106955,2026-11-07 23:15:16.590000,e35db2a5,SubmissionStatus.COMPLETE,0.94805,0.94476,"[e35db2a5] Z1: TabPFN-3.5, full fold context, raw columns"
+58106954,2026-11-07 23:15:13.457000,b156a478,SubmissionStatus.COMPLETE,0.94947,0.94659,[b156a478] TA1: DG4 + per-value TE on all 18 non-flag columns
+58106953,2026-11-07 23:15:10.343000,38a9dae7,SubmissionStatus.COMPLETE,0.94942,0.94644,[38a9dae7] B3st: nested logit stack of DG4 Z1 X2 K2 M1 TA1
+58106950,2026-11-07 23:15:07.270000,85b885ac,SubmissionStatus.COMPLETE,0.95064,0.94761,[85b885ac] B4st: nested logit stack of DK1 DG4 Z1 X2 K2 M1 TA1
+58106949,2026-11-07 23:15:04.147000,f5c480cd,SubmissionStatus.COMPLETE,0.95071,0.94779,"[f5c480cd] DK1: DG4 + TE'd digit keys (int, int/10, cents, 1-decimal) on the 6 decimal columns"
+58075982,2026-11-07 02:07:00.317000,e4e6bea2,SubmissionStatus.COMPLETE,0.94908,0.94599,[e4e6bea2] B2rm: rank mean DG4 + Z1 (TabPFN-3.5)
+58075960,2026-11-07 02:06:28.957000,7d5c2f72,SubmissionStatus.COMPLETE,0.94914,0.94597,[7d5c2f72] B1rm: rank mean of DG4 Z1 X2 K2 M1
+58075941,2026-11-07 02:05:58.510000,32876019,SubmissionStatus.COMPLETE,0.94915,0.94616,[32876019] B1st: nested logit stack of DG4 Z1 X2 K2 M1
+58071430,2026-11-06 23:15:32.193000,0ade887d,SubmissionStatus.COMPLETE,0.94741,0.94314,[0ade887d] F1: L7 + count of risk flags set
+58071428,2026-11-06 23:15:29.250000,fe67c6e9,SubmissionStatus.COMPLETE,0.94711,0.94303,[fe67c6e9] F2: L7 + train+test frequency of high-card numerics
+58071427,2026-11-06 23:15:26.253000,83bfc520,SubmissionStatus.COMPLETE,0.94741,0.94342,[83bfc520] C2: L7 with learning_rate 0.02
+58071424,2026-11-06 23:15:23.260000,6059b3d7,SubmissionStatus.COMPLETE,0.94770,0.94460,[6059b3d7] T4: C1 + smoothed in-fold TE of customer_age
+58071421,2026-11-06 23:15:20.213000,fc67c0dc,SubmissionStatus.COMPLETE,0.94773,0.94421,[fc67c0dc] N3: num_leaves 3
+58071419,2026-11-06 23:15:17.190000,83618cca,SubmissionStatus.COMPLETE,0.94700,0.94314,[83618cca] N2: num_leaves 2 (stumps: purely additive GBDT)
+58071417,2026-11-06 23:15:14.023000,97c3940b,SubmissionStatus.COMPLETE,0.94775,0.94355,[97c3940b] F3: C1 + frequency of 4 high-card numerics
+58071414,2026-11-06 23:15:10.913000,2510f083,SubmissionStatus.COMPLETE,0.94776,0.94378,[2510f083] C3: C1 with learning_rate 0.02
+58071412,2026-11-06 23:15:07.857000,73d03dd5,SubmissionStatus.COMPLETE,0.94763,0.94385,[73d03dd5] C1s1: C1 at model_seed=3001
+58071410,2026-11-06 23:15:04.680000,4763709c,SubmissionStatus.COMPLETE,0.94777,0.94394,[4763709c] C1s2: C1 at model_seed=3002
+58037523,2026-11-05 23:15:16.550000,3a68e41f,SubmissionStatus.COMPLETE,0.94872,0.94532,[3a68e41f] T6: T5 + age TE
+58037520,2026-11-05 23:15:13.530000,6b230bf1,SubmissionStatus.COMPLETE,0.94902,0.94518,[6b230bf1] T7: T5 + merchant_risk_score TE
+58037519,2026-11-05 23:15:10.447000,e4a07fb4,SubmissionStatus.COMPLETE,0.94901,0.94511,[e4a07fb4] T8: T5 + account_balance_usd TE
+58037515,2026-11-05 23:15:07.273000,a7f6a936,SubmissionStatus.COMPLETE,0.94876,0.94559,[a7f6a936] DG2: N3c + account_balance_usd digits
+58037513,2026-11-05 23:15:04.123000,c08ffd8b,SubmissionStatus.COMPLETE,0.94875,0.94538,[c08ffd8b] DG3: N3c + distance_from_home_km digits
+58020784,2026-11-05 11:11:31.097000,6f4d3f6f,SubmissionStatus.COMPLETE,0.94894,0.94550,"[6f4d3f6f] T5D: T5b + all digits (no age TE, 4 leaves)"
+58020766,2026-11-05 11:10:59.393000,9112d4c5,SubmissionStatus.COMPLETE,0.94901,0.94617,[9112d4c5] DG4s2: DG4 at model_seed=5002
+58020738,2026-11-05 11:10:28.183000,2bf3a382,SubmissionStatus.COMPLETE,0.94884,0.94605,[2bf3a382] DG4s1: DG4 at model_seed=5001
+58020725,2026-11-05 11:09:56.083000,0318db3f,SubmissionStatus.COMPLETE,0.94847,0.94551,[0318db3f] DG1: N3c + amount_usd digits (cents..thousands)
+58020707,2026-11-05 11:09:24.970000,9a32466a,SubmissionStatus.COMPLETE,0.94895,0.94609,[9a32466a] DG4: N3c + digits of all four
+58001307,2026-11-04 23:15:32.877000,824779b3,SubmissionStatus.COMPLETE,0.94872,0.94484,[824779b3] T9: T5 + amount_usd TE
+58001306,2026-11-04 23:15:29.820000,2e5151df,SubmissionStatus.COMPLETE,0.94889,0.94470,[2e5151df] T10: T5 + distance_from_home_km TE
+58001304,2026-11-04 23:15:26.773000,723984df,SubmissionStatus.COMPLETE,0.94853,0.94516,[723984df] N3b: T5 with num_leaves 3
+58001302,2026-11-04 23:15:23.563000,1ab96d17,SubmissionStatus.COMPLETE,0.94848,0.94477,[1ab96d17] S1: T5 with te_smooth 5
+58001301,2026-11-04 23:15:20.050000,2ea1f6e6,SubmissionStatus.COMPLETE,0.94866,0.94449,[2ea1f6e6] S2: T5 with te_smooth 100
+58001300,2026-11-04 23:15:16.977000,d419e3d9,SubmissionStatus.COMPLETE,0.94877,0.94456,[d419e3d9] T5s1: T5 at model_seed=4001
+58001299,2026-11-04 23:15:14.117000,e6583599,SubmissionStatus.COMPLETE,0.94868,0.94481,[e6583599] T5s2: T5 at model_seed=4002
+58001298,2026-11-04 23:15:10.973000,daf16e35,SubmissionStatus.COMPLETE,0.94856,0.94472,[daf16e35] T5b: T5 with seed_bag 3
+58001297,2026-11-04 23:15:07.560000,e5675a4a,SubmissionStatus.COMPLETE,0.94877,0.94531,[e5675a4a] T6b: T5b + age TE
+58001295,2026-11-04 23:15:04.333000,d3c52c27,SubmissionStatus.COMPLETE,0.94862,0.94535,[d3c52c27] N3c: T6b with num_leaves 3
+57962683,2026-11-03 23:15:33.583000,1e051199,SubmissionStatus.COMPLETE,0.94777,0.94397,[1e051199] C1: num_leaves 4 (capacity below L7)
+57962682,2026-11-03 23:15:30.440000,c5aa32a4,SubmissionStatus.COMPLETE,0.94859,0.94476,[c5aa32a4] T5: C1 + smoothed in-fold TE of hours_since_last_txn
+57962678,2026-11-03 23:15:27.307000,a144a9d0,SubmissionStatus.COMPLETE,0.94498,0.94214,[a144a9d0] AGEC: A0 + customer_age also as a categorical
+57962676,2026-11-03 23:15:24.143000,82bdf110,SubmissionStatus.COMPLETE,0.94655,0.94280,[82bdf110] L15: A0 with num_leaves=15
+57962673,2026-11-03 23:15:20.983000,f556f169,SubmissionStatus.COMPLETE,0.94394,0.94081,[f556f169] L255: A0 with num_leaves=255
+57962671,2026-11-03 23:15:17.517000,0f437fcd,SubmissionStatus.COMPLETE,0.94630,0.94277,[0f437fcd] LR02: A0 with learning_rate=0.02
+57962668,2026-11-03 23:15:14.257000,f9f35ec9,SubmissionStatus.COMPLETE,0.94644,0.94304,[f9f35ec9] MC200: A0 with min_child_samples=200
+57962665,2026-11-03 23:15:10.993000,dc171aeb,SubmissionStatus.COMPLETE,0.93804,0.93552,[dc171aeb] D1: A0 minus customer_age (degraded)
+57962663,2026-11-03 23:15:07.850000,5ffee1b4,SubmissionStatus.COMPLETE,0.94655,0.94283,[5ffee1b4] X1: XGBoost on raw features (family point)
+57962662,2026-11-03 23:15:04.540000,5aa65e32,SubmissionStatus.COMPLETE,0.94668,0.94308,[5aa65e32] K1: CatBoost on raw features (family point)
+57893746,2026-11-02 03:32:36.760000,aba3f074,SubmissionStatus.COMPLETE,0.93364,0.93301,[aba3f074] D3: A0 minus the 5 categoricals (degraded)
+57893732,2026-11-02 03:32:06.490000,5cdc173a,SubmissionStatus.COMPLETE,0.94221,0.93753,[5cdc173a] G1: logistic regression on raw features (non-GBDT family point)
+57893718,2026-11-02 03:31:36.533000,23ca3ad4,SubmissionStatus.COMPLETE,0.91753,0.91132,[23ca3ad4] D2: A0 minus the 6 risk flags (degraded)
+57893708,2026-11-02 03:31:05.700000,b23ad237,SubmissionStatus.COMPLETE,0.94724,0.94323,[b23ad237] L7: A0 with num_leaves=7
+57892030,2026-11-02 02:20:47.753000,6a4272a9,SubmissionStatus.COMPLETE,0.94583,0.94187,[6a4272a9] A0s5: A0 at model_seed=1005
+57891993,2026-11-02 02:18:37.337000,99757260,SubmissionStatus.COMPLETE,0.94565,0.94201,[99757260] A0s4: A0 at model_seed=1004
+57891942,2026-11-02 02:16:21.627000,625f3def,SubmissionStatus.COMPLETE,0.94587,0.94196,[625f3def] A0s3: A0 at model_seed=1003
+57891886,2026-11-02 02:14:06.647000,08e8ad28,SubmissionStatus.COMPLETE,0.94628,0.94175,[08e8ad28] A0s2: A0 at model_seed=1002
+57891818,2026-11-02 02:11:50.887000,3fdf870b,SubmissionStatus.COMPLETE,0.94642,0.94213,[3fdf870b] A0s1: A0 at model_seed=1001
+57891703,2026-11-02 02:07:30.780000,77082a82,SubmissionStatus.COMPLETE,0.94548,0.94189,"[77082a82] A0: raw LightGBM baseline (24 raw features, defaults)"

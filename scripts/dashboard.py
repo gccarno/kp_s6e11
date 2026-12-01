@@ -33,9 +33,9 @@ FIRST_DAY = datetime(2026, 11, 1, tzinfo=timezone.utc)
 GATE1 = 0.0007           # FROZEN 2026-11-04 (sigma/slope = 0.000696 over 30 pairs)
 PUBLIC_SD = 0.000787     # paired public dAUC SD, A0 vs A0s1
 SEED_FLOOR = 0.000133    # SD of OOF over 6 A0 seeds
-# Contest close (README section 8). Filled after the deadline:
-# {"tag": ..., "rank": ..., "teams": ..., "public_rank": ..., "winner": ...}
-FINAL = None
+# Contest close (WRITEUP.md). Read off the private leaderboard page on 2026-12-01; the CLI only exports
+# the public board. Finals were not selected, so Kaggle auto-picked the top-2 public files (FB89sr, FB76sr).
+FINAL = {"tag": "FB89sr", "rank": 552, "teams": 3769, "public_rank": 778, "winner": 0.95019}
 
 
 def load():
